@@ -1,0 +1,30 @@
+
+Spark version: 3.5.9
+Rows: 18773
+Columns: 74
+Exact duplicate copies: 33
+Distinct rows: 18740
+Total missing cells: 157687
+Columns with no missing values: 55
+
+Columns with missing values:
+Column                          Missing   Percent
+country_flag                      18014    95.96%
+country_id                        18014    95.96%
+country_kit_number                18014    95.96%
+country_league_id                 18014    95.96%
+country_league_name               18014    95.96%
+country_name                      18014    95.96%
+country_position                  18014    95.96%
+specialities                      17862    95.15%
+play_styles                        9835    52.39%
+release_clause                     1610     8.58%
+club_joined                        1602     8.53%
+club_contract_valid_until            85     0.45%
+club_id                              85     0.45%
+club_kit_number                      85     0.45%
+club_league_id                       85     0.45%
+club_league_name                     85     0.45%
+club_logo                            85     0.45%
+club_name                            85     0.45%
+club_position                        85     0.45%
