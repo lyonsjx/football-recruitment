@@ -2,21 +2,20 @@
 Input rows: 18773
 Exact duplicate copies removed: 33
 Rows after exact deduplication: 18740
+Cleaned columns: 97
 
 Validation:
-Missing player IDs: 0
-Missing/invalid snapshot dates: 0
-Missing/invalid birth dates: 0
-Birth dates after snapshot: 0
-Failed conversions: value: 0
-Failed conversions: wage: 0
-Failed conversions: release_clause: 0
-Failed conversions: club_joined: 0
-Failed conversions: club_contract_valid_until: 0
+Failed validation checks: 0
+Failed integer conversions: 0
+Failed identifier conversions: 0
 Duplicate player/snapshot keys: 0
 
 Age range at snapshot: 17-43
 Zero player values retained and flagged: 93
 Zero wages retained and flagged: 85
 Contract values before snapshot flagged: 1407
-Money and date checks passed. No output dataset written yet.
+Position labels requiring review: 1
+Goalkeepers: 2101
+Existing release verified and reused; no rows appended.
+Release ready: data/processed/players_v1
+Read data from: data/processed/players_v1/players.parquet
