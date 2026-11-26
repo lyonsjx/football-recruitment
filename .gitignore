@@ -1,0 +1,27 @@
+# Local datasets
+/data/raw/
+/data/processed/
+/data/quarantine/
+new-players-data-full.csv
+
+# Credentials and local settings
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# Generated storage and caches
+/warehouse/
+/checkpoints/
+/.ivy2/
+*.jar
+*.log
+
+# Python and notebooks
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
