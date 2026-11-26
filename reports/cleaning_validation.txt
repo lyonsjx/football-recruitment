@@ -1,0 +1,22 @@
+
+Input rows: 18773
+Exact duplicate copies removed: 33
+Rows after exact deduplication: 18740
+
+Validation:
+Missing player IDs: 0
+Missing/invalid snapshot dates: 0
+Missing/invalid birth dates: 0
+Birth dates after snapshot: 0
+Failed conversions: value: 0
+Failed conversions: wage: 0
+Failed conversions: release_clause: 0
+Failed conversions: club_joined: 0
+Failed conversions: club_contract_valid_until: 0
+Duplicate player/snapshot keys: 0
+
+Age range at snapshot: 17-43
+Zero player values retained and flagged: 93
+Zero wages retained and flagged: 85
+Contract values before snapshot flagged: 1407
+Money and date checks passed. No output dataset written yet.
