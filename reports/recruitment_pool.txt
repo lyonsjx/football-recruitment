@@ -1,0 +1,113 @@
+FOOTBALL RECRUITMENT POOL
+Table: football.recruitment.players
+Iceberg snapshot ID: 1361375625474105649
+Source snapshot date: 2025-07-17
+Spark version: 3.5.9
+Analysis script SHA256: 8b30020d9bd433ed7cbbecdb25e5844f906819b22c388887fc83dc6ebf5a00d1
+Players: 18740; distinct club IDs: 659; league IDs: 51
+Validation: unique keys, one source date, core fields and nonnegative values passed.
+
+1. POOL SIZE AND VALUE COVERAGE (all players)
+Cohort       Players  Positive EUR  Zero EUR  Missing EUR
+-----------  -------  ------------  --------  -----------
+Goalkeepers  2101     2090          11        0          
+Outfield     16639    16557         82        0          
+
+2. FLAGS (all players; overlapping counts, no automatic exclusions)
+Cohort       No club  Position review  Past contract  Unknown contract
+-----------  -------  ---------------  -------------  ----------------
+Goalkeepers  11       0                99             11              
+Outfield     74       1                1308           74              
+
+3. DISTRIBUTIONS (positive-value players only)
+P25/median/P75 are exact percentiles; all money is EUR.
+
+Cohort       Metric           N      Min        P25         Median        Mean          P75           Max           
+-----------  ---------------  -----  ---------  ----------  ------------  ------------  ------------  --------------
+Goalkeepers  age_at_snapshot  2090   17.00      22.00       26.00         26.74         31.00         43.00         
+Goalkeepers  overall_rating   2090   48.00      59.00       64.00         64.00         69.00         89.00         
+Goalkeepers  potential        2090   48.00      65.00       69.00         69.32         74.00         90.00         
+Goalkeepers  potential_gap    2090   0.00       0.00        4.00          5.32          9.00          26.00         
+Goalkeepers  value_eur        2090   9,000.00   240,000.00  500,000.00    1,838,482.30  1,200,000.00  76,000,000.00 
+Outfield     age_at_snapshot  16557  17.00      22.00       25.00         25.60         29.00         40.00         
+Outfield     overall_rating   16557  47.00      62.00       66.00         65.78         70.00         91.00         
+Outfield     potential        16557  47.00      67.00       71.00         71.11         75.00         95.00         
+Outfield     potential_gap    16557  0.00       0.00        4.00          5.32          9.00          26.00         
+Outfield     value_eur        16557  30,000.00  500,000.00  1,000,000.00  3,026,023.13  2,100,000.00  174,500,000.00
+
+4. AGE, RATING AND VALUE BANDS (positive-value players only)
+age_at_snapshot
+Cohort       Band      Players  % of positive-value cohort
+-----------  --------  -------  --------------------------
+Goalkeepers  Under 21  279      13.35%                    
+Goalkeepers  21-24     573      27.42%                    
+Goalkeepers  25-28     474      22.68%                    
+Goalkeepers  29-32     405      19.38%                    
+Goalkeepers  33+       359      17.18%                    
+Outfield     Under 21  2523     15.24%                    
+Outfield     21-24     4891     29.54%                    
+Outfield     25-28     4566     27.58%                    
+Outfield     29-32     3112     18.80%                    
+Outfield     33+       1465     8.85%                     
+
+overall_rating
+Cohort       Band      Players  % of positive-value cohort
+-----------  --------  -------  --------------------------
+Goalkeepers  Below 60  604      28.90%                    
+Goalkeepers  60-69     992      47.46%                    
+Goalkeepers  70-79     438      20.96%                    
+Goalkeepers  80-84     41       1.96%                     
+Goalkeepers  85+       15       0.72%                     
+Outfield     Below 60  2883     17.41%                    
+Outfield     60-69     8993     54.32%                    
+Outfield     70-79     4256     25.71%                    
+Outfield     80-84     347      2.10%                     
+Outfield     85+       78       0.47%                     
+
+value_eur
+Cohort       Band              Players  % of positive-value cohort
+-----------  ----------------  -------  --------------------------
+Goalkeepers  0 < EUR < 1M      1462     69.95%                    
+Goalkeepers  1M <= EUR < 5M    486      23.25%                    
+Goalkeepers  5M <= EUR < 20M   107      5.12%                     
+Goalkeepers  20M <= EUR < 50M  27       1.29%                     
+Goalkeepers  EUR >= 50M        8        0.38%                     
+Outfield     0 < EUR < 1M      7884     47.62%                    
+Outfield     1M <= EUR < 5M    6840     41.31%                    
+Outfield     5M <= EUR < 20M   1320     7.97%                     
+Outfield     20M <= EUR < 50M  421      2.54%                     
+Outfield     EUR >= 50M        92       0.56%                     
+
+5. LISTED POSITIONS (a multi-position player appears once per listed position)
+Position totals overlap and must not be added as unique-player totals.
+LDM is retained as supplied; the cleaner flags its record for review.
+
+Cohort       Position  All   Positive EUR  Median age*  Median rating*  Median EUR* 
+-----------  --------  ----  ------------  -----------  --------------  ------------
+Goalkeepers  GK        2101  2090          26.00        64.00           500,000.00  
+Outfield     CM        4415  4398          25.00        66.00           1,100,000.00
+Outfield     CB        4125  4105          26.00        66.00           950,000.00  
+Outfield     ST        3407  3391          25.00        66.00           1,100,000.00
+Outfield     CDM       2969  2954          26.00        67.00           1,200,000.00
+Outfield     LM        2745  2735          25.00        66.00           1,200,000.00
+Outfield     RM        2714  2704          25.00        66.00           1,200,000.00
+Outfield     CAM       2525  2514          25.00        67.00           1,300,000.00
+Outfield     RB        2281  2268          26.00        66.00           925,000.00  
+Outfield     LB        2203  2193          25.00        66.00           1,000,000.00
+Outfield     LW        1238  1227          24.00        66.00           1,300,000.00
+Outfield     RW        1196  1183          24.00        66.00           1,200,000.00
+Outfield     LDM       1     1             34.00        74.00           2,700,000.00
+
+* Position medians use positive-value players only.
+
+INTERPRETATION
+- Age is measured at the source snapshot date, not today.
+- Positive value permits value comparisons; it does not imply transfer availability.
+- FC25 values and ratings are game estimates, not observed fees or match performance.
+- Zero values are retained in the table and are not treated as free transfers.
+- Contract flags describe source records, not verified current contract status.
+- No age, rating, club or contract cutoff has been applied to the positive-value pool.
+- This report describes the pool; it does not yet identify undervalued players.
+
+Iceberg current snapshot unchanged during analysis.
+PASS: recruitment-pool summary complete; cohort and band counts reconcile.
