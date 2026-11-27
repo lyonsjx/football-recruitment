@@ -1,0 +1,127 @@
+STRIKER FEATURE AUDIT
+Table: football.recruitment.players
+Iceberg snapshot ID: 1361375625474105649
+Source snapshot date: 2025-07-17
+Spark version: 3.5.9
+Analysis script SHA256: b69bd141ef45009249c00d6095ffb23526d762ee3ef46227f2650a1c1a971114
+All ST outfield players: 3407
+Excluded zero values: 16; excluded missing values: 0
+Positive-value ST players audited: 3391
+Position-review records retained: 1
+Validation: unique keys, one source date, core fields and value coverage passed.
+
+FEATURE COVERAGE AND VARIATION
+Valid ratings are whole numbers from 0 to 99. Statistics use valid values.
+SD is sample standard deviation; quartiles are exact percentiles.
+
+Feature           Valid  Missing  Invalid  Distinct  Min      P25      Median   P75      Max      Mean     SD
+----------------  -----  -------  -------  --------  -------  -------  -------  -------  -------  -------  -------
+finishing         3391   0        0        56        32.0000  61.0000  66.0000  71.0000  96.0000  66.2625  7.6345
+positioning       3391   0        0        56        38.0000  60.0000  66.0000  71.0000  95.0000  65.8092  8.3747
+shot_power        3391   0        0        54        40.0000  61.0000  67.0000  73.0000  94.0000  66.8991  8.6189
+acceleration      3391   0        0        68        27.0000  65.0000  72.0000  78.0000  97.0000  70.8670  10.5457
+sprint_speed      3391   0        0        65        30.0000  66.0000  72.0000  78.0000  97.0000  71.6691  9.9479
+ball_control      3391   0        0        54        38.0000  60.0000  66.0000  70.0000  92.0000  65.4034  7.9930
+dribbling         3391   0        0        55        36.0000  60.0000  65.0000  70.0000  93.0000  64.8033  8.2687
+short_passing     3391   0        0        55        33.0000  55.0000  61.0000  66.0000  91.0000  60.5978  8.8940
+heading_accuracy  3391   0        0        68        24.0000  55.0000  62.0000  69.0000  93.0000  61.3238  10.6742
+jumping           3391   0        0        66        29.0000  66.0000  74.0000  80.0000  95.0000  71.9555  10.9119
+strength          3391   0        0        68        28.0000  60.0000  69.0000  77.0000  95.0000  67.9555  12.0242
+stamina           3391   0        0        64        30.0000  58.0000  65.0000  72.0000  95.0000  64.7257  10.1882
+
+Complete, valid feature rows: 3391
+Rows excluded from correlation calculations: 0
+
+PEARSON CORRELATIONS: all 66 pairs, ordered by absolute correlation
+Review flag: abs(r) >= 0.85; a heuristic, not a removal rule.
+All pairs use the same complete, valid striker sample.
+
+Feature A         Feature B         Pearson r  Review
+----------------  ----------------  ---------  ------
+ball_control      dribbling         0.8969     yes
+finishing         positioning       0.8805     yes
+acceleration      sprint_speed      0.8593     yes
+ball_control      short_passing     0.8541     yes
+positioning       ball_control      0.8322
+jumping           strength          0.8174
+positioning       shot_power        0.8165
+dribbling         short_passing     0.8074
+finishing         shot_power        0.8045
+finishing         ball_control      0.7994
+heading_accuracy  jumping           0.7955
+shot_power        ball_control      0.7727
+positioning       short_passing     0.7709
+positioning       dribbling         0.7212
+shot_power        short_passing     0.7094
+finishing         short_passing     0.6965
+finishing         dribbling         0.6923
+shot_power        dribbling         0.6828
+heading_accuracy  strength          0.6524
+finishing         heading_accuracy  0.6456
+shot_power        jumping           0.6347
+positioning       jumping           0.6264
+positioning       heading_accuracy  0.6256
+finishing         jumping           0.6179
+shot_power        heading_accuracy  0.5944
+positioning       stamina           0.5280
+short_passing     stamina           0.4884
+shot_power        strength          0.4881
+ball_control      stamina           0.4837
+jumping           stamina           0.4738
+ball_control      jumping           0.4722
+shot_power        stamina           0.4645
+finishing         stamina           0.4615
+acceleration      dribbling         0.4487
+dribbling         stamina           0.4409
+ball_control      heading_accuracy  0.4232
+positioning       strength          0.4203
+short_passing     jumping           0.4104
+sprint_speed      dribbling         0.4049
+finishing         strength          0.4027
+short_passing     heading_accuracy  0.3702
+dribbling         jumping           0.3538
+sprint_speed      stamina           0.3162
+acceleration      stamina           0.3119
+heading_accuracy  stamina           0.3036
+strength          stamina           0.2984
+acceleration      ball_control      0.2896
+sprint_speed      ball_control      0.2707
+acceleration      strength          -0.2661
+acceleration      heading_accuracy  -0.2554
+acceleration      short_passing     0.2490
+dribbling         heading_accuracy  0.2453
+ball_control      strength          0.2319
+sprint_speed      short_passing     0.2216
+sprint_speed      jumping           0.2152
+short_passing     strength          0.2091
+positioning       sprint_speed      0.1707
+shot_power        sprint_speed      0.1583
+finishing         sprint_speed      0.1547
+sprint_speed      heading_accuracy  -0.1477
+positioning       acceleration      0.1441
+acceleration      jumping           0.1326
+finishing         acceleration      0.1284
+sprint_speed      strength          -0.1164
+shot_power        acceleration      0.1155
+dribbling         strength          0.0787
+
+AUDIT SUMMARY
+Proposed attributes: 12
+Missing feature cells: 0
+Invalid feature cells: 0
+Constant or empty attributes: 0
+Undefined correlations: 0
+Pairs flagged for review: 4
+
+INTERPRETATION
+- Correlation flags identify possible overlap, not interchangeable football skills.
+- Shared overall ability can also cause attributes to move together.
+- Standardising a feature changes its scale; it does not remove correlation.
+- Feature and domain weights still need an explicit choice before similarity scoring.
+- Age, value, overall rating and potential are not similarity features in this audit.
+- Multi-position players with ST are included once; goalkeepers are excluded.
+- Position-review flags are retained; no labels have been remapped.
+- This is a descriptive audit of FC25 attributes, not a validated recruitment model.
+
+Iceberg current snapshot unchanged during analysis.
+PASS: striker feature audit complete; quality checks passed; correlation review reported.
