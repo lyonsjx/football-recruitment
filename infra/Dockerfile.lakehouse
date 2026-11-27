@@ -1,0 +1,52 @@
+# Build infra/Dockerfile as football-recruitment-spark:3.5.9 first.
+# This derived image leaves the profiling/cleaning image unchanged.
+FROM football-recruitment-spark:3.5.9
+
+USER root
+
+# Download versioned Maven artifacts once at build time and verify their bytes.
+# GraphFrames needs both its Python package (in the base image) and JVM jars.
+RUN python3 - <<'PY'
+import hashlib
+import json
+import urllib.request
+from pathlib import Path
+
+artifacts = [
+    ("org/apache/iceberg/iceberg-spark-runtime-3.5_2.12/1.11.0/iceberg-spark-runtime-3.5_2.12-1.11.0.jar",
+     "94b8e36fc329f0293d44ba9e01b784a56e9501affec1842d898144c51f6e486a"),
+    ("org/apache/spark/spark-avro_2.12/3.5.9/spark-avro_2.12-3.5.9.jar",
+     "9dda7512c1052bcd3774cbe247572cd481d4481eb8a90b7c4865b23a12bbecf8"),
+    ("io/graphframes/graphframes-spark3_2.12/0.12.2/graphframes-spark3_2.12-0.12.2.jar",
+     "3f225d334b4b1f910c709a9d540c8471d425009446e5cde08924038c0d35ddc8"),
+    ("io/graphframes/graphframes-graphx-spark3_2.12/0.12.2/graphframes-graphx-spark3_2.12-0.12.2.jar",
+     "28ff87b81535002a6eb6693897a4b6998fa5df3ad7a0f444ffdaba7d74710ed6"),
+    ("org/apache/datasketches/datasketches-java/6.2.0/datasketches-java-6.2.0.jar",
+     "1b55103e1f7564150a0867eca4ce3bca13cd5935a32c199a5e738f8c5c24901a"),
+    ("org/apache/datasketches/datasketches-memory/3.0.2/datasketches-memory-3.0.2.jar",
+     "a3dbdec4de16bf2b0a4c9b1b253bd4064d587675fc76063f8972cdfa104c66cb"),
+]
+jars = Path("/opt/spark/jars")
+manifest = []
+for artifact, expected in artifacts:
+    url = "https://repo.maven.apache.org/maven2/" + artifact
+    with urllib.request.urlopen(url, timeout=120) as response:
+        content = response.read()
+    actual = hashlib.sha256(content).hexdigest()
+    if actual != expected:
+        raise ValueError(f"Checksum mismatch: {url}")
+    target = jars / artifact.rsplit("/", 1)[1]
+    target.write_bytes(content)
+    target.chmod(0o644)
+    manifest.append({"file": target.name, "url": url, "sha256": actual})
+
+# GraphFrames 0.12.2 requires DataSketches 6.2.0 / memory 3.0.2.
+# Remove the older copies in this derived image to avoid classpath ambiguity.
+for obsolete in ["datasketches-java-3.3.0.jar", "datasketches-memory-2.1.0.jar"]:
+    (jars / obsolete).unlink()
+Path("/opt/spark/football-jvm-dependencies.json").write_text(
+    json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+)
+PY
+
+USER spark

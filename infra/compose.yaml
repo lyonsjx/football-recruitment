@@ -1,0 +1,113 @@
+# Football project only. Invoke through infra/stack.sh for a fixed project name.
+# Spark, Iceberg and GraphFrames use the project HDFS network.
+name: football-recruitment
+
+x-hadoop-environment: &hadoop-environment
+  CORE-SITE.XML_fs.defaultFS: hdfs://namenode:8020
+  HDFS-SITE.XML_dfs.namenode.rpc-address: namenode:8020
+  HDFS-SITE.XML_dfs.namenode.name.dir: file:///var/lib/hadoop-hdfs/name
+  HDFS-SITE.XML_dfs.datanode.data.dir: file:///var/lib/hadoop-hdfs/data
+  HDFS-SITE.XML_dfs.replication: "1"
+  HDFS-SITE.XML_dfs.permissions.enabled: "false"
+  HDFS-SITE.XML_dfs.blocksize: "33554432"
+  HDFS-SITE.XML_dfs.client.use.datanode.hostname: "true"
+  HADOOP_HEAPSIZE_MAX: "512"
+
+services:
+  hdfs-volume-init:
+    image: apache/hadoop:3.4.3
+    platform: linux/amd64
+    user: "0:0"
+    restart: "no"
+    entrypoint: ["/bin/bash", "-ec"]
+    # Hadoop runs as uid 1000, gid 100 in this image. Change only volume roots.
+    command: ["chown 1000:100 /state/name /state/data"]
+    volumes:
+      - namenode-data:/state/name
+      - datanode-data:/state/data
+
+  namenode:
+    image: apache/hadoop:3.4.3
+    platform: linux/amd64
+    hostname: namenode
+    restart: "no"
+    stop_grace_period: 60s
+    environment: *hadoop-environment
+    command:
+      - /bin/bash
+      - -ec
+      - |
+        if [ -f /var/lib/hadoop-hdfs/name/current/VERSION ]; then
+          echo 'Existing NameNode metadata found; starting without formatting.'
+        elif [ -z "$$(ls -A /var/lib/hadoop-hdfs/name)" ]; then
+          echo 'Empty project volume; formatting the new NameNode once.'
+          hdfs namenode -format -nonInteractive
+        else
+          echo 'Refusing to format a nonempty volume with missing metadata.' >&2
+          exit 1
+        fi
+        exec hdfs namenode
+    ports:
+      - "127.0.0.1:19870:9870"
+    volumes:
+      - namenode-data:/var/lib/hadoop-hdfs/name
+    depends_on:
+      hdfs-volume-init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:9870/"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  datanode:
+    image: apache/hadoop:3.4.3
+    platform: linux/amd64
+    hostname: datanode
+    restart: "no"
+    stop_grace_period: 60s
+    environment: *hadoop-environment
+    command: ["hdfs", "datanode"]
+    volumes:
+      - datanode-data:/var/lib/hadoop-hdfs/data
+    depends_on:
+      hdfs-volume-init:
+        condition: service_completed_successfully
+      namenode:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "http://localhost:9864/"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  # Run jobs on demand: bash infra/stack.sh run --rm --no-deps spark SCRIPT
+  spark:
+    image: football-recruitment-lakehouse:3.5.9
+    build:
+      context: .
+      dockerfile: Dockerfile.lakehouse
+    profiles: ["jobs"]
+    restart: "no"
+    environment:
+      SPARK_LOCAL_IP: "127.0.0.1"
+    working_dir: /workspace
+    entrypoint: ["/opt/spark/bin/spark-submit"]
+    volumes:
+      - ..:/workspace:ro
+      - ../config/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+    depends_on:
+      namenode:
+        condition: service_healthy
+      datanode:
+        condition: service_healthy
+
+# Compose prefixes these names with the project name; no assignment volumes used.
+volumes:
+  namenode-data:
+  datanode-data:
+
+# Compose also creates a separate project network. Only the NameNode web UI
+# is published to the host, on localhost; HDFS clients run inside the network.

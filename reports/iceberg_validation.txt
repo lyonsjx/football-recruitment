@@ -1,0 +1,14 @@
+Local release checksums: passed
+Verified input rows: 18740
+Duplicate player/snapshot keys: 0
+Created Iceberg table: football.recruitment.players
+Iceberg row count verified: 18740
+Iceberg read-back: schema, row count and all records match
+Table: football.recruitment.players
+Rows: 18740
+Columns: 97
+Snapshot ID: 1361375625474105649
+HDFS table location: hdfs://namenode:8020/football/warehouse/recruitment/players
+HDFS metadata file: hdfs://namenode:8020/football/warehouse/recruitment/players/metadata/v1.metadata.json
+HDFS data files: 1
+PASS: cleaned players are verified in Iceberg on HDFS.
