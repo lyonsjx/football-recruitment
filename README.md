@@ -4,7 +4,9 @@ DS8003 group project for reproducible football-player data preparation and recru
 
 The data pipeline is working: **18,773 source rows and 74 columns become 18,740 cleaned rows and 97 columns**, stored in `football.recruitment.players` as an Iceberg table on HDFS. The import checks every record against the local cleaned release. Spark, HDFS, Iceberg and GraphFrames have also passed a small graph integration check.
 
-Recruitment scoring, the player relationship graph and evaluation are the next project stage. The integration check uses a synthetic graph to verify the libraries and storage.
+The integration check uses a synthetic graph to verify the libraries and storage. A separate [verified reproduction of Eve's recruitment analysis](reproduction/eve/README.md) now includes the full cleaning, clustering, valuation, age, and replacement-graph workflow. Its additional analysis filters leave 16,557 outfield players; it preserves the existing 18,740-player group table.
+
+The corrected reference analysis retains 726 undervalued players and 8,730 graph players. Exact currency parsing fixes 54 €1 errors without changing the original flags or replacement recommendations. The [reproduction guide](reproduction/eve/README.md) links the code, validation evidence, saved-model packages, and the distinction between reference replay and fresh training.
 
 ## Technology roles
 
@@ -185,6 +187,7 @@ For an agreed change to cleaning rules on the same reviewed source, the cleaner 
 | `src/` | Profiling, cleaning, stack checks and player import code |
 | `data/README.md` | Source instructions, cleaning rules and data limitations |
 | `reports/` | Aggregate profiling and validation results |
+| `reproduction/eve/` | Corrected Eve reproduction, methodology, aggregate evidence, and complete release-package links |
 | `docs/`, `notebooks/`, `tests/`, `src/findings/` | Places for subsequent project documentation, exploration, tests and analysis |
 
 ## Technical references

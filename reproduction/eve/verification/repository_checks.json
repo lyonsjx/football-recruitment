@@ -1,0 +1,28 @@
+{
+  "unchanged_verified_pipeline_files": [
+    "scripts/step7_replacements.py",
+    "scripts/step2_clean_iceberg.py",
+    "scripts/money.py",
+    "scripts/step7b_followup.py",
+    "scripts/runtime.py",
+    "scripts/step5_league_strength.py",
+    "scripts/final_verify.py",
+    "scripts/step6_age_potential.py",
+    "scripts/step3_archetypes.py",
+    "scripts/verify_models.py",
+    "scripts/prepare_input.py",
+    "scripts/step4_undervalued.py",
+    "run.py",
+    "audit_fixed.py",
+    "compare_training.py",
+    "manifest.json",
+    "spark-defaults.conf"
+  ],
+  "restore_verified_bundle": "635 files restored; second restore skipped all 635 identical files",
+  "incorrect_bundle_rejected_before_writes": true,
+  "conflicting_local_file_preserved_without_partial_restore": true,
+  "generated_player_data_models_and_archives_ignored_by_git": true,
+  "credential_pattern_scan_passed": true,
+  "local_audit": "15/15 original-output comparisons passed after restore",
+  "training_comparison": "16,557 identical assignments and valuations; 728 flags in both saved fresh fits"
+}

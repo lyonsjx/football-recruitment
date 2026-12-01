@@ -1,0 +1,85 @@
+--- original/step5_league_strength.py
++++ fixed/step5_league_strength.py
+@@ -15,8 +15,8 @@
+   Compared on the same players (full leagues, 10+ peers in both versions).
+ 
+ Iceberg tables:
+-  fc.fc25.league_strength  - league, avg overall, tier
+-  fc.fc25.valuation_league - Version B value ratio per player
++  fc.run.league_strength  - league, avg overall, tier
++  fc.run.valuation_league - Version B value ratio per player
+ Outputs:
+   outputs/tables/step5_league_tiers.csv
+   outputs/tables/step5_version_comparison.csv  - flagged counts, overlap, rank correlation
+@@ -28,11 +28,11 @@
+   outputs/tables/step5_ratios.csv              - A and B ratio per player (for charts)
+ """
+ import csv
++from runtime import OUT, HDFS_BASE, MODE, RUN_DIR
+ from datetime import datetime
+ from pyspark.sql import SparkSession
+ 
+ HDFS = "hdfs://namenode:8020"
+-OUT = "/opt/spark/apps/final/outputs/tables"
+ RATIO_CUTOFF = 0.75
+ MIN_PEERS = 10
+ N_TIERS = 4
+@@ -43,7 +43,8 @@
+                  "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+          .config("spark.sql.catalog.fc", "org.apache.iceberg.spark.SparkCatalog")
+          .config("spark.sql.catalog.fc.type", "hadoop")
+-         .config("spark.sql.catalog.fc.warehouse", f"{HDFS}/user/fc/warehouse")
++         .config("spark.sql.catalog.fc.warehouse", HDFS_BASE + "/warehouse")
++         .config("spark.sql.adaptive.enabled", "false")
+          .getOrCreate())
+ spark.sparkContext.setLogLevel("ERROR")
+ print(f"Step 5 run at {datetime.now():%Y-%m-%d %H:%M}")
+@@ -64,10 +65,10 @@
+     SELECT league_id, league, n_clubs, n_players, avg_overall, median_value_m,
+            NTILE({N_TIERS}) OVER (ORDER BY avg_overall DESC) AS tier,
+            RANK() OVER (ORDER BY avg_overall DESC) AS strength_rank
+-    FROM fc.fc25.leagues WHERE NOT partial_league
++    FROM fc.run.leagues WHERE NOT partial_league
+ """)
+-strength.writeTo("fc.fc25.league_strength").createOrReplace()
+-ls = spark.table("fc.fc25.league_strength")
++strength.writeTo("fc.run.league_strength").create()
++ls = spark.table("fc.run.league_strength")
+ ls.orderBy("strength_rank").show(40, truncate=False)
+ save_csv(ls.orderBy("strength_rank"), "step5_league_tiers.csv")
+ 
+@@ -75,14 +76,14 @@
+     SELECT tier, COUNT(*) AS leagues, SUM(n_players) AS players,
+            ROUND(MIN(avg_overall), 2) AS min_avg_overall, ROUND(MAX(avg_overall), 2) AS max_avg_overall,
+            ROUND(AVG(median_value_m), 2) AS avg_league_median_value_m
+-    FROM fc.fc25.league_strength GROUP BY tier ORDER BY tier
++    FROM fc.run.league_strength GROUP BY tier ORDER BY tier
+ """).show()
+ 
+ #2: Version B: peers in same tier
+ print("===== 2. Version B: peers also in the same league tier =====")
+ spark.sql("""
+     CREATE OR REPLACE TEMP VIEW pt AS
+-    SELECT p.*, s.tier FROM fc.fc25.players p JOIN fc.fc25.league_strength s ON p.league_id = s.league_id
++    SELECT p.*, s.tier FROM fc.run.players p JOIN fc.run.league_strength s ON p.league_id = s.league_id
+ """)
+ spark.sql("""
+     CREATE OR REPLACE TEMP VIEW expanded AS
+@@ -106,7 +107,7 @@
+          AND q.overall_rating = e.o AND q.age = e.a AND q.player_id <> e.player_id
+         GROUP BY e.player_id) s
+       ON p.player_id = s.player_id
+-""").writeTo("fc.fc25.valuation_league").createOrReplace()
++""").writeTo("fc.run.valuation_league").create()
+ 
+ # both versions side by side, same players (10+ peers in both)
+ spark.sql(f"""
+@@ -118,7 +119,7 @@
+            CASE WHEN v.undervalued AND b.undervalued_b THEN 'kept'
+                 WHEN v.undervalued THEN 'dropped'
+                 WHEN b.undervalued_b THEN 'new' ELSE 'neither' END AS status
+-    FROM fc.fc25.valuation v JOIN fc.fc25.valuation_league b ON v.player_id = b.player_id
++    FROM fc.run.valuation v JOIN fc.run.valuation_league b ON v.player_id = b.player_id
+     WHERE v.n_peers >= {MIN_PEERS} AND b.n_peers_b >= {MIN_PEERS}
+ """)
+ spark.table("ab").cache()
