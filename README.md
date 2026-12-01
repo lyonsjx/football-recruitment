@@ -6,9 +6,9 @@ The data pipeline is working: **18,773 source rows and 74 columns become 18,740 
 
 The integration check uses a synthetic graph to verify the libraries and storage. A separate [verified reproduction of Eve's recruitment analysis](reproduction/eve/README.md) now includes the full cleaning, clustering, valuation, age, and replacement-graph workflow. Its additional analysis filters leave 16,557 outfield players; it preserves the existing 18,740-player group table.
 
-The corrected reference analysis retains 726 undervalued players and 8,730 graph players. Exact currency parsing fixes 54 €1 errors without changing the original flags or replacement recommendations. The [reproduction guide](reproduction/eve/README.md) links the code, validation evidence, saved-model packages, and the distinction between reference replay and fresh training.
+The submitted analysis now uses one reproducible **728-player fresh-fit baseline**. The [professor reproduction guide](reproduction/eve/SUBMISSION.md) gives the commands and exact expected results. Both independent refitting and published-model reproduction must match 36 full result tables and the same flagged player IDs. Eve's original 726-player list is an explicitly labeled historical comparison.
 
-The completed [DS8003 report and figure gallery](reports/final/README.md) contain a 19-page report and 25 figures. Both full report runs executed all stages, including the graph. A fresh fit flags 728 players but shares only 571 with the reference shortlist; the report explains that sensitivity. [Reporting instructions](reproduction/eve/reporting/README.md) and the private release preserve the builders, full run evidence, and saved models. Presentation duties for Tardu Akinci and Gadmar Belamide are recorded as planned.
+The revised [19-page report and 25-figure gallery](reports/final/README.md) use the submission baseline throughout, including its cluster labels, league comparisons and prospect examples. The [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v1) includes fitted models, complete runs, the report and instructions for the separately supplied raw input. Exact currency parsing and consistent full-precision threshold checks remain in place. Tardu Akinci and Gadmar Belamide's presentation duties are marked planned.
 
 ## Technology roles
 

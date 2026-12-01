@@ -1,0 +1,18 @@
+{
+  "mode": "train",
+  "source_sha256": "576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7",
+  "hdfs_input": "hdfs://namenode:8020/football/corrected_reproduction/submission_train/raw/source.csv",
+  "spark": "3.5.9",
+  "master": "local[2]",
+  "iceberg": "1.11.0",
+  "graphframes": "0.12.2",
+  "money_parser_tests_passed": 11,
+  "group_table_exists": true,
+  "group_rows": 18740,
+  "group_snapshots": [
+    {
+      "snapshot_id": 1361375625474105649,
+      "operation": "append"
+    }
+  ]
+}

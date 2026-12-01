@@ -1,0 +1,23 @@
+[
+  {
+    "group": "DEF",
+    "scaler_reloaded": true,
+    "rows": 6168,
+    "assignment_mismatches": 0,
+    "kmeans_reloaded": true
+  },
+  {
+    "group": "MID",
+    "scaler_reloaded": true,
+    "rows": 7301,
+    "assignment_mismatches": 0,
+    "kmeans_reloaded": true
+  },
+  {
+    "group": "FWD",
+    "scaler_reloaded": true,
+    "rows": 3088,
+    "assignment_mismatches": 0,
+    "kmeans_reloaded": true
+  }
+]

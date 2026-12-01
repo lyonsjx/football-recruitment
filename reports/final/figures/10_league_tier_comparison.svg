@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-11-30T20:26:18.229228</dc:date>
+    <dc:date>2026-11-30T21:22:50.823993</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -42,7 +42,7 @@ z
      <g id="line2d_1">
       <path d="M 72.211602 199.556
 L 72.211602 68.656
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_2"/>
      <g id="text_1">
@@ -53,7 +53,7 @@ L 72.211602 68.656
      <g id="line2d_3">
       <path d="M 123.091367 199.556
 L 123.091367 68.656
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_4"/>
      <g id="text_2">
@@ -64,7 +64,7 @@ L 123.091367 68.656
      <g id="line2d_5">
       <path d="M 173.971133 199.556
 L 173.971133 68.656
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_6"/>
      <g id="text_3">
@@ -75,7 +75,7 @@ L 173.971133 68.656
      <g id="line2d_7">
       <path d="M 224.850898 199.556
 L 224.850898 68.656
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_8"/>
      <g id="text_4">
@@ -91,7 +91,7 @@ L 224.850898 68.656
      <g id="line2d_9">
       <path d="M 44.43125 199.556
 L 252.63125 199.556
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_10"/>
      <g id="text_6">
@@ -100,75 +100,86 @@ L 252.63125 199.556
     </g>
     <g id="ytick_2">
      <g id="line2d_11">
-      <path d="M 44.43125 173.143571
-L 252.63125 173.143571
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 44.43125 173.798424
+L 252.63125 173.798424
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_12"/>
      <g id="text_7">
-      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="176.893571" transform="rotate(-0 40.93125 176.893571)">2.5</text>
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="177.548424" transform="rotate(-0 40.93125 177.548424)">2.5</text>
      </g>
     </g>
     <g id="ytick_3">
      <g id="line2d_13">
-      <path d="M 44.43125 146.731141
-L 252.63125 146.731141
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 44.43125 148.040848
+L 252.63125 148.040848
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_14"/>
      <g id="text_8">
-      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="150.481141" transform="rotate(-0 40.93125 150.481141)">5.0</text>
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="151.790848" transform="rotate(-0 40.93125 151.790848)">5.0</text>
      </g>
     </g>
     <g id="ytick_4">
      <g id="line2d_15">
-      <path d="M 44.43125 120.318712
-L 252.63125 120.318712
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 44.43125 122.283273
+L 252.63125 122.283273
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_16"/>
      <g id="text_9">
-      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="124.068712" transform="rotate(-0 40.93125 124.068712)">7.5</text>
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="126.033273" transform="rotate(-0 40.93125 126.033273)">7.5</text>
      </g>
     </g>
     <g id="ytick_5">
      <g id="line2d_17">
-      <path d="M 44.43125 93.906282
-L 252.63125 93.906282
-" clip-path="url(#pf3c7bea2cd)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 44.43125 96.525697
+L 252.63125 96.525697
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_18"/>
      <g id="text_10">
-      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="97.656282" transform="rotate(-0 40.93125 97.656282)">10.0</text>
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="100.275697" transform="rotate(-0 40.93125 100.275697)">10.0</text>
      </g>
     </g>
-    <g id="text_11">
+    <g id="ytick_6">
+     <g id="line2d_19">
+      <path d="M 44.43125 70.768121
+L 252.63125 70.768121
+" clip-path="url(#pd970530e6e)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="40.93125" y="74.518121" transform="rotate(-0 40.93125 74.518121)">12.5</text>
+     </g>
+    </g>
+    <g id="text_12">
      <text style="font-size: 12px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="16.2" y="134.106" transform="rotate(-90 16.2 134.106)">Flagged in common cohort (%)</text>
     </g>
    </g>
    <g id="patch_3">
     <path d="M 53.894886 199.556
 L 72.211602 199.556
-L 72.211602 192.16052
-L 53.894886 192.16052
+L 72.211602 194.404485
+L 53.894886 194.404485
 z
-" clip-path="url(#pf3c7bea2cd)" style="fill: #2166ac"/>
+" clip-path="url(#pd970530e6e)" style="fill: #2166ac"/>
    </g>
    <g id="patch_4">
     <path d="M 104.774652 199.556
 L 123.091367 199.556
-L 123.091367 180.539051
-L 104.774652 180.539051
+L 123.091367 179.980242
+L 104.774652 179.980242
 z
-" clip-path="url(#pf3c7bea2cd)" style="fill: #2166ac"/>
+" clip-path="url(#pd970530e6e)" style="fill: #2166ac"/>
    </g>
    <g id="patch_5">
     <path d="M 155.654417 199.556
 L 173.971133 199.556
-L 173.971133 154.126621
-L 155.654417 154.126621
+L 173.971133 157.313576
+L 155.654417 157.313576
 z
-" clip-path="url(#pf3c7bea2cd)" style="fill: #2166ac"/>
+" clip-path="url(#pd970530e6e)" style="fill: #2166ac"/>
    </g>
    <g id="patch_6">
     <path d="M 206.534183 199.556
@@ -176,39 +187,39 @@ L 224.850898 199.556
 L 224.850898 74.889333
 L 206.534183 74.889333
 z
-" clip-path="url(#pf3c7bea2cd)" style="fill: #2166ac"/>
+" clip-path="url(#pd970530e6e)" style="fill: #2166ac"/>
    </g>
    <g id="patch_7">
     <path d="M 72.211602 199.556
 L 90.528317 199.556
-L 90.528317 171.030576
-L 72.211602 171.030576
+L 90.528317 172.768121
+L 72.211602 172.768121
 z
-" clip-path="url(#pf3c7bea2cd)" style="fill: #16877a"/>
+" clip-path="url(#pd970530e6e)" style="fill: #16877a"/>
    </g>
    <g id="patch_8">
     <path d="M 123.091367 199.556
 L 141.408083 199.556
-L 141.408083 157.296113
-L 123.091367 157.296113
+L 141.408083 158.343879
+L 123.091367 158.343879
 z
-" clip-path="url(#pf3c7bea2cd)" style="fill: #16877a"/>
+" clip-path="url(#pd970530e6e)" style="fill: #16877a"/>
    </g>
    <g id="patch_9">
     <path d="M 173.971133 199.556
 L 192.287848 199.556
-L 192.287848 146.731141
-L 173.971133 146.731141
+L 192.287848 152.162061
+L 173.971133 152.162061
 z
-" clip-path="url(#pf3c7bea2cd)" style="fill: #16877a"/>
+" clip-path="url(#pd970530e6e)" style="fill: #16877a"/>
    </g>
    <g id="patch_10">
     <path d="M 224.850898 199.556
 L 243.167614 199.556
-L 243.167614 138.279164
-L 224.850898 138.279164
+L 243.167614 141.85903
+L 224.850898 141.85903
 z
-" clip-path="url(#pf3c7bea2cd)" style="fill: #16877a"/>
+" clip-path="url(#pd970530e6e)" style="fill: #16877a"/>
    </g>
    <g id="patch_11">
     <path d="M 44.43125 199.556
@@ -229,7 +240,7 @@ L 51.63125 76.256
 z
 " style="fill: #2166ac"/>
     </g>
-    <g id="text_12">
+    <g id="text_13">
      <text style="font-size: 8px; font-family: 'Carlito'; text-anchor: start; fill: #262626" x="74.03125" y="81.856" transform="rotate(-0 74.03125 81.856)">Any-league peers</text>
     </g>
     <g id="patch_14">
@@ -240,7 +251,7 @@ L 51.63125 88.256
 z
 " style="fill: #16877a"/>
     </g>
-    <g id="text_13">
+    <g id="text_14">
      <text style="font-size: 8px; font-family: 'Carlito'; text-anchor: start; fill: #262626" x="74.03125" y="93.856" transform="rotate(-0 74.03125 93.856)">Same-tier peers</text>
     </g>
    </g>
@@ -256,125 +267,125 @@ z
    </g>
    <g id="matplotlib.axis_3">
     <g id="xtick_5">
-     <g id="line2d_19">
+     <g id="line2d_21">
       <path d="M 336.833847 199.556
 L 336.833847 68.656
-" clip-path="url(#pa5bced5b75)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd841f10399)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
-     <g id="line2d_20"/>
-     <g id="text_14">
+     <g id="line2d_22"/>
+     <g id="text_15">
       <text style="font-size: 10px; font-family: 'Carlito'; fill: #262626" transform="translate(324.13541 211.659516)">A only</text>
       <text style="font-size: 10px; font-family: 'Carlito'; fill: #262626" transform="translate(319.088535 223.866547)">Dropped</text>
      </g>
     </g>
     <g id="xtick_6">
-     <g id="line2d_21">
+     <g id="line2d_23">
       <path d="M 404.43125 199.556
 L 404.43125 68.656
-" clip-path="url(#pa5bced5b75)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd841f10399)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
-     <g id="line2d_22"/>
-     <g id="text_15">
+     <g id="line2d_24"/>
+     <g id="text_16">
       <text style="font-size: 10px; font-family: 'Carlito'; fill: #262626" transform="translate(388.907812 211.659516)">A and B</text>
       <text style="font-size: 10px; font-family: 'Carlito'; fill: #262626" transform="translate(386.44375 223.866547)">Retained</text>
      </g>
     </g>
     <g id="xtick_7">
-     <g id="line2d_23">
+     <g id="line2d_25">
       <path d="M 472.028653 199.556
 L 472.028653 68.656
-" clip-path="url(#pa5bced5b75)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+" clip-path="url(#pd841f10399)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
-     <g id="line2d_24"/>
-     <g id="text_16">
+     <g id="line2d_26"/>
+     <g id="text_17">
       <text style="font-size: 10px; font-family: 'Carlito'; fill: #262626" transform="translate(459.503653 211.659516)">B only</text>
       <text style="font-size: 10px; font-family: 'Carlito'; fill: #262626" transform="translate(462.763809 223.866547)">New</text>
      </g>
     </g>
    </g>
    <g id="matplotlib.axis_4">
-    <g id="ytick_6">
-     <g id="line2d_25">
-      <path d="M 300.33125 199.556
-L 508.53125 199.556
-" clip-path="url(#pa5bced5b75)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
-     </g>
-     <g id="line2d_26"/>
-     <g id="text_17">
-      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="203.306" transform="rotate(-0 296.83125 203.306)">0</text>
-     </g>
-    </g>
     <g id="ytick_7">
      <g id="line2d_27">
-      <path d="M 300.33125 167.235012
-L 508.53125 167.235012
-" clip-path="url(#pa5bced5b75)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 300.33125 199.556
+L 508.53125 199.556
+" clip-path="url(#pd841f10399)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_28"/>
      <g id="text_18">
-      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="170.985012" transform="rotate(-0 296.83125 170.985012)">100</text>
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="203.306" transform="rotate(-0 296.83125 203.306)">0</text>
      </g>
     </g>
     <g id="ytick_8">
      <g id="line2d_29">
-      <path d="M 300.33125 134.914025
-L 508.53125 134.914025
-" clip-path="url(#pa5bced5b75)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 300.33125 167.235012
+L 508.53125 167.235012
+" clip-path="url(#pd841f10399)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_30"/>
      <g id="text_19">
-      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="138.664025" transform="rotate(-0 296.83125 138.664025)">200</text>
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="170.985012" transform="rotate(-0 296.83125 170.985012)">100</text>
      </g>
     </g>
     <g id="ytick_9">
      <g id="line2d_31">
-      <path d="M 300.33125 102.593037
-L 508.53125 102.593037
-" clip-path="url(#pa5bced5b75)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 300.33125 134.914025
+L 508.53125 134.914025
+" clip-path="url(#pd841f10399)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_32"/>
      <g id="text_20">
-      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="106.343037" transform="rotate(-0 296.83125 106.343037)">300</text>
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="138.664025" transform="rotate(-0 296.83125 138.664025)">200</text>
      </g>
     </g>
     <g id="ytick_10">
      <g id="line2d_33">
-      <path d="M 300.33125 70.272049
-L 508.53125 70.272049
-" clip-path="url(#pa5bced5b75)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+      <path d="M 300.33125 102.593037
+L 508.53125 102.593037
+" clip-path="url(#pd841f10399)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
      </g>
      <g id="line2d_34"/>
      <g id="text_21">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="106.343037" transform="rotate(-0 296.83125 106.343037)">300</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_35">
+      <path d="M 300.33125 70.272049
+L 508.53125 70.272049
+" clip-path="url(#pd841f10399)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_36"/>
+     <g id="text_22">
       <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="296.83125" y="74.022049" transform="rotate(-0 296.83125 74.022049)">400</text>
      </g>
     </g>
-    <g id="text_22">
+    <g id="text_23">
      <text style="font-size: 12px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="274.625" y="134.106" transform="rotate(-90 274.625 134.106)">Players</text>
     </g>
    </g>
    <g id="patch_16">
     <path d="M 309.794886 199.556
 L 363.872808 199.556
-L 363.872808 126.833778
-L 309.794886 126.833778
+L 363.872808 120.36958
+L 309.794886 120.36958
 z
-" clip-path="url(#pa5bced5b75)" style="fill: #2166ac"/>
+" clip-path="url(#pd841f10399)" style="fill: #2166ac"/>
    </g>
    <g id="patch_17">
     <path d="M 377.392289 199.556
 L 431.470211 199.556
-L 431.470211 90.957481
-L 377.392289 90.957481
+L 431.470211 97.098469
+L 377.392289 97.098469
 z
-" clip-path="url(#pa5bced5b75)" style="fill: #84909c"/>
+" clip-path="url(#pd841f10399)" style="fill: #84909c"/>
    </g>
    <g id="patch_18">
     <path d="M 444.989692 199.556
 L 499.067614 199.556
-L 499.067614 120.69279
-L 444.989692 120.69279
+L 499.067614 119.399951
+L 444.989692 119.399951
 z
-" clip-path="url(#pa5bced5b75)" style="fill: #16877a"/>
+" clip-path="url(#pd841f10399)" style="fill: #16877a"/>
    </g>
    <g id="patch_19">
     <path d="M 300.33125 199.556
@@ -386,28 +397,28 @@ L 300.33125 68.656
 L 508.53125 199.556
 " style="fill: none; stroke: #cccccc; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="text_23">
-    <text style="font-size: 11px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="336.833847" y="124.248099" transform="rotate(-0 336.833847 124.248099)">225</text>
-   </g>
    <g id="text_24">
-    <text style="font-size: 11px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="404.43125" y="88.371802" transform="rotate(-0 404.43125 88.371802)">336</text>
+    <text style="font-size: 11px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="336.833847" y="117.783901" transform="rotate(-0 336.833847 117.783901)">245</text>
    </g>
    <g id="text_25">
-    <text style="font-size: 11px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="472.028653" y="118.107111" transform="rotate(-0 472.028653 118.107111)">244</text>
+    <text style="font-size: 11px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="404.43125" y="94.51279" transform="rotate(-0 404.43125 94.51279)">317</text>
    </g>
    <g id="text_26">
-    <text style="font-size: 12px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="404.43125" y="58.656" transform="rotate(-0 404.43125 58.656)">13,799 eligible in both versions</text>
+    <text style="font-size: 11px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="472.028653" y="116.814272" transform="rotate(-0 472.028653 116.814272)">248</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 12px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="404.43125" y="58.656" transform="rotate(-0 404.43125 58.656)">13,868 eligible in both versions</text>
    </g>
   </g>
-  <g id="text_27">
+  <g id="text_28">
    <text style="font-weight: 700; font-size: 15px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="261.33125" y="18.45" transform="rotate(-0 261.33125 18.45)">League-aware peers materially change the recruitment shortlist</text>
   </g>
  </g>
  <defs>
-  <clipPath id="pf3c7bea2cd">
+  <clipPath id="pd970530e6e">
    <rect x="44.43125" y="68.656" width="208.2" height="130.9"/>
   </clipPath>
-  <clipPath id="pa5bced5b75">
+  <clipPath id="pd841f10399">
    <rect x="300.33125" y="68.656" width="208.2" height="130.9"/>
   </clipPath>
  </defs>

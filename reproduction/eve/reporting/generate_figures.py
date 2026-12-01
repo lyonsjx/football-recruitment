@@ -11,6 +11,7 @@ from matplotlib import font_manager, colors, patches, ticker
 
 ROOT = Path(__file__).resolve().parents[1]
 p = argparse.ArgumentParser(); p.add_argument('--reference-run', default='report_reference')
+p.add_argument('--primary-run', default='report_training')
 p.add_argument('--training-run', default='report_training'); p.add_argument('--output', required=True, type=Path)
 p.add_argument('--font', type=Path); a = p.parse_args()
 OUT = a.output.resolve(); FIG = OUT / 'figures'; FIG.mkdir(parents=True, exist_ok=True)
@@ -31,8 +32,9 @@ C = {'DEF':'#2166AC','MID':'#16877A','FWD':'#D49424'}
 BLUE, TEAL, ORANGE, RED, GRAY = '#2166AC','#16877A','#D49424','#B64D48','#84909C'
 paths = {}; figures = []
 
-def read(name, mode='reference'):
-    folder = ROOT / 'reference/tables' if mode == 'archive' else ROOT / 'runs' / (a.reference_run if mode == 'reference' else a.training_run) / 'tables'
+def read(name, mode='primary'):
+    run_id = {'primary': a.primary_run, 'reference': a.reference_run, 'training': a.training_run}.get(mode)
+    folder = ROOT / 'reference/tables' if mode == 'archive' else ROOT / 'runs' / run_id / 'tables'
     path = folder / name; paths[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
     return pd.read_csv(path)
 
@@ -51,12 +53,13 @@ def save(fig, key, title, caption, sources, main=False):
     plt.close(fig)
 
 players = read('audit_players.csv'); val = read('step4_valuation.csv'); tv = read('step4_valuation.csv','training')
+reference_values = read('step4_valuation.csv', 'reference')
 agep = read('step6_players.csv'); leagues = read('step2_leagues.csv'); tiers = read('step5_league_tiers.csv')
 summary = read('step3_cluster_summary.csv'); profiles = read('step3_cluster_profiles.csv').set_index('archetype')
 order = [f'{g}-{k}' for g in ['DEF','MID','FWD'] for k in [1,2,3]]; profiles = profiles.loc[order]
 archive_k = read('step3_k_selection.csv','archive'); train_k = read('step3_k_selection.csv','training')
-audit = read('report_column_audit.csv'); precise = json.loads((ROOT/'runs'/a.reference_run/'evidence/regression_full_precision.json').read_text())
-raw_stats = json.loads((ROOT/'runs'/a.reference_run/'evidence/report_statistics.json').read_text())
+audit = read('report_column_audit.csv'); precise = json.loads((ROOT/'runs'/a.primary_run/'evidence/regression_full_precision.json').read_text())
+raw_stats = json.loads((ROOT/'runs'/a.primary_run/'evidence/report_statistics.json').read_text())
 graphstats = read('step7_graph_stats.csv').iloc[0].to_dict(); compare = read('step5_version_comparison.csv').iloc[0].to_dict()
 recommend = read('step7b_recommended.csv'); main_rec = recommend[recommend.rule.str.startswith('Like-for-like')].copy()
 candidates = read('step7_candidates.csv'); stars = list(main_rec.star)
@@ -65,8 +68,8 @@ short_names = {'Marcos Llorente':'Llorente','Alexander Sørloth':'Sørloth','Ron
                'Manuel Locatelli':'Locatelli','Manuel Obafemi Akanji':'Akanji'}
 
 # Exact dataset and model comparisons, including arbitrary cluster-label alignment.
-vf = set(val.loc[bools(val.undervalued),'player_id']); tf = set(tv.loc[bools(tv.undervalued),'player_id'])
-joined = val[['player_id','position_group','archetype']].merge(tv[['player_id','archetype']], on='player_id', suffixes=('_ref','_train'))
+vf = set(reference_values.loc[bools(reference_values.undervalued),'player_id']); tf = set(tv.loc[bools(tv.undervalued),'player_id'])
+joined = reference_values[['player_id','position_group','archetype']].merge(tv[['player_id','archetype']], on='player_id', suffixes=('_ref','_train'))
 stability = []; matrices = {}
 choose2 = lambda x: np.asarray(x)*(np.asarray(x)-1)/2
 for group in ['DEF','MID','FWD']:
@@ -78,14 +81,14 @@ for group in ['DEF','MID','FWD']:
     ari = (nij-expected)/(.5*(r+c)-expected)
     stability.append({'position_group':group,'players':n,'changed_after_label_alignment':int(n-np.trace(aligned)),
                       'adjusted_rand_index':float(ari),'column_alignment':[labels[i] for i in perm]})
-metrics = {'reference_run':a.reference_run,'training_run':a.training_run,'raw':raw_stats,
+metrics = {'primary_run':a.primary_run, 'primary_mode':'fresh fitted submission', 'flags':int(bools(val.undervalued).sum()), 'reference_run':a.reference_run,'training_run':a.training_run,'raw':raw_stats,
            'cleaned':len(players),'eligible':int(val.n_peers.ge(10).sum()),'reference_flags':len(vf),'fresh_flags':len(tf),
            'flag_overlap':len(vf&tf),'reference_only':len(vf-tf),'fresh_only':len(tf-vf),
            'flag_jaccard':len(vf&tf)/len(vf|tf),'cluster_stability':stability,
            'league_comparison':compare,'graph':graphstats,'regression':precise,
            'recommendations':main_rec.to_dict('records'),
            'full_league_players':len(agep),'full_leagues':len(tiers),'partial_leagues':int(bools(leagues.partial_league).sum()),
-           'young_under_23_flagged':int((agep.age.le(23)&bools(agep.undervalued_b)).sum())}
+           'young_age_le23_flagged':int((agep.age.le(23)&bools(agep.undervalued_b)).sum())}
 
 # 01: architecture, deliberately describing the actual local execution.
 fig, ax = plt.subplots(figsize=(7.2,3.0)); ax.set(xlim=(0,10),ylim=(0,4)); ax.axis('off')
@@ -151,10 +154,10 @@ save(fig,'07_position_overlap','A listed position can contain several playing st
 sens=read('step4_threshold_sensitivity.csv'); eligible=val[val.n_peers.ge(10)]
 fig,axes=plt.subplots(1,2,figsize=(7.2,3.25)); axes[0].hist(eligible.value_ratio,bins=np.arange(0,2.01,.04),color=BLUE)
 axes[0].axvline(.75,color=RED,ls='--'); axes[0].set(xlabel='Value / peer median',ylabel='Eligible players',xlim=(.3,1.7),title='Peer-relative values')
-axes[1].plot(sens.cutoff,sens.flagged,'o-',color=TEAL); axes[1].scatter([.75],[726],color=RED,zorder=5)
+axes[1].plot(sens.cutoff,sens.flagged,'o-',color=TEAL); axes[1].scatter([.75],[metrics['flags']],color=RED,zorder=5)
 for _,r in sens.iterrows(): axes[1].annotate(f'{int(r.flagged):,}',(r.cutoff,r.flagged),xytext=(0,7),textcoords='offset points',ha='center',fontsize=10)
 axes[1].set(xlabel='Strict ratio cutoff',ylabel='Flagged players',ylim=(0,1450),title='Threshold sensitivity')
-save(fig,'08_valuation_and_threshold','The 0.75 rule flags 726 of 16,205 eligible players',
+save(fig,'08_valuation_and_threshold',f'The 0.75 rule flags {metrics["flags"]:,} of {metrics["eligible"]:,} eligible players',
      'Peers share an archetype and lie within ±2 overall-rating points and ±2 years, excluding self; at least ten peers are required. Thresholds use unrounded ratios. The histogram display is restricted to 0.3–1.7.', ['step4_valuation.csv','step4_threshold_sensitivity.csv'],True)
 bl=read('step4_by_league.csv'); metrics['league_rating_value_ratio_correlation']=float(bl.league_avg_overall.corr(bl.median_value_ratio))
 fig,ax=plt.subplots(figsize=(7.2,3.6)); partial=bools(bl.partial_league)
@@ -170,11 +173,11 @@ save(fig,'09_league_confounding','A global peer comparison retains a strong leag
 bt=read('step5_by_tier.csv'); fig,axes=plt.subplots(1,2,figsize=(7.2,3.2)); x=np.arange(4)
 axes[0].bar(x-.18,bt.pct_under_a,.36,label='Any-league peers',color=BLUE); axes[0].bar(x+.18,bt.pct_under_b,.36,label='Same-tier peers',color=TEAL)
 axes[0].set(xticks=x,xticklabels=['1','2','3','4'],xlabel='League strength tier (1 = strongest)',ylabel='Flagged in common cohort (%)'); axes[0].legend(fontsize=8)
-counts=[225,336,244]; labels=['A only\nDropped','A and B\nRetained','B only\nNew']
-axes[1].bar(labels,counts,color=[BLUE,GRAY,TEAL]); axes[1].set(ylabel='Players',ylim=(0,405),title='13,799 eligible in both versions')
+counts=[int(compare['flagged_a']-compare['flagged_both']),int(compare['flagged_both']),int(compare['flagged_b']-compare['flagged_both'])]; labels=['A only\nDropped','A and B\nRetained','B only\nNew']
+axes[1].bar(labels,counts,color=[BLUE,GRAY,TEAL]); axes[1].set(ylabel='Players',ylim=(0,405),title=f'{int(compare["players_compared"]):,} eligible in both versions')
 for i,n in enumerate(counts): axes[1].text(i,n+8,str(n),ha='center',fontsize=11)
 save(fig,'10_league_tier_comparison','League-aware peers materially change the recruitment shortlist',
-     'On the same 13,799-player cohort, Version A flags 561 and Version B 580: 336 overlap, 225 drop out and 244 enter. Jaccard overlap is 0.417; rank correlation is 0.750. Counts are not compared across unequal eligibility sets.', ['step5_by_tier.csv','step5_version_comparison.csv'],True)
+     f'On the same {int(compare["players_compared"]):,}-player cohort, Version A flags {int(compare["flagged_a"])} and Version B {int(compare["flagged_b"])}: {counts[1]} overlap, {counts[0]} drop out and {counts[2]} enter. Jaccard overlap is {compare["overlap_jaccard"]:.3f}; Spark percent-rank correlation is {compare["rank_correlation_spearman"]:.3f}. The shared eligibility denominator is used.', ['step5_by_tier.csv','step5_version_comparison.csv'],True)
 
 # 11–13: age, potential, and explanatory-model diagnostics.
 bands=read('step6_age_bands.csv'); names=['≤20','21–23','24–26','27–29','30–32','33+']; fig,axes=plt.subplots(1,2,figsize=(7.2,3.2))
@@ -274,7 +277,7 @@ save(fig,'25_league_coverage','League rankings need a coverage filter',
 
 audit.to_csv(OUT/'column_dictionary.csv',index=False)
 with (OUT/'analysis_summary.json').open('w') as f: json.dump(metrics,f,indent=2,ensure_ascii=False,default=lambda x:x.item() if hasattr(x,'item') else str(x))
-with (OUT/'figure_manifest.json').open('w') as f: json.dump({'renderer':'Local Matplotlib from actual Spark exports','reference_run':a.reference_run,'training_run':a.training_run,'input_sha256':paths,'figures':figures},f,indent=2,ensure_ascii=False)
+with (OUT/'figure_manifest.json').open('w') as f: json.dump({'renderer':'Local Matplotlib from actual Spark exports','primary_run':a.primary_run,'reference_run':a.reference_run,'training_run':a.training_run,'input_sha256':paths,'figures':figures},f,indent=2,ensure_ascii=False)
 cards=''.join(f'<article id="{x["id"]}"><h2>{html.escape(x["title"])}</h2><img loading="lazy" src="{x["png"]}" alt="{html.escape(x["title"])}"><p>{html.escape(x["caption"])}</p><p><a href="{x["png"]}">PNG</a> · <a href="{x["pdf"]}">Vector PDF</a> · <a href="{x["svg"]}">SVG</a></p></article>' for x in figures)
-(OUT/'figure_gallery.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS8003 figure gallery</title><style>body{{font:16px/1.5 system-ui;color:#172635;background:#f3f5f7}}main{{max-width:1100px;margin:auto;padding:24px}}article{{background:white;padding:24px;margin:24px 0;border-radius:10px}}img{{width:100%;height:auto}}h1{{font-size:30px}}h2{{font-size:20px}}a{{color:#2166AC}}</style><main><h1>Football recruitment: full figure gallery</h1><p>{len(figures)} figures for the report and presentation. Figures use the new verified reference and fresh-training runs. Captions distinguish archived model evidence, new computation, and descriptive comparisons.</p>{cards}</main></html>')
+(OUT/'figure_gallery.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS8003 figure gallery</title><style>body{{font:16px/1.5 system-ui;color:#172635;background:#f3f5f7}}main{{max-width:1100px;margin:auto;padding:24px}}article{{background:white;padding:24px;margin:24px 0;border-radius:10px}}img{{width:100%;height:auto}}h1{{font-size:30px}}h2{{font-size:20px}}a{{color:#2166AC}}</style><main><h1>Football recruitment: full figure gallery</h1><p>{len(figures)} figures for the report and presentation. Main findings use the published fresh-fit submission (728 flagged players). Archived assignments (726 flags) appear only in explicitly labeled historical comparisons. The submission is checked by exact player IDs and full output tables.</p>{cards}</main></html>')
 print(json.dumps({'figures':len(figures),'flags_reference':len(vf),'flags_fresh':len(tf),'overlap':len(vf&tf),'jaccard':metrics['flag_jaccard'],'output':str(OUT)},indent=2))

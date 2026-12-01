@@ -5,10 +5,13 @@
   "embedded_figures": 9,
   "native_footnotes": 5,
   "original_comparisons_passed": 15,
+  "primary_baseline": "ds8003-submission-v1 (728 exact flagged IDs)",
   "complete_course_runs": [
-    "report_reference",
-    "report_training"
+    "report_training",
+    "submission_train",
+    "submission_replay"
   ],
+  "exact_result_tables_checked_per_rerun": 36,
   "pdf_fonts": [
     "/BAAAAA+Carlito",
     "/CAAAAA+Carlito-Bold",
@@ -18,8 +21,8 @@
   "docx_font": "Calibri 12 pt, 1.5 spacing",
   "pdf_font_note": "Carlito substituted by LibreOffice because Calibri is not installed.",
   "artifact_sha256": {
-    "DS8003_Football_Recruitment_Report.docx": "5fee9eab42cd4debf5d345a4697a4454a777ef09ff9d29b9077a744cbde440cf",
-    "DS8003_Football_Recruitment_Report.pdf": "d8b81ef49642def9c092095c58f63a98594218f0f5af75f7e72174c357bbe37f"
+    "DS8003_Football_Recruitment_Report.docx": "3efb362469b01ec82d550c1165a28a36f200194b7549e72d8a7afdc65ab39ed6",
+    "DS8003_Football_Recruitment_Report.pdf": "0059d9e39fd157befe8cfd97bb477e68042b2d7a6aadc0593ac61c678908b77c"
   },
   "visual_review": "All 19 rendered pages and all 25 figures inspected; final changed pages rechecked."
 }

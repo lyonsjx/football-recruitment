@@ -20,7 +20,7 @@ for choice in meta['choices']:
     vec = scaler.transform(VectorAssembler(inputCols=features, outputCol='raw_features').transform(
         df.where(F.col('position_group') == group)))
     row = {'group': group, 'scaler_reloaded': True, 'rows': vec.count()}
-    if MODE == 'train':
+    if MODE in ('train', 'reproduce'):
         model = KMeansModel.load('file://' + str(RUN_DIR / 'models' / group / ('kmeans_k' + str(choice['selected_k']))))
         mismatch = (model.transform(vec).where(
             F.concat(F.lit(group + '-'), (F.col('prediction') + 1).cast('string')) != F.col('archetype')).count())

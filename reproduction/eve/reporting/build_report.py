@@ -13,7 +13,7 @@ p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True);
 p.add_argument('--document-skill',type=Path,required=True); a=p.parse_args()
 OUT=a.output.resolve(); m=json.loads((OUT/'analysis_summary.json').read_text()); team=json.loads(a.team.read_text())
 manifest=json.loads((OUT/'figure_manifest.json').read_text()); figs={f['id']:f for f in manifest['figures']}
-TABLES=ROOT/'runs'/m['reference_run']/'tables'
+TABLES=ROOT/'runs'/m['primary_run']/'tables'
 def rows(name): return list(csv.DictReader((TABLES/name).open(encoding='utf-8-sig')))
 stats={r['summary']:r for r in rows('step2_summary_stats.csv')}
 doc=Document(); sec=doc.sections[0]
@@ -108,7 +108,7 @@ para('DS8003 Final Project Report')
 para('Eve Widdifield; James Lyons; Tardu Akinci; Gadmar Belamide')
 para('30 November 2026. Dataset snapshot: 17 July 2025.')
 heading('Abstract')
-para('This project develops an interpretable recruitment-screening workflow using player style, recorded value, age, potential, and league context. Apache Spark, HDFS, Iceberg, and GraphFrames process a 74-column player snapshot and produce five findings. Cleaning leaves 16,557 outfield players. Reference archetypes identify 726 comparatively low-valued players, but league-aware matching substantially changes the shortlist. Age and potential explain much of the recorded-value variation, while a graph of 8,730 players exposes the quality and age trade-offs in cheaper style substitutes. Exact currency parsing changes 54 values by €1 without changing the reference flags. A fresh, reproducible clustering run flags 728 players but shares only 571 with the reference list. The workflow therefore supports transparent screening, not verified bargains, realized transfer prices, or forecasts.')
+para('This project develops an interpretable recruitment-screening workflow using player style, recorded value, age, potential, and league context. Apache Spark, HDFS, Iceberg, and GraphFrames process a 74-column player snapshot and produce five findings. Cleaning leaves 16,557 outfield players. Freshly fitted archetypes identify 728 comparatively low-valued players, but league-aware matching substantially changes the shortlist. Age and potential explain much of the recorded-value variation, while a graph of 8,730 players exposes the quality and age trade-offs in cheaper style substitutes. The published fresh model produces 728 flags, with reproducibility checked against exact player IDs and complete result tables. Eve’s historical 726-player list shares 571 players with this submission and is retained as a comparison. The workflow therefore supports transparent screening, not verified bargains, realized transfer prices, or forecasts.')
 heading('1. Problem definition')
 para('How can a club screen for lower-cost players with comparable playing styles while accounting for age, current quality, potential, and league context? We address five questions: which style archetypes exist within broad positions; who is inexpensive relative to peers; how league matching changes that judgment; how age and potential relate to value; and which cheaper profiles can substitute for selected elite players.')
 para('Success means traceable criteria, documented data coverage, explainable candidate trade-offs, and repeatable outputs. The analysis is exploratory: there is no ground-truth bargain label or observed future transfer outcome against which to estimate recruitment accuracy.')
@@ -174,32 +174,32 @@ page('5. Finding 1: interpretable, overlapping style archetypes')
 p0=para('Listed positions hide stylistic differences. We group CB/RB/LB/RWB/LWB as DEF, CDM/CM/CAM/RM/LM as MID, and ST/CF/RW/LW as FWD. For each player, each of 29 skill ratings is reduced by that player’s average skill rating. Height and weight are appended. Spark MLlib StandardScaler centers and scales these 31 features within each position group before KMeans.')
 note(p0,'Apache Spark, “Clustering,” version 3.5.9 documentation, accessed November 30, 2026.','Clustering','https://spark.apache.org/docs/3.5.9/ml-clustering.html')
 para('Row centering emphasizes relative strengths instead of simply separating high- and low-rated players; it does not guarantee independence from quality. The graph later uses the same standardized representation. Current overall rating is separately constrained in peer and replacement comparisons.')
-figure('04_silhouette','Archived and newly executed silhouette curves. The reference k = 3 scores are 0.2747 (DEF), 0.2597 (MID), and 0.2165 (FWD).',width=6.4)
+figure('04_silhouette','Fresh-fit k = 3 scores are 0.2478 (DEF), 0.2054 (MID), and 0.2150 (FWD). Archived scores are shown only for historical comparison.',width=6.4)
 para('k = 3 is selected as the best score among the permitted choices 3–8 in each group. k = 2 scores higher but is excluded to retain at least three interpretable styles. Thus three archetypes are a constrained modeling choice, not the unrestricted silhouette optimum. Modest scores indicate overlap rather than sharply separated natural categories.')
 
 # 8
 page('5.1 Archetype interpretation')
 figure('05_archetype_profiles','Ten illustrative dimensions of the full 31-feature representation. Colors compare clusters with their own position-group baseline.',width=5.6)
 table(['Archetype','Interpretive label','Players'],[
-    ('DEF-1','Aerial centre-backs','2,946'),('DEF-2','Quick full-backs','1,732'),('DEF-3','Attacking defenders','1,490'),
-    ('MID-1','Ball-winners / box-to-box','3,794'),('MID-2','Creative playmakers','1,642'),('MID-3','Fast wide attackers','1,865'),
-    ('FWD-1','Target strikers','1,275'),('FWD-2','Agile dribblers','1,114'),('FWD-3','Hard-working forwards','699')
+    ('DEF-1','Defensive centre-backs','1,494'),('DEF-2','Attacking full-backs','2,733'),('DEF-3','Physical aerial defenders','1,941'),
+    ('MID-1','Attacking technicians','2,348'),('MID-2','Tackling midfielders','2,675'),('MID-3','Tall defensive midfielders','2,278'),
+    ('FWD-1','Forwards with defensive strengths','579'),('FWD-2','Aerial target forwards','1,184'),('FWD-3','Agile mobile forwards','1,325')
 ],[1.1,4.35,1.05])
-para('Labels describe relative style, not validated tactical roles. CAM players split 775 / 1,139 / 555 across midfield archetypes.').paragraph_format.space_before=Pt(4)
+para('Labels describe relative style, not validated tactical roles. CAM players split 1,059 / 1,136 / 274 across midfield archetypes.').paragraph_format.space_before=Pt(4)
 
 # 9
 page('6. Finding 2: low relative value is not automatically a bargain')
 para('A player’s peers share an archetype and are within ±2 overall-rating points and ±2 years, excluding the player themself. We require at least ten peers and define the value ratio as recorded value divided by the peer median. A strict ratio below 0.75 flags the player. Spark percentile_approx retains the original median convention; display rounding is not used to decide the flag.')
-figure('08_valuation_and_threshold','Threshold sensitivity and peer-relative values. The 726 flags represent 4.48% of 16,205 eligible players, not 4.5% of an unspecified denominator.',width=6.4)
-para('The original 0.50 cutoff finds only three players; 0.60 finds 53, 0.70 finds 403, and 0.80 finds 1,244. The final 0.75 threshold was selected after inspecting counts, so the analysis is exploratory. It is not a calibrated false-positive rate.')
-para('Flagged players average 28.2 years versus 25.4 among eligible unflagged players, and their potential is about 2.5 points below peers. At league level, average rating and the median value ratio correlate at about 0.89 among 41 leagues with at least 100 eligible players. Age, potential and league composition can explain apparent discounts; the flag is a screening signal.')
+figure('08_valuation_and_threshold','Threshold sensitivity and peer-relative values. The submission flags 728 of 16,229 eligible players (4.49%).',width=6.4)
+para('In the fresh-fit submission, the 0.50 cutoff finds four players; 0.60 finds 59, 0.70 finds 390, and 0.80 finds 1,204. The final 0.75 threshold was selected after inspecting counts, so the analysis is exploratory. It is not a calibrated false-positive rate.')
+para('Flagged players average 28.0 years versus 25.4 among eligible unflagged players, and their potential is about 2.5 points below peers. At league level, average rating and the median value ratio correlate at about 0.87 among 41 leagues with at least 100 eligible players. Age, potential and league composition can explain apparent discounts; the flag is a screening signal.')
 
 # 10
 page('7. Finding 3: league context changes who looks inexpensive')
 para('League strength is the mean overall rating of represented outfield players, rounded to two decimals. We exclude leagues with fewer than eight clubs and divide the remaining 34 into four NTILE groups (9, 9, 8 and 8 leagues). Tier 1 is strongest. Version B adds a same-tier condition to the existing archetype, age, quality and minimum-peer rules.')
-figure('10_league_tier_comparison','Comparison on the same 13,799 players eligible in both versions. The other 12,994 players in this cohort are flagged by neither.',width=6.4)
-para('Version A flags 561 players in this shared cohort and Version B flags 580, but only 336 appear in both. The 225 removed and 244 added players show that a small change in total size conceals a major change in membership. Jaccard overlap is 0.417 and Spark percent-rank correlation is 0.750. The latter uses PERCENT_RANK on displayed ratios; it is not a conventional Spearman calculation with average tied ranks.')
-para('Tier 4’s flagged share falls from 11.8% to 5.8%; Tier 1’s rises from 0.7% to 2.7%. Within-tier median ratios become 1.0. This makes comparisons more locally relevant, but does not prove that league bias has been eliminated: the strength proxy is derived from the same ratings, and potential and other factors still differ. Version B is carried into the later analysis.')
+figure('10_league_tier_comparison','Comparison on the same 13,868 players eligible in both versions. The other 13,058 players in this cohort are flagged by neither.',width=6.4)
+para('Version A flags 562 players in this shared cohort and Version B flags 565, but only 317 appear in both. The 245 removed and 248 added players show that a small change in total size conceals a major change in membership. Jaccard overlap is 0.391 and Spark percent-rank correlation is 0.752. The latter uses PERCENT_RANK on displayed ratios; it is not a conventional Spearman calculation with average tied ranks.')
+para('Tier 4’s flagged share falls from 12.1% to 5.6%; Tier 1’s rises from 0.5% to 2.6%. Within-tier median ratios become 1.0. This makes comparisons more locally relevant, but does not prove that league bias has been eliminated: the strength proxy is derived from the same ratings, and potential and other factors still differ. Version B is carried into the later analysis.')
 
 # 11
 page('8. Finding 4: age and potential reshape the value comparison')
@@ -220,7 +220,7 @@ table(['Predictor','Coefficient','Interpretation'],[
     ('Intercept',f'{co["intercept"]:.6f}','Model constant; not a meaningful standalone player valuation.')
 ],[1.5,1.05,3.95])
 para(f'The in-sample R² is {m["regression"]["r_squared"]:.4f}, with RMSE {m["regression"]["rmse_log"]:.4f} in log units. The fit is consistent with a tightly structured game-value system. It is not out-of-sample accuracy, causal evidence, or validation on real transfer fees. The supplementary diagnostics show residual structure despite the high R².')
-para('There are 157 players aged 23 or under flagged by the tier-aware rule. A separate prospect table restricts potential to at least 78 and ranks eligible young players by their ratio; the exported table contains only its first 50 rows. Examples include Tyler Dibling (19, overall 73, potential 84, €6.5m), Luca Netz (22, 73→78, €4.4m), and Kamory Doumbia (22, 74→80, €7.0m).')
+para('There are 158 players aged 23 or under flagged by the tier-aware rule. A separate prospect table restricts potential to at least 78 and ranks eligible young players by their ratio; the exported table contains only its first 50 rows. Flagged examples include Fabio Miretti (21, overall 74, potential 80, €6.5m) and Lucas Erik Holger Bergvall (19, overall 76, potential 87, €15.5m). The potential filter alone does not imply a ratio below 0.75.')
 para('For recruitment, these comparisons distinguish a lower-cost development option from an immediate-performance substitute. Potential can fail to materialize, and a low ratio can reflect omitted costs or constraints. These names are dataset candidates for further investigation, not confirmed transfer opportunities.')
 
 # 13
@@ -256,12 +256,12 @@ para('A real recruitment decision would also check player identity, transfer ava
 
 # 16
 page('10. Reproducibility and model sensitivity')
-figure('18_shortlist_stability','The reference and fresh-fit lists share 571 players. A difference of two in total flags conceals 312 players changing flag status.',width=6.4)
-para('Exact decimal parsing corrects 54 recorded values and 36 reference peer medians by €1, without changing the 726 reference flags. All 15 original-output comparisons pass. These checks validate the downstream calculations conditional on Eve’s supplied assignments; they do not recover her missing fitted KMeans/scaler artifacts.')
+figure('18_shortlist_stability','Historical comparison: Eve’s 726-player list and the submission’s 728-player list share 571 players. The differing lists are not interchangeable baselines.',width=6.4)
+para('The main report uses the fresh-fit submission throughout. The default command refits with ordered input and recorded settings; a separate reproduction mode loads published scaler/KMeans models and recalculates the analysis from the raw CSV. Both routes must pass exact assignment, flag-membership and complete-table checks. A mismatch fails validation; counts or flags are never adjusted to pass.')
 table(['Group','Players changing cluster*','Adjusted Rand index'],[
     (s['position_group'],f'{s["changed_after_label_alignment"]:,} / {s["players"]:,}',f'{s["adjusted_rand_index"]:.3f}') for s in m['cluster_stability']
 ],[1.0,3.3,2.2])
-para('*Labels are aligned within each position group before counting changes. The original versus fresh assignments differ materially. In contrast, repeated new fits with the same ordered input and recorded environment reproduce all assignments, and saved-model reloads reproduce their predictions. Repeatability of the new pipeline and recovery of the original fit are distinct claims.')
+para('*Historical labels are aligned before counting changes. Repeated new fits and published-model reproduction agree on all 16,557 assignments and all 728 flagged IDs. Eve’s missing fitted artifacts prevent exact recovery of her original fit. Her 726-player output is preserved as historical evidence; it is not the expected result of the submission command.')
 
 # 17
 page('11. Limitations and future work')
@@ -277,9 +277,9 @@ page('12. Work distribution and conclusion')
 table(['Member','Contribution and status'],[(x['name'],x['contribution']+' '+x['status']+'.') for x in team['members']],[1.65,4.85])
 para(team['note'])
 heading('Conclusion',2)
-para('The five findings support a contextual recruitment process: identify relative style, compare players with relevant peers, control league composition, distinguish development potential from immediate ability, and inspect the budget-quality trade-off in graph candidates. The corrected reference results are reproducible, but a new clustering fit changes shortlist membership substantially. The useful output is therefore an auditable decision aid with explicit uncertainty and constraints, rather than a definitive bargain list.')
+para('The five findings support a contextual recruitment process: identify relative style, compare players with relevant peers, control league composition, distinguish development potential from immediate ability, and inspect the budget-quality trade-off in graph candidates. The submitted 728-player baseline is reproducible using the published models and passes an independent fresh-refit check. Its difference from the historical result exposes sensitivity to the fitted clusters. The useful output is therefore an auditable decision aid with explicit uncertainty and constraints, rather than a definitive bargain list.')
 heading('Reproduction and deliverables',2)
-para('The repository contains the source pipeline, fixes, verified-input hashes, reporting builders and aggregate evidence. The report is accompanied by 25 figures in PNG, vector PDF and SVG, a figure gallery, the 74-column dictionary, full run logs, model artifacts and independent checks. The completed report_reference and report_training runs execute all analysis stages; their manifests distinguish saved-assignment replay from fresh fitting.')
+para('Deliverables include the pipeline, saved models, 25 figures, gallery, column dictionary and validation evidence. The submission_train and submission_replay runs execute all stages and match the fresh-fit baseline. The reproduction guide gives the professor’s commands and expected checks; report_reference preserves the historical comparison.')
 
 # 19
 page('References and evidence')
@@ -291,7 +291,7 @@ references=[
 ('Apache Spark. “Clustering.” Version 3.5.9 documentation. Accessed November 30, 2026.','https://spark.apache.org/docs/3.5.9/ml-clustering.html'),
 ('GraphFrames. “Motif Finding” and “Traversals and Connectivity.” User guide. Accessed November 30, 2026.','https://graphframes.io/04-user-guide/04-motif-finding.html'),
 ('Widdifield, Eve. “DS8003 Final Project – Coding Notes (for the write-up).” Supplied project archive, with scripts, tables, charts and logs. Original methodological and reference-result evidence.',None),
-('Lyons, James, and Eve Widdifield. Football recruitment reproduction repository and verified run evidence. report_reference and report_training, executed November 30, 2026 (Toronto).','https://github.com/lyonsjx/football-recruitment/tree/codex/eve-reproduction-fixes/reproduction/eve')]
+('Lyons, James, and Eve Widdifield. Football recruitment reproduction repository and verified run evidence. Published fresh-fit submission and independent train/reproduction checks, executed November 30, 2026 (Toronto).','https://github.com/lyonsjx/football-recruitment/tree/codex/eve-reproduction-fixes/reproduction/eve')]
 for text,url in references:
     p0=para(text)
     if url:
@@ -300,7 +300,7 @@ for text,url in references:
         color=OxmlElement('w:color'); color.set(qn('w:val'),'1F4E79'); rpr.append(color); run.append(rpr)
         t=OxmlElement('w:t'); t.set(qn('xml:space'),'preserve'); t.text=' Source link'; run.append(t); link.append(run); p0._p.append(link)
         md.append(url+'\n')
-para('Primary result evidence: Spark-generated tables under runs/report_reference/tables; independent_fix_audit.json; course_execution.json; regression_full_precision.json; figure_manifest.json; and the separate fresh-training manifest. The raw CSV SHA-256 is 576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7.')
+para('Primary result evidence: Spark-generated tables under runs/report_training/tables; submission/baseline.json; submission_check.json for each independent run; course_execution.json; regression_full_precision.json; and figure_manifest.json. The raw CSV SHA-256 is 576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7.')
 
 target=OUT/'DS8003_Football_Recruitment_Report.docx'; doc.save(target)
 with tempfile.TemporaryDirectory(prefix='ds8003-footnotes-') as folder:

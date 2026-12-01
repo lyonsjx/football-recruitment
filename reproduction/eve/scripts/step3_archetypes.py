@@ -25,8 +25,8 @@ from runtime import OUT, HDFS_BASE, MODE, RUN_DIR
 from datetime import datetime
 from functools import reduce
 from pyspark.sql import SparkSession, DataFrame, functions as F
-from pyspark.ml.feature import VectorAssembler, StandardScaler
-from pyspark.ml.clustering import KMeans
+from pyspark.ml.feature import VectorAssembler, StandardScaler, StandardScalerModel
+from pyspark.ml.clustering import KMeans, KMeansModel
 from pyspark.ml.evaluation import ClusteringEvaluator
 from pyspark.sql.types import ArrayType, DoubleType
 
@@ -97,7 +97,9 @@ for g in ["DEF", "MID", "FWD"]:
     gdf = (df.where(F.col("position_group") == g)
            .repartition(1).sortWithinPartitions("player_id"))
     raw_vec = VectorAssembler(inputCols=FEATS, outputCol="raw_features").transform(gdf)
-    scaler = StandardScaler(inputCol="raw_features", outputCol="features", withMean=True, withStd=True).fit(raw_vec)
+    scaler = (StandardScalerModel.load("file:///verify/submission/models/" + g + "/scaler")
+              if MODE == 'reproduce' else
+              StandardScaler(inputCol="raw_features", outputCol="features", withMean=True, withStd=True).fit(raw_vec))
     scaler.write().save("file://" + str(RUN_DIR / "models" / g / "scaler"))
     vec = scaler.transform(raw_vec).cache()
     vec.count()
@@ -112,9 +114,10 @@ for g in ["DEF", "MID", "FWD"]:
     else:
         best = None
         for k in K_RANGE:
-            model = KMeans(k=k, seed=SEED, featuresCol="features", predictionCol="prediction",
+            model = (KMeansModel.load("file:///verify/submission/models/" + g + "/kmeans_k" + str(k))
+                if MODE == 'reproduce' else KMeans(k=k, seed=SEED, featuresCol="features", predictionCol="prediction",
                 maxIter=20, tol=0.0001, initMode="k-means||", initSteps=2,
-                distanceMeasure="euclidean").fit(vec)
+                distanceMeasure="euclidean").fit(vec))
             model.write().save("file://" + str(RUN_DIR / "models" / g / ("kmeans_k" + str(k))))
             score = evaluator.evaluate(model.transform(vec))
             k_rows.append((g, k, round(score, 4)))
@@ -135,7 +138,7 @@ save_csv(k_df, "step3_assignment_silhouette.csv" if MODE == "reference" else "st
     "input_partitions_per_group": 1, "input_sort": "player_id", "choices": choices,
     "features": FEATURE_NAMES, "centering": "subtract each player's 29-skill mean",
     "scaling": "per-position StandardScaler, withMean=True, withStd=True",
-    "interpretation": "Reference preserves original assignments; training produces a new baseline, never forces 726."
+    "interpretation": "Train refits the submission; reproduce scores its published fitted models; reference is the historical Eve comparison."
 }, indent=2))
 
 pred = reduce(DataFrame.unionByName, results).cache()

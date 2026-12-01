@@ -4,10 +4,12 @@ from runtime import session, RUN_DIR, HDFS_BASE, MODE
 spark = session('VerifyCorrectedReproduction')
 spark.sparkContext.setLogLevel('WARN')
 before = json.loads((RUN_DIR / 'evidence/runtime_before.json').read_text())
-snapshots = [r.asDict() for r in spark.table('football.recruitment.players.snapshots')
-             .select('snapshot_id', 'operation').orderBy('snapshot_id').collect()]
-assert snapshots == before['group_snapshots']
-assert spark.table('football.recruitment.players').count() == before['group_rows']
+assert spark.catalog.tableExists('football.recruitment.players') == before.get('group_table_exists', True)
+if before.get('group_table_exists', True):
+    snapshots = [r.asDict() for r in spark.table('football.recruitment.players.snapshots')
+                 .select('snapshot_id', 'operation').orderBy('snapshot_id').collect()]
+    assert snapshots == before['group_snapshots']
+    assert spark.table('football.recruitment.players').count() == before['group_rows']
 evidence = {'mode': MODE, 'protected_group_table_unchanged': True, 'runtime': before, 'tables': {}}
 for name in ['players', 'leagues', 'player_features', 'valuation', 'league_strength',
              'valuation_league', 'similarity_edges', 'replacement_candidates']:

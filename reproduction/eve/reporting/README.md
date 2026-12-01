@@ -1,6 +1,8 @@
-# Final report reproduction
+# Submission report reproduction
 
-The completed report and 25 figures are in [`reports/final`](../../../reports/final/README.md). The private [release](https://github.com/lyonsjx/football-recruitment/releases/tag/eve-reproduction-2026-11-30) also supplies `football-final-report.zip` and `football-report-run-evidence.zip`.
+The primary report now uses `report_training`, the published 728-player fresh-fit baseline. Read [SUBMISSION.md](../SUBMISSION.md) for professor commands and exact-result verification. The default figure run is `--primary-run report_training`; `report_reference` is used only for labeled historical comparisons. The independently executed `submission_train` and `submission_replay` checks must each match all 36 complete baseline tables and exact flagged IDs.
+
+The earlier report based primarily on archived assignments is superseded. The revised files are in `reports/final/` and the [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v1).
 
 ## Execution and evidence
 
@@ -8,17 +10,17 @@ Both `report_reference` and `report_training` completed all ten stages using the
 
 The reference run replays Eve's archived cluster assignments, then recalculates the downstream analysis. The training run fits new models. Reference flags: 726; fresh flags: 728; common flags: 571. Repeated new fits reproduce every assignment and valuation row; missing original fitted models prevent claiming exact recovery of Eve's original fit.
 
-`football-report-run-evidence.zip` is a standalone copy of the reproduction code, reference tables, both complete report runs, logs and saved models. Extract it into a new directory. It excludes the separately obtained raw CSV and HDFS service volumes. Do not extract it over group source or an existing checkout. Its file manifest records every included checksum. The older `football-project-fixes.zip` remains unchanged historical evidence of the correction and repeatability runs.
+`football-submission-v1.zip` is the current standalone package: infrastructure, reproduction code, published models, the primary and historical runs, both new validation runs, logs, report and figures. The raw CSV is a separate, checksum-verified input. Extract it into a new directory. Its file manifest records every included checksum. The older `football-report-run-evidence.zip` and `football-project-fixes.zip` remain unchanged historical evidence and are superseded for the current submission.
 
 ## Regenerate outputs
 
 Use the existing project environment and a new run ID for a new computation. The completed release runs can be used directly for plotting without starting Spark.
 
 ```bash
-python3 reproduction/eve/run.py data/raw/new-players-data-full.csv --run-id another_reference
+python3 reproduction/eve/run.py data/raw/new-players-data-full.csv --run-id another_reference --mode reference
 python3 reproduction/eve/audit_fixed.py data/raw/new-players-data-full.csv --run-id another_reference
 python3 reproduction/eve/run.py data/raw/new-players-data-full.csv --run-id another_training --mode train
-python3 reproduction/eve/reporting/export_report_evidence.py --run-id another_reference
+python3 reproduction/eve/reporting/export_report_evidence.py --run-id another_training
 ```
 
 Run these sequentially. The runner locks prevent overlapping jobs and preserve existing outputs. The extra Spark export adds exact 74-column statistics, full-precision regression coefficients/predictions, graph degrees, schemas, and the regression model; it refuses an existing report-statistics export.
@@ -27,7 +29,7 @@ Figure generation requires NumPy, pandas and Matplotlib. The delivered figures u
 
 ```bash
 python3 reproduction/eve/reporting/generate_figures.py \
-  --reference-run report_reference --training-run report_training \
+  --primary-run report_training --reference-run report_reference --training-run report_training \
   --output reports/final
 ```
 

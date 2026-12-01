@@ -1,0 +1,357 @@
+{
+  "baseline_id": "ds8003-submission-v1",
+  "fitted_run": "report_training",
+  "source_sha256": "576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7",
+  "flags": 728,
+  "flagged_ids_sha256": "cdb460ba5e403ee471b04c01aca4ac46e18a81e762550517d82eeefe2c42daa7",
+  "tables": {
+    "audit_players.csv": {
+      "rows": 16557,
+      "sha256": "79efb43bc44340b10f49f48ed5d30d8fa49dcf4f232ca72cdc6e6fe54a80671a"
+    },
+    "audit_valuation_league.csv": {
+      "rows": 15189,
+      "sha256": "77764f334106c4c8177d83e35b82ceef7f120b8119cbc20b126cdc948c53e79d"
+    },
+    "step2_cleaning_funnel.csv": {
+      "rows": 6,
+      "sha256": "c3dc328c292ace45dfbd6215d906640bbac7ab12f4ccf2fd73348b8572668902"
+    },
+    "step2_leagues.csv": {
+      "rows": 51,
+      "sha256": "2e348125936a073598c55a06bee1b6c58d057fe7468a7c36d07acb53282670f4"
+    },
+    "step2_stats_by_position.csv": {
+      "rows": 3,
+      "sha256": "4cd6954fd1ebcc161a187ba7a92e3158de324afa3eee4ff8f31b5ddc64e067c4"
+    },
+    "step2_summary_stats.csv": {
+      "rows": 8,
+      "sha256": "52eab37c273852dd1b324afa47df6c761e98f9ad63a0ba0c27719c2849b7ccdc"
+    },
+    "step3_assignments.csv": {
+      "rows": 16557,
+      "sha256": "7e5e52f8be074dc3624cc083c321ef3c214e6eda917fe885542f9358574cdf67"
+    },
+    "step3_cluster_positions.csv": {
+      "rows": 9,
+      "sha256": "7a85e20354c9886332c60ad915f7e7812b7677cc9a8604c3a123eb95f1bbdcd3"
+    },
+    "step3_cluster_profiles.csv": {
+      "rows": 9,
+      "sha256": "af2eb66d3620dd5a3a33443aed2add70e0a88f266b5b74bdfe866098465dfc33"
+    },
+    "step3_cluster_summary.csv": {
+      "rows": 9,
+      "sha256": "5fe8b9f2a404881f2f20f534c6519f0f26b7957258b9c586c3bb4fead40a792d"
+    },
+    "step3_k_selection.csv": {
+      "rows": 21,
+      "sha256": "571f6d92cec91a012fbaad1ea3bf844d51ad4430c75053bde228d10f798e42a9"
+    },
+    "step4_by_archetype.csv": {
+      "rows": 9,
+      "sha256": "b1330ef313f78047036e0ac612d461c193599c13554010ff7404f5d01ac07820"
+    },
+    "step4_by_league.csv": {
+      "rows": 41,
+      "sha256": "8649923fc4db89d7e3ecdc4682696854f06961e64f5aae5d56414c5a0fa254c5"
+    },
+    "step4_threshold_sensitivity.csv": {
+      "rows": 5,
+      "sha256": "7c0f4b783b2d7d4b644ed3fa0104b5ddff3baf8d27883b96e39885aba2fd555d"
+    },
+    "step4_undervalued_vs_peers.csv": {
+      "rows": 2,
+      "sha256": "1c9cc700f1da1a531d4eb891383edd4264fbba9ed77f7dfa0e2859c8c2507ac1"
+    },
+    "step4_valuation.csv": {
+      "rows": 16557,
+      "sha256": "f0d3764f195f6e90a9986008eb41ddc9f62e1bd9b26049b271d784ef86ebf7d4"
+    },
+    "step5_by_tier.csv": {
+      "rows": 4,
+      "sha256": "5615970d487af88640dc4fc212949d98712e549c0a11b3f6beb4672c8985f410"
+    },
+    "step5_league_tiers.csv": {
+      "rows": 34,
+      "sha256": "72f65c623912e8eb2ce710f284302cc81dea1f0fce2eb201fa38bfce27cc1f30"
+    },
+    "step5_ratios.csv": {
+      "rows": 13868,
+      "sha256": "3db96416efaa9daeb9c410651e777a4e4aa05241760949566ac12ae24737efe7"
+    },
+    "step5_status_counts.csv": {
+      "rows": 4,
+      "sha256": "c00b32f52568f4086a905d851ce5d1a3e42e3381a20c58bd22a2c3d6012c96c9"
+    },
+    "step5_version_comparison.csv": {
+      "rows": 1,
+      "sha256": "7a24036df9e814d465f0611eaa5f163dc37c447754c477a8783071e3f47f8c1b"
+    },
+    "step6_age_bands.csv": {
+      "rows": 6,
+      "sha256": "2943586c70af6b3055426df7d49410057c9aeb41f8edde6076724c64c42e3f2f"
+    },
+    "step6_future_vs_current.csv": {
+      "rows": 21,
+      "sha256": "a59427c873153e1136f1374986d17a3f47cc3519145466b081f79d9e19f5a293"
+    },
+    "step6_players.csv": {
+      "rows": 15189,
+      "sha256": "158689c8941e7adb8a8b0842cd638b70b1e7a645e42100926881265d0397ab25"
+    },
+    "step6_regression.csv": {
+      "rows": 6,
+      "sha256": "398eb754c7e650d43d4189ca836e9c52762accac0ac49e3c07d2a0fafefcdfd4"
+    },
+    "step6_value_by_age_and_ability.csv": {
+      "rows": 24,
+      "sha256": "42f77edf97df88738f12db2c9952028de843b10562fe34d709cf1269e8c135da"
+    },
+    "step7_candidates.csv": {
+      "rows": 144,
+      "sha256": "c0691a4f187f156c17f141fd9820d8606df383eadf3a3d80fb3ac8e8974d9e26"
+    },
+    "step7_graph_stats.csv": {
+      "rows": 1,
+      "sha256": "5ab97b4fea27a42b09e99e85b594595b1492eb937c9e47bc761f39290207fdd7"
+    },
+    "step7_recommended.csv": {
+      "rows": 0,
+      "sha256": "30cdb4f233f9e7761ddf2dd2fe608c9c456c8ce5c11dfab2fb74661c6e288494"
+    },
+    "step7_tradeoff.csv": {
+      "rows": 13,
+      "sha256": "2e2eab56833fba643ad652dcd3802add6770343ce131f3ac5b704660a4081b79"
+    },
+    "step7_unique_stars.csv": {
+      "rows": 110,
+      "sha256": "65a34338cb237298ba99b2159dd7f0c520a846566cc1c4b80e672e432f7bde6d"
+    },
+    "step7b_ego_edges.csv": {
+      "rows": 585,
+      "sha256": "07426dd6e5da318ecd74cc7db5d91adac44741948f727a628c5877af03c2b7db"
+    },
+    "step7b_ego_nodes.csv": {
+      "rows": 105,
+      "sha256": "47cda1d328ba6525dc9de6f15322be8ff54ab96eb0448023a19ebb6f56147572"
+    },
+    "step7b_recommended.csv": {
+      "rows": 9,
+      "sha256": "3db609e78cef3b1ef555125d413745475f272e36396ff472e5f9a12a8be32deb"
+    },
+    "step7b_saving_bands.csv": {
+      "rows": 5,
+      "sha256": "c2c1bb41201729dc36860596d1ec82ea3a8ceefeec47154276b072a1a192e210"
+    },
+    "step7b_uniqueness.csv": {
+      "rows": 110,
+      "sha256": "0b63f9acf0848f68de183af6774bdbfcf2282f0d429c966a36e5c26df8091fbb"
+    }
+  },
+  "model_sha256": {
+    "models/DEF/kmeans_k2/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k2/data/.part-00000-c87b9ad8-6c16-4f8d-a248-b26f689bd657-c000.snappy.parquet.crc": "033ec5dd8311f6efbcbf094bed7334e961cc22a0781a7c43e26c8af283300eb6",
+    "models/DEF/kmeans_k2/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k2/data/part-00000-c87b9ad8-6c16-4f8d-a248-b26f689bd657-c000.snappy.parquet": "7d7a80c3c7efafff06d59a65e193fd67a58587d0b0b731fd3bf32c87c9bf6526",
+    "models/DEF/kmeans_k2/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k2/metadata/.part-00000.crc": "79c0e39773b568bba272e209e7fe3923726bd2fc60717d36acba46463d2ef62c",
+    "models/DEF/kmeans_k2/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k2/metadata/part-00000": "f3fff73affa7e26c73aecadf89591bb9e3d1f3f6882a668e6e7c660f4fb43617",
+    "models/DEF/kmeans_k3/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k3/data/.part-00000-0d6411e7-e822-496f-bca4-5f2b084da22d-c000.snappy.parquet.crc": "2d626a249ea39b9bc07a3b3b1e2330849f21e4d2f5b9776b0628779369d6b254",
+    "models/DEF/kmeans_k3/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k3/data/part-00000-0d6411e7-e822-496f-bca4-5f2b084da22d-c000.snappy.parquet": "eefaeb43a12282ae870bf369248ecfd5604a231217ca0663b07d119cca4c332e",
+    "models/DEF/kmeans_k3/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k3/metadata/.part-00000.crc": "54ffccb12c37bc78b836cb6e7f4a767572756198c8d6df62640ca088098a311b",
+    "models/DEF/kmeans_k3/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k3/metadata/part-00000": "3fe741c2c30ef9d7e4c0ccbb9d6fe65ce2fe73da8d668a6dc4309dc4c92441cb",
+    "models/DEF/kmeans_k4/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k4/data/.part-00000-a56b94da-fc75-4499-af79-88b0069494f3-c000.snappy.parquet.crc": "bd9d6544ee4732075847afcb1e2d22a9f67febefb0d4949387863715450022ac",
+    "models/DEF/kmeans_k4/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k4/data/part-00000-a56b94da-fc75-4499-af79-88b0069494f3-c000.snappy.parquet": "8bae8b7c62b1a704b29096ecccbe4ab98a5df7aee6a7bc1507d98d87955937c6",
+    "models/DEF/kmeans_k4/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k4/metadata/.part-00000.crc": "5057803755c5da626a62346c75e035cf7fcf23b07dd5ab12c5c3661b3169c5b3",
+    "models/DEF/kmeans_k4/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k4/metadata/part-00000": "7198646ff5a4ed15ca2704c8400fa5bf4609279785dc2675140bed034eee420b",
+    "models/DEF/kmeans_k5/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k5/data/.part-00000-de98942b-43c4-450d-ae3e-9a639c9a7395-c000.snappy.parquet.crc": "1c5e805fbbf85e2b857c9cec0245c5c49537c3b74738c9afb37dc2728b505081",
+    "models/DEF/kmeans_k5/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k5/data/part-00000-de98942b-43c4-450d-ae3e-9a639c9a7395-c000.snappy.parquet": "4f368d23de317d4aa5c0b8eadee4bc64a94c072f6f649dbd496f92474d21636e",
+    "models/DEF/kmeans_k5/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k5/metadata/.part-00000.crc": "6b8057e42f00c3866b3f91be928ef1204751cd8713db3e539adf7b430c2360fe",
+    "models/DEF/kmeans_k5/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k5/metadata/part-00000": "608ed5cd6f80b9dd1da06369c48115a60d91d5e269631df97d636ac49eec6d5b",
+    "models/DEF/kmeans_k6/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k6/data/.part-00000-e9172aac-2639-4f5d-9203-fb79ec0d4b8a-c000.snappy.parquet.crc": "6ff0d80d935c72a51865e140c30b882a3b9ded50d64c2049624deef72e4ae827",
+    "models/DEF/kmeans_k6/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k6/data/part-00000-e9172aac-2639-4f5d-9203-fb79ec0d4b8a-c000.snappy.parquet": "0db5e2afafcf54e5711e738a5473ef22c92ab8405f47ce252fa63ee0a02e5c91",
+    "models/DEF/kmeans_k6/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k6/metadata/.part-00000.crc": "bc29a790ea754d09cdf63424a4962d89cb135d11cb2e245b78196560ca20ff6f",
+    "models/DEF/kmeans_k6/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k6/metadata/part-00000": "768d3593563c5134e7fc3dcc72986a385685e3066d8c4cd56d8136e3f4e9b910",
+    "models/DEF/kmeans_k7/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k7/data/.part-00000-dbbde02c-6726-489b-84da-c3d8b14c5bb0-c000.snappy.parquet.crc": "ec100d4bf9bdc3ed9fb51cbb89d3bbaf6759f02901f00ae3f0c678c59cc91b1b",
+    "models/DEF/kmeans_k7/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k7/data/part-00000-dbbde02c-6726-489b-84da-c3d8b14c5bb0-c000.snappy.parquet": "a4eb038ab7a2354c71fc023655ffd84fe0539a9db063f22d1e6c858a8d4b4100",
+    "models/DEF/kmeans_k7/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k7/metadata/.part-00000.crc": "424f8cc09538b3b0a4c7e49cee54484378f63cd3b65193fccf341f99714f5c3a",
+    "models/DEF/kmeans_k7/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k7/metadata/part-00000": "3bfcf2097fa23a2b6291c26893c7864705a993780d632c9405c8e2ac051e3797",
+    "models/DEF/kmeans_k8/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k8/data/.part-00000-40077479-34f1-4740-a448-ac013343be13-c000.snappy.parquet.crc": "d36e81e7074c7278f98ae68e66526211183be68b45bf79d614f651c1fd9fc61e",
+    "models/DEF/kmeans_k8/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k8/data/part-00000-40077479-34f1-4740-a448-ac013343be13-c000.snappy.parquet": "dd96a5d685335f65ef6cea2e01b8d3d6a724ed381efda992a01e699f75a49f7d",
+    "models/DEF/kmeans_k8/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/kmeans_k8/metadata/.part-00000.crc": "229d6741f28849dfe8a5107498221c3ed63c89d201169b36c1897e2cf0832cf4",
+    "models/DEF/kmeans_k8/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/kmeans_k8/metadata/part-00000": "5cea3d46245b577157fb5376249912b43de86353726f747e34e3f0f8406ffd7c",
+    "models/DEF/scaler/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/scaler/data/.part-00000-3d96eed2-ac24-493d-a7eb-82d14d3dacbc-c000.snappy.parquet.crc": "0fc163b41fcc16fc6563764de699783f99cf34cfc55d63d4a7b9f91f51006bac",
+    "models/DEF/scaler/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/scaler/data/part-00000-3d96eed2-ac24-493d-a7eb-82d14d3dacbc-c000.snappy.parquet": "9cf22d777edc623565ac5d587440e5c2dce91c2b217bddc47d9d27654183125e",
+    "models/DEF/scaler/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/DEF/scaler/metadata/.part-00000.crc": "89c4ad9c852aecdf3217c71c67b7434dca14edd5f1f9acb18818d34a312e4b79",
+    "models/DEF/scaler/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/DEF/scaler/metadata/part-00000": "c80774658c1843e7ce4f2c9881db9bdb7c659253b0c0cbd113d80489d55630df",
+    "models/FWD/kmeans_k2/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k2/data/.part-00000-37e4dd08-ebfc-4025-ad00-236df5bafa60-c000.snappy.parquet.crc": "368279df4b1e30881ea86543b055769a0a63b89506de75f983ca524cb3b06da7",
+    "models/FWD/kmeans_k2/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k2/data/part-00000-37e4dd08-ebfc-4025-ad00-236df5bafa60-c000.snappy.parquet": "8bb75ae604a7154b0b2c846a9dfc8dc03b1f25efead6d84546d43de34791737e",
+    "models/FWD/kmeans_k2/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k2/metadata/.part-00000.crc": "08735b84287f7cc56dacebcc104c1da84b77ec1e1e8bd325662848e64abd3386",
+    "models/FWD/kmeans_k2/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k2/metadata/part-00000": "4e4afe71f82a30112ab6e256017d49a9013ace7d49fd09d2f02f8582474b8274",
+    "models/FWD/kmeans_k3/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k3/data/.part-00000-11c7b03c-d039-43bc-8183-510f53625132-c000.snappy.parquet.crc": "7ad521648e94fda4767a58e6fac70bd4441cff021a592de8938a1dbc985f0194",
+    "models/FWD/kmeans_k3/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k3/data/part-00000-11c7b03c-d039-43bc-8183-510f53625132-c000.snappy.parquet": "8169579d8326e29bdb1ae55203ea9b6ad4c52615cbbfe9422262174718d66bda",
+    "models/FWD/kmeans_k3/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k3/metadata/.part-00000.crc": "f6287b1f49d1500b8c68370755614fe2ee960f429cf992d725265f9a3dc2bc7b",
+    "models/FWD/kmeans_k3/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k3/metadata/part-00000": "523ddd4f7e8f4665629becd69fe2fd3af6ab82566a6b68bf2ff9fe23fed606e6",
+    "models/FWD/kmeans_k4/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k4/data/.part-00000-dc0d1226-5d33-4ef9-8002-664a742f93e4-c000.snappy.parquet.crc": "29c92e812472aa3f4a7b75f9d2c2780e051eddc8e73eae49cc1e490a96419d96",
+    "models/FWD/kmeans_k4/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k4/data/part-00000-dc0d1226-5d33-4ef9-8002-664a742f93e4-c000.snappy.parquet": "0678cc043891af7e1396b5215504305679a5dfb58687294f5c65ca22a8bb2907",
+    "models/FWD/kmeans_k4/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k4/metadata/.part-00000.crc": "86639d43072726902995f76b5c0cb0bb018e0d6c2af87bf27e5f4d571c24498a",
+    "models/FWD/kmeans_k4/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k4/metadata/part-00000": "709075a740bed8af21cf620b42921e64df932c82faffb36fe24609dec216c0f8",
+    "models/FWD/kmeans_k5/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k5/data/.part-00000-f6c5e4d4-1b44-4ec6-b4bb-26e7603447ac-c000.snappy.parquet.crc": "ab63a17bc626c8b4d19ca808a714c461c8b66b1bdc4462572301607169eabb4d",
+    "models/FWD/kmeans_k5/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k5/data/part-00000-f6c5e4d4-1b44-4ec6-b4bb-26e7603447ac-c000.snappy.parquet": "3129ae4059290f29dfe5712887d245a97b6fa9276db5c21fba0cc633a8faeaee",
+    "models/FWD/kmeans_k5/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k5/metadata/.part-00000.crc": "72bc128939dd650c87058a62d97f7adbfd902d8d4491664f701c426818a88ee0",
+    "models/FWD/kmeans_k5/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k5/metadata/part-00000": "31e6d2438198fe9bb618d10bac5ac484c4cc2a0a9e08640d357bce92e3c89fb1",
+    "models/FWD/kmeans_k6/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k6/data/.part-00000-13e86fdd-17b2-40e6-b390-e6efc6d8a7d6-c000.snappy.parquet.crc": "0be12b2b83c175dfb1c834bda7f96aa27cd170210a4514e050057276e80a0979",
+    "models/FWD/kmeans_k6/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k6/data/part-00000-13e86fdd-17b2-40e6-b390-e6efc6d8a7d6-c000.snappy.parquet": "224d14d9811ed77f04ebf4e4e00c531571a44c1da6f4b168cfc703bb1ae13c93",
+    "models/FWD/kmeans_k6/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k6/metadata/.part-00000.crc": "1f2d0226fe01db263dbf84669522eb67e90a52e29c98bbb77bec7b351c4ecd56",
+    "models/FWD/kmeans_k6/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k6/metadata/part-00000": "8fa373b072cab697bc6dbee82cde2085fbe61abec0e7277697404906bb45b470",
+    "models/FWD/kmeans_k7/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k7/data/.part-00000-9f275a4b-c0c0-4a62-abdb-560cfc21000c-c000.snappy.parquet.crc": "40977125e19ba21dd712593f0febedf04d774ca5061fcca5727e5546a3b7f505",
+    "models/FWD/kmeans_k7/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k7/data/part-00000-9f275a4b-c0c0-4a62-abdb-560cfc21000c-c000.snappy.parquet": "f6e0d14eafb3563d96118221e05e259f17db7af4be2b942e963899911ea6e284",
+    "models/FWD/kmeans_k7/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k7/metadata/.part-00000.crc": "8b3bd974fd1bbc5e20d73335dc37cf1d5d73f75c879f842ed550de6289eb5aca",
+    "models/FWD/kmeans_k7/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k7/metadata/part-00000": "9d773a7c5adffa3829592f5dd982297ad008ddee97d03a8b777852a03ccc9caa",
+    "models/FWD/kmeans_k8/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k8/data/.part-00000-09146b7b-8670-4876-b8bc-6e53fbb7b520-c000.snappy.parquet.crc": "a18d5d23544a5ee7b7d887f999a5cf6d0aa849afef9a9015662af6859bc1b843",
+    "models/FWD/kmeans_k8/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k8/data/part-00000-09146b7b-8670-4876-b8bc-6e53fbb7b520-c000.snappy.parquet": "021b4e3ef89fd7d45a4bdd3c962581bf3af83e6031e1a89229738d23f53f9605",
+    "models/FWD/kmeans_k8/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/kmeans_k8/metadata/.part-00000.crc": "f86264c240da3e2684fa0b1694e509c7c8256017b2518e3f0ab5b6a9fb008825",
+    "models/FWD/kmeans_k8/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/kmeans_k8/metadata/part-00000": "d7b0c0a79a016a47ef7370059bd574f9d10c9c468d5ebec833f1dd7e446ecf7f",
+    "models/FWD/scaler/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/scaler/data/.part-00000-3fb680fe-1ab3-4508-bc1e-2047be072934-c000.snappy.parquet.crc": "2ef387a2c9b2ddee49cdf991e565244ab17a149dcd8ad674f671c8fa6775ad10",
+    "models/FWD/scaler/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/scaler/data/part-00000-3fb680fe-1ab3-4508-bc1e-2047be072934-c000.snappy.parquet": "b8dd5c51c632e33f0be7e3f0b0466644638d39ff1dae2dfb1935993eeff1a37d",
+    "models/FWD/scaler/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/FWD/scaler/metadata/.part-00000.crc": "a00484482ec65592b0dbee181b65096aae673147fce1c2ab5c06e60c9ccaf33a",
+    "models/FWD/scaler/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/FWD/scaler/metadata/part-00000": "b1154fac5cd97754477a184dc23d6a6419b8e2c230b88b5dde35fd99738e04ea",
+    "models/MID/kmeans_k2/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k2/data/.part-00000-9a8bc507-1d69-46f0-a037-d42c3025ec56-c000.snappy.parquet.crc": "86ed7e356913568cbb400d094c0622bdb31d73e5f6cec471c1556e22ca897836",
+    "models/MID/kmeans_k2/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k2/data/part-00000-9a8bc507-1d69-46f0-a037-d42c3025ec56-c000.snappy.parquet": "66ca830c796821d036ed69e869c4582f643bea7bee7cf4da217760d1cf7c18e7",
+    "models/MID/kmeans_k2/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k2/metadata/.part-00000.crc": "1b1f030a1410cb9057cd8da1c0e22e44601e0b1f95d4a1110f63b90ee38960af",
+    "models/MID/kmeans_k2/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k2/metadata/part-00000": "125c1318d7153f64211fdbd8f6ad2267b7934513c71745b3ef70e9a725d29ef5",
+    "models/MID/kmeans_k3/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k3/data/.part-00000-ef932f83-e0a6-44cb-9c05-9b2e97cd5b7c-c000.snappy.parquet.crc": "6326e2adec3949f80fb7a824274c844f3e71a5cbc2ac4c67df0c2843fef7eed1",
+    "models/MID/kmeans_k3/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k3/data/part-00000-ef932f83-e0a6-44cb-9c05-9b2e97cd5b7c-c000.snappy.parquet": "b9e59b389dd7194ab49b0c129771958bce0af75fb2f3291d44302a48f7a612a0",
+    "models/MID/kmeans_k3/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k3/metadata/.part-00000.crc": "a11bbbf903c78e71dd4e98acf90f19f9a8785b5456981b73b39d9e5c55a893d0",
+    "models/MID/kmeans_k3/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k3/metadata/part-00000": "b17ce0d5fba219ebfe9859a3d007b5c4b8024c57f857ec78be1cb116235a2f09",
+    "models/MID/kmeans_k4/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k4/data/.part-00000-299cf881-c3c8-417a-a841-14e944e1e018-c000.snappy.parquet.crc": "7375773adf65409701848f907a0d4a0debab95f31f3ee2854d29cd6b5e29a7d4",
+    "models/MID/kmeans_k4/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k4/data/part-00000-299cf881-c3c8-417a-a841-14e944e1e018-c000.snappy.parquet": "3c4cbb940deb402ae42f3e58ac86a1cb1606c28b60d279e6c496c97957a21e06",
+    "models/MID/kmeans_k4/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k4/metadata/.part-00000.crc": "528a71ee2625b1e3798a0cb217f0b42aecd52b6548f350398a665a853a5713e3",
+    "models/MID/kmeans_k4/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k4/metadata/part-00000": "569cc526b7daa5a09b6044b6a999ceb0422387c83635a50ad9bd820f5b8a5cc9",
+    "models/MID/kmeans_k5/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k5/data/.part-00000-785ef6ae-6c0a-45bf-9fc2-3ac71fe68924-c000.snappy.parquet.crc": "20edd4e78b5d526480d81164d773151d328dcdbb64bbc9519ae9df6dbb7f83d4",
+    "models/MID/kmeans_k5/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k5/data/part-00000-785ef6ae-6c0a-45bf-9fc2-3ac71fe68924-c000.snappy.parquet": "42f07ae8b08cd8888d7a536f41df859c738800b4e8af0bd90f6e4eb68e6dcbc5",
+    "models/MID/kmeans_k5/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k5/metadata/.part-00000.crc": "5b168d854b2f175e66bb1d5f61bc8d6b482d012ca7cb1cdab80379c250d0d2bd",
+    "models/MID/kmeans_k5/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k5/metadata/part-00000": "3d1beb2382f177a4f7a974ff6dde51ae3cce7b19f434cede9444b4e21f4c8708",
+    "models/MID/kmeans_k6/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k6/data/.part-00000-76512dcc-5656-45ea-950d-5283b8ff7c01-c000.snappy.parquet.crc": "d6d787e070aca64538736d60d0f3c0b1f904229275159eac2c967d16100c7f34",
+    "models/MID/kmeans_k6/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k6/data/part-00000-76512dcc-5656-45ea-950d-5283b8ff7c01-c000.snappy.parquet": "943a598e1ca969a9e47a1ba1b5240de5ee2b7d9a9160d165c13150c83dea4cdd",
+    "models/MID/kmeans_k6/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k6/metadata/.part-00000.crc": "ff48448786bf56b5e77667c6fb35b90d52551ad23ccc7249f81aa893a998c8fc",
+    "models/MID/kmeans_k6/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k6/metadata/part-00000": "0f5a3818c2d25a190de2f353ccefcc16daffe0a97ebbeee36bf92de287e9b2f1",
+    "models/MID/kmeans_k7/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k7/data/.part-00000-e723c22e-523d-4120-9780-35c51f0f964e-c000.snappy.parquet.crc": "3036d167420e55ebc57e2ab260c2674c57ed6398105abca0d7a43e34afdf5de8",
+    "models/MID/kmeans_k7/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k7/data/part-00000-e723c22e-523d-4120-9780-35c51f0f964e-c000.snappy.parquet": "3cb7a89a4de69fde38e93a6a298df75991a3cb117856191ddf9b09791e2184f4",
+    "models/MID/kmeans_k7/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k7/metadata/.part-00000.crc": "82f85f85c2263fb17ab1b609509a6faa18da3331cbbc43b312d9617b9c661f5e",
+    "models/MID/kmeans_k7/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k7/metadata/part-00000": "cbe55d56a33f859ea9b001a8f7c10a1331c59888d7ce74f2725508742a3c1e69",
+    "models/MID/kmeans_k8/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k8/data/.part-00000-ab29e002-7d6f-4f8b-9692-3337ab276d1b-c000.snappy.parquet.crc": "f7f70f86e91ccc8e33bd7f17c662636e8d3497652e7bfb32dc022b9c194dbbc0",
+    "models/MID/kmeans_k8/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k8/data/part-00000-ab29e002-7d6f-4f8b-9692-3337ab276d1b-c000.snappy.parquet": "cf7677de948599c60673cd62e6d5c83028fc3f756bd86395848ecc942d064e4f",
+    "models/MID/kmeans_k8/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/kmeans_k8/metadata/.part-00000.crc": "a2cee010497474c3e242c8bce56399795bbcd227d7291404c5c67c6e353b71cd",
+    "models/MID/kmeans_k8/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/kmeans_k8/metadata/part-00000": "97c7b3cc8efe87982bd8ddb5c67565174c7108a34a8202560b881dd952b4d997",
+    "models/MID/scaler/data/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/scaler/data/.part-00000-07df992e-6292-4c8f-8598-2feec5cf81f3-c000.snappy.parquet.crc": "0242f0df064f676f1a609ba2b285b814911fcdad1fdaa7d5ee3a04c74d5e92db",
+    "models/MID/scaler/data/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/scaler/data/part-00000-07df992e-6292-4c8f-8598-2feec5cf81f3-c000.snappy.parquet": "a9d1f23d19a9d10dafe1dddebe5899a9d2d00c220c7b05da8d528a91f51374fd",
+    "models/MID/scaler/metadata/._SUCCESS.crc": "1d44f510ec2ed7595badbec80583316defc14e8dd89130d719724149adfaa07d",
+    "models/MID/scaler/metadata/.part-00000.crc": "a08c4c113503cc7346c721dbb8cb139f1d4f64ae1999c9cbf986b43c1606333c",
+    "models/MID/scaler/metadata/_SUCCESS": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "models/MID/scaler/metadata/part-00000": "777e44d52fbe66b28a8f76e0ce4cf9d61d19c36474f39fcb84098eeb56486e34"
+  },
+  "excluded_display_tables": [
+    "step2_players_sample.csv",
+    "step4_top_undervalued.csv",
+    "step5_dropped.csv",
+    "step5_kept.csv",
+    "step5_new.csv",
+    "step6_prospects.csv",
+    "step7_pagerank_top.csv"
+  ],
+  "verification_scope": "Complete assignments and both full valuations, profiles, league and age summaries, graph and replacement outputs. Truncated example lists are not an identity test."
+}

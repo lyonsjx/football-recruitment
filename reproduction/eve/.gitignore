@@ -2,6 +2,7 @@
 /reference/
 /runs/
 /downloads/
+/submission/models/
 /.runner.lock
 /package_files.json
 *.zip

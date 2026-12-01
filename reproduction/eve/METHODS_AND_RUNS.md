@@ -1,4 +1,6 @@
-# Corrected DS8003 reproduction
+# Historical correction methods and runs
+
+**Submission update:** This document describes the earlier archived-assignment correction. The active report now uses the 728-player fresh-fit submission. Follow [SUBMISSION.md](SUBMISSION.md) for current commands, saved-model reproduction and mandatory exact-output checks. In particular, the runner now defaults to training; add `--mode reference` to reproduce the historical 726-player branch described below.
 
 This is a separate, runnable correction package. The supplied ZIP, previous audit evidence, private group repository, and `football.recruitment.players` remain unchanged.
 

@@ -1,4 +1,7 @@
 {
+  "primary_run": "report_training",
+  "primary_mode": "fresh fitted submission",
+  "flags": 728,
   "reference_run": "report_reference",
   "training_run": "report_training",
   "raw": {
@@ -12,11 +15,11 @@
     "spark_master": "local[2]",
     "full_league_players": 15189,
     "graph_players": 8730,
-    "reference_run": "report_reference",
+    "reference_run": "report_training",
     "exports": "Raw audit, precise regression, conditional age contrasts, graph degrees"
   },
   "cleaned": 16557,
-  "eligible": 16205,
+  "eligible": 16229,
   "reference_flags": 726,
   "fresh_flags": 728,
   "flag_overlap": 571,
@@ -59,12 +62,12 @@
     }
   ],
   "league_comparison": {
-    "players_compared": 13799.0,
-    "flagged_a": 561.0,
-    "flagged_b": 580.0,
-    "flagged_both": 336.0,
-    "overlap_jaccard": 0.417,
-    "rank_correlation_spearman": 0.75
+    "players_compared": 13868.0,
+    "flagged_a": 562.0,
+    "flagged_b": 565.0,
+    "flagged_both": 317.0,
+    "overlap_jaccard": 0.391,
+    "rank_correlation_spearman": 0.752
   },
   "graph": {
     "avg_in_degree": 20.0,
@@ -186,6 +189,6 @@
   "full_league_players": 15189,
   "full_leagues": 34,
   "partial_leagues": 17,
-  "young_under_23_flagged": 157,
-  "league_rating_value_ratio_correlation": 0.8895859251196682
+  "young_age_le23_flagged": 158,
+  "league_rating_value_ratio_correlation": 0.8728967424317775
 }

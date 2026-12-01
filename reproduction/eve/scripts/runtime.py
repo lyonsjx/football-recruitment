@@ -3,8 +3,8 @@ import os, re
 from pathlib import Path
 
 RUN_ID = os.environ['EVE_RUN_ID']
-MODE = os.environ.get('EVE_MODE', 'reference')
-if not re.fullmatch(r'[a-z][a-z0-9_]{0,63}', RUN_ID) or MODE not in ('reference', 'train'):
+MODE = os.environ.get('EVE_MODE', 'train')
+if not re.fullmatch(r'[a-z][a-z0-9_]{0,63}', RUN_ID) or MODE not in ('reference', 'train', 'reproduce'):
     raise ValueError('Invalid run ID or mode')
 RUN_DIR = Path('/verify/runs') / RUN_ID
 OUT = str(RUN_DIR / 'tables')
