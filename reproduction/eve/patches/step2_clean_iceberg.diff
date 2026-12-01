@@ -1,0 +1,132 @@
+--- original/step2_clean_iceberg.py
++++ fixed/step2_clean_iceberg.py
+@@ -2,9 +2,9 @@
+ DS8003 Final Project - Step 2: Clean the data, write Iceberg tables, produce data statistics
+ Tools: HDFS (reads raw file, stores Iceberg tables), Spark SQL (cleaning, statistics), Iceberg
+ 
+-Iceberg tables (catalog fc, stored at hdfs://namenode:8020/user/fc/warehouse):
+-  fc.fc25.players  - cleaned outfield players, partitioned by league_id
+-  fc.fc25.leagues  - one row per league with size and a 'partial league' flag
++Iceberg tables (catalog fc, stored at hdfs://namenode:8020/football/original_validation/eve_actual_20261130/warehouse):
++  fc.run.players  - cleaned outfield players, partitioned by league_id
++  fc.run.leagues  - one row per league with size and a 'partial league' flag
+ 
+ Outputs:
+   outputs/tables/step2_cleaning_funnel.csv   - rows removed by each rule
+@@ -14,12 +14,12 @@
+   outputs/tables/step2_players_sample.csv    - first 50 cleaned rows
+ """
+ import csv
++from runtime import OUT, HDFS_BASE, MODE, RUN_DIR
+ from datetime import datetime
+ from pyspark.sql import SparkSession, functions as F
+ 
+ HDFS = "hdfs://namenode:8020"
+-RAW_CSV = f"{HDFS}/user/fc/raw/new-players-data-full.csv"
+-OUT = "/opt/spark/apps/final/outputs/tables"
++RAW_CSV = HDFS_BASE + "/raw/source.csv"
+ SNAPSHOT_DATE = "2025-07-17"   # dataset 'version' date-ages are calculated at this date
+ MIN_CLUBS = 8                   # leagues with fewer clubs are flagged as partial
+ 
+@@ -29,7 +29,8 @@
+                  "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+          .config("spark.sql.catalog.fc", "org.apache.iceberg.spark.SparkCatalog")
+          .config("spark.sql.catalog.fc.type", "hadoop")
+-         .config("spark.sql.catalog.fc.warehouse", f"{HDFS}/user/fc/warehouse")
++         .config("spark.sql.catalog.fc.warehouse", HDFS_BASE + "/warehouse")
++         .config("spark.sql.adaptive.enabled", "false")
+          .getOrCreate())
+ spark.sparkContext.setLogLevel("ERROR")
+ print(f"Step 2 run at {datetime.now():%Y-%m-%d %H:%M}")
+@@ -78,11 +79,14 @@
+ df = df.where(F.col("position_group") != "GK")
+ funnel.append(("Remove goalkeepers", df.count()))
+ 
+-num = F.regexp_extract("value", r"([0-9.]+)([MK]?)$", 1).cast("double")
+-unit = F.regexp_extract("value", r"([0-9.]+)([MK]?)$", 2)
+-df = df.withColumn("value_eur",
+-                   F.when(unit == "M", num * 1e6).when(unit == "K", num * 1e3).otherwise(num)
+-                   .cast("long"))
++# Decimal arithmetic keeps 4.1M exactly 4,100,000 euros.
++from money import euro_amount
++df = df.withColumn("_exact_euros", euro_amount(F.col("value")))
++invalid = df.where(F.col("_exact_euros").isNull() |
++                   (F.col("_exact_euros") != F.floor(F.col("_exact_euros"))))
++if invalid.limit(1).count():
++    raise ValueError("Unrecognized or fractional-euro value: inspect source, do not silently drop")
++df = df.withColumn("value_eur", F.col("_exact_euros").cast("long")).drop("_exact_euros")
+ df = df.where(F.col("value_eur") > 0)
+ funnel.append(("Remove players with value of 0", df.count()))
+ 
+@@ -107,6 +111,7 @@
+ players = players.dropna()
+ funnel.append(("Remove rows with missing values in used columns", players.count()))
+ players.cache()
++assert players.select("player_id").distinct().count() == players.count(), "Duplicate player IDs"
+ 
+ n_ids = players.select("player_id").distinct().count()
+ print(f"Rows with a missing value in a used column: {missing_any}")
+@@ -119,17 +124,17 @@
+ save_csv(funnel_df, "step2_cleaning_funnel.csv")
+ 
+ #3: Iceberg: players table
+-print("\n===== 2. Iceberg table fc.fc25.players =====")
+-spark.sql("CREATE NAMESPACE IF NOT EXISTS fc.fc25")
+-players.writeTo("fc.fc25.players").partitionedBy(F.col("league_id")).createOrReplace()
+-spark.sql("SELECT COUNT(*) AS rows FROM fc.fc25.players").show()
+-print("Partitions (first 10 of", spark.sql("SELECT * FROM fc.fc25.players.partitions").count(), "):")
+-spark.sql("SELECT partition, record_count, file_count FROM fc.fc25.players.partitions "
++print("\n===== 2. Iceberg table fc.run.players =====")
++spark.sql("CREATE NAMESPACE IF NOT EXISTS fc.run")
++players.writeTo("fc.run.players").partitionedBy(F.col("league_id")).create()
++spark.sql("SELECT COUNT(*) AS rows FROM fc.run.players").show()
++print("Partitions (first 10 of", spark.sql("SELECT * FROM fc.run.players.partitions").count(), "):")
++spark.sql("SELECT partition, record_count, file_count FROM fc.run.players.partitions "
+           "ORDER BY record_count DESC").show(10, truncate=False)
+-spark.sql("SELECT snapshot_id, committed_at, operation FROM fc.fc25.players.snapshots").show(truncate=False)
++spark.sql("SELECT snapshot_id, committed_at, operation FROM fc.run.players.snapshots").show(truncate=False)
+ 
+ #4: Iceberg: leagues table
+-print("\n===== 3. Iceberg table fc.fc25.leagues =====")
++print("\n===== 3. Iceberg table fc.run.leagues =====")
+ leagues = spark.sql(f"""
+     SELECT league_id, league,
+            COUNT(DISTINCT club_name) AS n_clubs,
+@@ -137,15 +142,15 @@
+            ROUND(AVG(overall_rating), 2) AS avg_overall,
+            ROUND(PERCENTILE_APPROX(value_eur, 0.5) / 1e6, 2) AS median_value_m,
+            COUNT(DISTINCT club_name) < {MIN_CLUBS} AS partial_league
+-    FROM fc.fc25.players
++    FROM fc.run.players
+     GROUP BY league_id, league
+     ORDER BY avg_overall DESC
+ """)
+-leagues.writeTo("fc.fc25.leagues").createOrReplace()
++leagues.writeTo("fc.run.leagues").create()
+ leagues.show(60, truncate=False)
+ save_csv(leagues, "step2_leagues.csv")
+ print("Partial leagues (fewer than", MIN_CLUBS, "clubs):")
+-spark.sql("SELECT league, n_clubs, n_players FROM fc.fc25.leagues WHERE partial_league").show(truncate=False)
++spark.sql("SELECT league, n_clubs, n_players FROM fc.run.leagues WHERE partial_league").show(truncate=False)
+ 
+ #5: Data statistics (for the report)
+ print("\n===== 4. Data statistics =====")
+@@ -161,7 +166,7 @@
+            ROUND(AVG(potential), 1) AS avg_potential,
+            ROUND(PERCENTILE_APPROX(value_eur, 0.5) / 1e6, 2) AS median_value_m,
+            ROUND(MAX(value_eur) / 1e6, 1) AS max_value_m
+-    FROM fc.fc25.players GROUP BY position_group ORDER BY position_group
++    FROM fc.run.players GROUP BY position_group ORDER BY position_group
+ """)
+ by_pos.show()
+ save_csv(by_pos, "step2_stats_by_position.csv")
+@@ -169,7 +174,7 @@
+ print("Most valuable players:")
+ spark.sql("""SELECT name, age, best_position, overall_rating, potential,
+                     ROUND(value_eur / 1e6, 1) AS value_m, club_name, league
+-             FROM fc.fc25.players ORDER BY value_eur DESC LIMIT 10""").show(truncate=False)
++             FROM fc.run.players ORDER BY value_eur DESC LIMIT 10""").show(truncate=False)
+ 
+-save_csv(spark.table("fc.fc25.players").limit(50), "step2_players_sample.csv")
++save_csv(spark.table("fc.run.players").orderBy("player_id").limit(50), "step2_players_sample.csv")
+ spark.stop()

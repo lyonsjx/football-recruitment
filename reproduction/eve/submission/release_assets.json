@@ -1,0 +1,20 @@
+{
+  "release": "https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v1",
+  "baseline": "ds8003-submission-v1",
+  "assets": [
+    {
+      "name": "football-submission-v1.zip",
+      "bytes": 25166295,
+      "sha256": "45f39aafd5ee2721148705be339d9327c8f75f41345470b92bcfd2ffa8f0d16a",
+      "verified_files": 1308
+    },
+    {
+      "name": "football-submission-report.zip",
+      "bytes": 7795873,
+      "sha256": "03051cb13f7339ae556df39020fcedecdc2421c0f0bf73eb5cc753f66c22b225",
+      "verified_files": 122
+    }
+  ],
+  "raw_csv_included": false,
+  "scope": "Private course reproduction; original CSV supplied separately. Existing historical assets preserved."
+}

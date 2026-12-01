@@ -1,0 +1,41 @@
+--- original/step6_age_potential.py
++++ fixed/step6_age_potential.py
+@@ -22,6 +22,7 @@
+   outputs/tables/step6_players.csv              - per-player data for charts
+ """
+ import csv
++from runtime import OUT, HDFS_BASE, MODE, RUN_DIR
+ import math
+ from datetime import datetime
+ from pyspark.sql import SparkSession, functions as F
+@@ -29,7 +30,6 @@
+ from pyspark.ml.regression import LinearRegression
+ 
+ HDFS = "hdfs://namenode:8020"
+-OUT = "/opt/spark/apps/final/outputs/tables"
+ MIN_PEERS = 10
+ 
+ spark = (SparkSession.builder.appName("step6_age_potential")
+@@ -38,7 +38,8 @@
+                  "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+          .config("spark.sql.catalog.fc", "org.apache.iceberg.spark.SparkCatalog")
+          .config("spark.sql.catalog.fc.type", "hadoop")
+-         .config("spark.sql.catalog.fc.warehouse", f"{HDFS}/user/fc/warehouse")
++         .config("spark.sql.catalog.fc.warehouse", HDFS_BASE + "/warehouse")
++         .config("spark.sql.adaptive.enabled", "false")
+          .getOrCreate())
+ spark.sparkContext.setLogLevel("ERROR")
+ print(f"Step 6 run at {datetime.now():%Y-%m-%d %H:%M}")
+@@ -65,9 +66,9 @@
+                 WHEN p.age <= 29 THEN '4: 27-29'
+                 WHEN p.age <= 32 THEN '5: 30-32'
+                 ELSE '6: 33+' END AS age_band
+-    FROM fc.fc25.players p
+-    JOIN fc.fc25.league_strength s ON p.league_id = s.league_id
+-    JOIN fc.fc25.valuation_league b ON p.player_id = b.player_id
++    FROM fc.run.players p
++    JOIN fc.run.league_strength s ON p.league_id = s.league_id
++    JOIN fc.run.valuation_league b ON p.player_id = b.player_id
+ """)
+ print("Players in full leagues:", spark.table("pa").count())
+ 

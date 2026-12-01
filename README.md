@@ -4,7 +4,13 @@ DS8003 group project for reproducible football-player data preparation and recru
 
 The data pipeline is working: **18,773 source rows and 74 columns become 18,740 cleaned rows and 97 columns**, stored in `football.recruitment.players` as an Iceberg table on HDFS. The import checks every record against the local cleaned release. Spark, HDFS, Iceberg and GraphFrames have also passed a small graph integration check.
 
-Recruitment scoring, the player relationship graph and evaluation are the next project stage. The integration check uses a synthetic graph to verify the libraries and storage.
+The integration check uses a synthetic graph to verify the libraries and storage. A separate [verified reproduction of Eve's recruitment analysis](reproduction/eve/README.md) now includes the full cleaning, clustering, valuation, age, and replacement-graph workflow. Its additional analysis filters leave 16,557 outfield players; it preserves the existing 18,740-player group table.
+
+The submitted analysis now uses one reproducible **728-player fresh-fit baseline**. The [professor reproduction guide](reproduction/eve/SUBMISSION.md) gives the commands and exact expected results. Both independent refitting and published-model reproduction must match 36 full result tables and the same flagged player IDs. Eve's original 726-player list is an explicitly labeled historical comparison.
+
+The revised [19-page report and 25-figure gallery](reports/final/README.md) use the submission baseline throughout, including its cluster labels, league comparisons and prospect examples. The [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-marking-v1) includes fitted models, complete runs, the report and instructions for the separately supplied raw input. Exact currency parsing and consistent full-precision threshold checks remain in place. Tardu Akinci and Gadmar Belamide's presentation duties are marked planned.
+
+For an independent marking rehearsal, follow [MARKING.md](MARKING.md). The standalone checker refits and scores models, checks full result tables and report metrics, and regenerates the figures and Word report.
 
 ## Technology roles
 
@@ -185,6 +191,7 @@ For an agreed change to cleaning rules on the same reviewed source, the cleaner 
 | `src/` | Profiling, cleaning, stack checks and player import code |
 | `data/README.md` | Source instructions, cleaning rules and data limitations |
 | `reports/` | Aggregate profiling and validation results |
+| `reproduction/eve/` | Corrected Eve reproduction, methodology, aggregate evidence, and complete release-package links |
 | `docs/`, `notebooks/`, `tests/`, `src/findings/` | Places for subsequent project documentation, exploration, tests and analysis |
 
 ## Technical references

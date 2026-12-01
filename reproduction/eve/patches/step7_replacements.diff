@@ -1,0 +1,78 @@
+--- original/step7_replacements.py
++++ fixed/step7_replacements.py
+@@ -30,12 +30,12 @@
+   outputs/tables/step7_recommended.csv    - one recommended replacement per case study
+ """
+ import csv
++from runtime import OUT, HDFS_BASE, MODE, RUN_DIR
+ from datetime import datetime
+ from pyspark.sql import SparkSession, functions as F
+ from graphframes import GraphFrame
+ 
+ HDFS = "hdfs://namenode:8020"
+-OUT = "/opt/spark/apps/final/outputs/tables"
+ MIN_OVERALL = 65
+ MAX_DROP, MAX_ABOVE = 8, 2
+ TOP_K = 20
+@@ -53,10 +53,11 @@
+                  "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+          .config("spark.sql.catalog.fc", "org.apache.iceberg.spark.SparkCatalog")
+          .config("spark.sql.catalog.fc.type", "hadoop")
+-         .config("spark.sql.catalog.fc.warehouse", f"{HDFS}/user/fc/warehouse")
++         .config("spark.sql.catalog.fc.warehouse", HDFS_BASE + "/warehouse")
++         .config("spark.sql.adaptive.enabled", "false")
+          .getOrCreate())
+ spark.sparkContext.setLogLevel("ERROR")
+-spark.sparkContext.setCheckpointDir(f"{HDFS}/user/fc/checkpoints")
++spark.sparkContext.setCheckpointDir(HDFS_BASE + "/checkpoints")
+ print(f"Step 7 run at {datetime.now():%Y-%m-%d %H:%M}")
+ 
+ 
+@@ -77,10 +78,10 @@
+            p.overall_rating, p.potential, p.value_eur, p.club_name, p.league, s.tier,
+            b.value_ratio_b, f.features,
+            SQRT(AGGREGATE(f.features, CAST(0 AS DOUBLE), (acc, x) -> acc + x * x)) AS norm
+-    FROM fc.fc25.players p
+-    JOIN fc.fc25.league_strength s ON p.league_id = s.league_id
+-    JOIN fc.fc25.valuation_league b ON p.player_id = b.player_id
+-    JOIN fc.fc25.player_features f ON p.player_id = f.player_id
++    FROM fc.run.players p
++    JOIN fc.run.league_strength s ON p.league_id = s.league_id
++    JOIN fc.run.valuation_league b ON p.player_id = b.player_id
++    JOIN fc.run.player_features f ON p.player_id = f.player_id
+     WHERE p.overall_rating >= {MIN_OVERALL}
+ """)
+ nodes = spark.sql("""
+@@ -111,11 +112,11 @@
+ pairs.createOrReplaceTempView("pairs")
+ edges = spark.sql(f"""
+     SELECT src, dst, ROUND(similarity, 4) AS similarity, overall_gap, ROUND(price_ratio, 4) AS price_ratio
+-    FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY src ORDER BY similarity DESC) AS rn FROM pairs)
++    FROM (SELECT *, ROW_NUMBER() OVER (PARTITION BY src ORDER BY similarity DESC, dst ASC) AS rn FROM pairs)
+     WHERE rn <= {TOP_K}
+ """)
+-edges.writeTo("fc.fc25.similarity_edges").createOrReplace()
+-edges = spark.table("fc.fc25.similarity_edges").cache()
++edges.writeTo("fc.run.similarity_edges").create()
++edges = spark.table("fc.run.similarity_edges").cache()
+ print("Edges kept:", edges.count())
+ edges.select(F.round(F.avg("similarity"), 3).alias("avg_similarity"),
+              F.round(F.min("similarity"), 3).alias("min_similarity"),
+@@ -132,7 +133,7 @@
+                   F.max("inDegree").alias("max_in_degree"),
+                   F.sum(F.when(F.col("inDegree") == 0, 1).otherwise(0)).alias("players_with_in_degree_0")))
+ 
+-cc = g.connectedComponents()
++cc = g.connectedComponents(algorithm="graphx")
+ comp = cc.groupBy("component").count()
+ n_comp = comp.count()
+ largest = comp.agg(F.max("count")).first()[0]
+@@ -232,6 +233,6 @@
+ rec.show(truncate=False)
+ save_csv(rec, "step7_recommended.csv")
+ 
+-cand.writeTo("fc.fc25.replacement_candidates").createOrReplace()
+-print("Wrote fc.fc25.replacement_candidates")
++cand.writeTo("fc.run.replacement_candidates").create()
++print("Wrote fc.run.replacement_candidates")
+ spark.stop()

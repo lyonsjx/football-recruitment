@@ -1,0 +1,10 @@
+# Full datasets, fitted models, and per-run output live in the release bundle.
+/reference/
+/runs/
+/downloads/
+/submission/models/
+/.runner.lock
+/package_files.json
+*.zip
+__pycache__/
+*.py[cod]

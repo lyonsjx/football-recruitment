@@ -1,0 +1,60 @@
+{
+  "mode": "reference",
+  "fresh_kmeans_executed": false,
+  "seed": 42,
+  "input_partitions_per_group": 1,
+  "input_sort": "player_id",
+  "choices": [
+    {
+      "position_group": "DEF",
+      "assignment_source": "supplied CSV",
+      "silhouette": 0.27471215930666876
+    },
+    {
+      "position_group": "MID",
+      "assignment_source": "supplied CSV",
+      "silhouette": 0.25966371029635743
+    },
+    {
+      "position_group": "FWD",
+      "assignment_source": "supplied CSV",
+      "silhouette": 0.21652120637265457
+    }
+  ],
+  "features": [
+    "crossing",
+    "finishing",
+    "heading_accuracy",
+    "short_passing",
+    "volleys",
+    "dribbling",
+    "curve",
+    "fk_accuracy",
+    "long_passing",
+    "ball_control",
+    "acceleration",
+    "sprint_speed",
+    "agility",
+    "reactions",
+    "balance",
+    "shot_power",
+    "jumping",
+    "stamina",
+    "strength",
+    "long_shots",
+    "aggression",
+    "interceptions",
+    "positioning",
+    "vision",
+    "penalties",
+    "composure",
+    "defensive_awareness",
+    "standing_tackle",
+    "sliding_tackle",
+    "height_cm",
+    "weight_kg"
+  ],
+  "centering": "subtract each player's 29-skill mean",
+  "scaling": "per-position StandardScaler, withMean=True, withStd=True",
+  "interpretation": "Reference preserves original assignments; training produces a new baseline, never forces 726."
+}

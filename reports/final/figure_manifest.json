@@ -1,0 +1,352 @@
+{
+  "renderer": "Local Matplotlib from actual Spark exports",
+  "primary_run": "report_training",
+  "reference_run": "report_reference",
+  "training_run": "report_training",
+  "input_sha256": {
+    "runs/report_training/tables/audit_players.csv": "d3644705ea237b6cb9f2e935c3669063162d07255c3dd33101db5523fb962c90",
+    "runs/report_training/tables/step4_valuation.csv": "4f03c9272594c244ec0f6ce5854f193cae6dc2d26990ff2a5fccb650736b407a",
+    "runs/report_reference/tables/step4_valuation.csv": "a87ecffe3d132c5f28ddb4852756d409e79acba922afdefe8d18d996e9c89f55",
+    "runs/report_training/tables/step6_players.csv": "ea6ce89f3a082857aa8c1ae9a4fd7cdc1c9e7d507b3379931d09ac89d86543cf",
+    "runs/report_training/tables/step2_leagues.csv": "25cbab822a78146164f2c6d361b3636a93c70015eda6df3f43c3cf8d52de0ffe",
+    "runs/report_training/tables/step5_league_tiers.csv": "b388f11d727076f6ebb97f3fbee0551717ecf6fc98d0d6c3680aa7efdc66041b",
+    "runs/report_training/tables/step3_cluster_summary.csv": "df11ca2cb1ab40d05c35fb0770b156ea8a64870be5f94b73a7335cc4804011df",
+    "runs/report_training/tables/step3_cluster_profiles.csv": "5d232f551eecda6829669ebe0544937f904402a70b2ac74a118636957dc9d8c7",
+    "reference/tables/step3_k_selection.csv": "4e7f16e6cf6402646042161d9d9964c68b666b1230c48a591f31ebbc44fdbeb7",
+    "runs/report_training/tables/step3_k_selection.csv": "0739e2226e69278f61ca52b697ebbc55ab3424c4ec0043cd9bbc92eb7889bb50",
+    "runs/report_training/tables/report_column_audit.csv": "af261c5cbde485c48193407691b74e27ed08525362d3b60d5593b43c6380aa46",
+    "runs/report_training/tables/step7_graph_stats.csv": "1d95819740f0ae61f1b4b99af77ceba9abb993cf5e0526c0087ef7b9e5a33dce",
+    "runs/report_training/tables/step5_version_comparison.csv": "3253b32a4be77844827635c8a001b3a7a94b632d10210c7a955999c409c12f52",
+    "runs/report_training/tables/step7b_recommended.csv": "073cf4bcd7039384eb063383478477446144a17110e48d6daa289824e6a096bd",
+    "runs/report_training/tables/step7_candidates.csv": "11bcea0b0862964c387069a31bdd3ada4684e37f96f604e14dd865f517bf87b9",
+    "runs/report_training/tables/step2_cleaning_funnel.csv": "14b0895d0ecfd7b0a421815e8f9a59e6d219e806f5db904c85a6650742f3fe43",
+    "runs/report_training/tables/step3_cluster_positions.csv": "5ed1c0a2e93e9739829472a0a7c38f4549aea9dd68ea9b5668d698c8daefa50a",
+    "runs/report_training/tables/step4_threshold_sensitivity.csv": "b372b0787a893030a63b65168fd7a7ae1dd561fa30b98c857a00b3d0fcea62e7",
+    "runs/report_training/tables/step4_by_league.csv": "deaa42c8160fa76d9195cf0f0c7e0aac6f82c8408a886dac284d3869935b8512",
+    "runs/report_training/tables/step5_by_tier.csv": "5a0fae0762303b61f59c4297934f906025406398a94e9c0c2fee64e35b39dad9",
+    "runs/report_training/tables/step6_age_bands.csv": "1d2b12ca02282ab47360fe1ce83d1e3cd79b7b5e3c3a8fa58a72d81b975d1143",
+    "runs/report_training/tables/report_age_effects.csv": "24d0e1686d41fbccd1dced13c85b7dd7a63e3ef45fcb39f6e8e65e675b7eb824",
+    "runs/report_training/tables/step6_future_vs_current.csv": "17cf33a32c036598f2dfd9b860204091cc2eb8a1b37ec458ee1833998a67d584",
+    "runs/report_training/tables/report_regression_predictions.csv": "e25a74d7e23cd20e81806c2e8ea205aa644a60020ce6e429a71329d6239e2498",
+    "runs/report_training/tables/report_graph_degrees.csv": "d88c7bcbf70ee368dea784c8397cf630fa51e4a1d09154c262e9a05ef6245391",
+    "runs/report_training/tables/step7b_uniqueness.csv": "66e03f131eb931fb5f135f859811de0a7c65ad9a086eb58177869b895204981e",
+    "runs/report_training/tables/step7b_saving_bands.csv": "db67afd5bb742461072072a377c987e130669b100696b73f36e8bb87e4d07634",
+    "runs/report_training/tables/step7b_ego_nodes.csv": "4c801e51e04fa17b96ed951ea11f99fccf76e25c71eb6999f2a3358030314304",
+    "runs/report_training/tables/step7b_ego_edges.csv": "16164c2b1bea968943b111024b14e64450264e2c45e84281e60ab40c82a37258"
+  },
+  "figures": [
+    {
+      "id": "01_pipeline",
+      "title": "Four course tools in one auditable workflow",
+      "caption": "HDFS and Iceberg store the data; Spark runs the analysis; GraphFrames performs graph operations. Matplotlib renders saved results locally. This is not a multi-worker scalability benchmark.",
+      "sources": [
+        "evidence/course_execution.json"
+      ],
+      "main_report": true,
+      "png": "figures/01_pipeline.png",
+      "pdf": "figures/01_pipeline.pdf",
+      "svg": "figures/01_pipeline.svg"
+    },
+    {
+      "id": "02_data_and_cleaning",
+      "title": "A documented funnel produces 16,557 analysis players",
+      "caption": "The full funnel removes 33 duplicate copies, 85 players without a league, 2,090 goalkeepers, and eight remaining zero-value outfield players. No selected-field missingness removes further rows.",
+      "sources": [
+        "step2_cleaning_funnel.csv",
+        "audit_players.csv"
+      ],
+      "main_report": true,
+      "png": "figures/02_data_and_cleaning.png",
+      "pdf": "figures/02_data_and_cleaning.pdf",
+      "svg": "figures/02_data_and_cleaning.svg"
+    },
+    {
+      "id": "03_raw_missingness",
+      "title": "Missingness is concentrated in optional metadata",
+      "caption": "Spark counted missing values in every raw column: 157,687 cells across 19 of 74 columns. The selected analysis fields are complete after the documented filters.",
+      "sources": [
+        "report_column_audit.csv"
+      ],
+      "main_report": false,
+      "png": "figures/03_raw_missingness.png",
+      "pdf": "figures/03_raw_missingness.pdf",
+      "svg": "figures/03_raw_missingness.svg"
+    },
+    {
+      "id": "04_silhouette",
+      "title": "k = 3 is a constrained choice; k = 2 scores higher",
+      "caption": "The reference curves are archived evidence; the fresh curves are newly executed Spark fits. The chosen k maximizes silhouette over 3–8, while 2 is evaluated but excluded for interpretability.",
+      "sources": [
+        "reference/step3_k_selection.csv",
+        "training/step3_k_selection.csv"
+      ],
+      "main_report": true,
+      "png": "figures/04_silhouette.png",
+      "pdf": "figures/04_silhouette.pdf",
+      "svg": "figures/04_silhouette.svg"
+    },
+    {
+      "id": "05_archetype_profiles",
+      "title": "Archetypes separate relative playing styles",
+      "caption": "Ten illustrative dimensions of the 31-feature representation are shown. All 29 centered skills plus height and weight enter the model. Colors compare each archetype with its own position-group baseline.",
+      "sources": [
+        "step3_cluster_profiles.csv"
+      ],
+      "main_report": true,
+      "png": "figures/05_archetype_profiles.png",
+      "pdf": "figures/05_archetype_profiles.pdf",
+      "svg": "figures/05_archetype_profiles.svg"
+    },
+    {
+      "id": "06_full_feature_profiles",
+      "title": "All 31 dimensions of the archetype profiles",
+      "caption": "Full feature matrix. The 29 skill attributes are centered within player before all 31 dimensions are standardized within position group.",
+      "sources": [
+        "step3_cluster_profiles.csv"
+      ],
+      "main_report": false,
+      "png": "figures/06_full_feature_profiles.png",
+      "pdf": "figures/06_full_feature_profiles.pdf",
+      "svg": "figures/06_full_feature_profiles.svg"
+    },
+    {
+      "id": "07_position_overlap",
+      "title": "A listed position can contain several playing styles",
+      "caption": "Each column sums to 100%. CAM players, for example, are divided across all three midfield archetypes. Archetype labels do not simply duplicate listed positions.",
+      "sources": [
+        "step3_cluster_positions.csv"
+      ],
+      "main_report": false,
+      "png": "figures/07_position_overlap.png",
+      "pdf": "figures/07_position_overlap.pdf",
+      "svg": "figures/07_position_overlap.svg"
+    },
+    {
+      "id": "08_valuation_and_threshold",
+      "title": "The 0.75 rule flags 728 of 16,229 eligible players",
+      "caption": "Peers share an archetype and lie within ±2 overall-rating points and ±2 years, excluding self; at least ten peers are required. Thresholds use unrounded ratios. The histogram display is restricted to 0.3–1.7.",
+      "sources": [
+        "step4_valuation.csv",
+        "step4_threshold_sensitivity.csv"
+      ],
+      "main_report": true,
+      "png": "figures/08_valuation_and_threshold.png",
+      "pdf": "figures/08_valuation_and_threshold.pdf",
+      "svg": "figures/08_valuation_and_threshold.svg"
+    },
+    {
+      "id": "09_league_confounding",
+      "title": "A global peer comparison retains a strong league association",
+      "caption": "League summaries are restricted to leagues with at least 100 eligible players. The correlation is descriptive and does not establish a causal league effect.",
+      "sources": [
+        "step4_by_league.csv"
+      ],
+      "main_report": false,
+      "png": "figures/09_league_confounding.png",
+      "pdf": "figures/09_league_confounding.pdf",
+      "svg": "figures/09_league_confounding.svg"
+    },
+    {
+      "id": "10_league_tier_comparison",
+      "title": "League-aware peers materially change the recruitment shortlist",
+      "caption": "On the same 13,868-player cohort, Version A flags 562 and Version B 565: 317 overlap, 245 drop out and 248 enter. Jaccard overlap is 0.391; Spark percent-rank correlation is 0.752. The shared eligibility denominator is used.",
+      "sources": [
+        "step5_by_tier.csv",
+        "step5_version_comparison.csv"
+      ],
+      "main_report": true,
+      "png": "figures/10_league_tier_comparison.png",
+      "pdf": "figures/10_league_tier_comparison.pdf",
+      "svg": "figures/10_league_tier_comparison.svg"
+    },
+    {
+      "id": "11_age_profiles",
+      "title": "Growth potential and recorded value vary across age groups",
+      "caption": "Descriptive summaries cover 15,189 players in full leagues. Differences across age groups mix differences in current ability, potential, and other characteristics.",
+      "sources": [
+        "step6_age_bands.csv"
+      ],
+      "main_report": false,
+      "png": "figures/11_age_profiles.png",
+      "pdf": "figures/11_age_profiles.pdf",
+      "svg": "figures/11_age_profiles.svg"
+    },
+    {
+      "id": "12_age_and_potential",
+      "title": "Age and potential expose a different kind of value trade-off",
+      "caption": "Left: full-precision Spark coefficients give the one-year contrast holding other regressors fixed; this is not observed depreciation. Right: median price of players aged ≤21 with potential X relative to players currently rated X, with at least five players in both groups.",
+      "sources": [
+        "report_age_effects.csv",
+        "step6_future_vs_current.csv"
+      ],
+      "main_report": true,
+      "png": "figures/12_age_and_potential.png",
+      "pdf": "figures/12_age_and_potential.pdf",
+      "svg": "figures/12_age_and_potential.svg"
+    },
+    {
+      "id": "13_regression_diagnostics",
+      "title": "High explanatory fit is not proof of forecasting performance",
+      "caption": "These diagnostics use the same 15,189 players used to fit the model. There is no temporal holdout, realized transfer-price target, or causal identification.",
+      "sources": [
+        "report_regression_predictions.csv"
+      ],
+      "main_report": false,
+      "png": "figures/13_regression_diagnostics.png",
+      "pdf": "figures/13_regression_diagnostics.pdf",
+      "svg": "figures/13_regression_diagnostics.svg"
+    },
+    {
+      "id": "14_replacement_tradeoffs",
+      "title": "Cheaper style substitutes involve quality trade-offs",
+      "caption": "All 144 cheaper candidates come from one- or two-hop searches and are at most eight overall points below the star. Stars mark the most similar candidates saving at least 50%, aged ≤30, in tiers 1–2. Style similarity is not equal playing quality.",
+      "sources": [
+        "step7_candidates.csv",
+        "step7b_recommended.csv"
+      ],
+      "main_report": true,
+      "png": "figures/14_replacement_tradeoffs.png",
+      "pdf": "figures/14_replacement_tradeoffs.pdf",
+      "svg": "figures/14_replacement_tradeoffs.svg"
+    },
+    {
+      "id": "15_graph_degrees",
+      "title": "In-degree is affected by the graph construction rule",
+      "caption": "There are 122 zero-in-degree players and a maximum in-degree of 197. Targets may be at most two rating points above the source, making raw incoming-degree rankings unsuitable as an unbiased measure of star uniqueness.",
+      "sources": [
+        "report_graph_degrees.csv"
+      ],
+      "main_report": false,
+      "png": "figures/15_graph_degrees.png",
+      "pdf": "figures/15_graph_degrees.pdf",
+      "svg": "figures/15_graph_degrees.svg"
+    },
+    {
+      "id": "16_profile_uniqueness",
+      "title": "Some highly rated profiles have much closer substitutes than others",
+      "caption": "The uniqueness proxy averages each player’s five closest retained neighbors among the 110 graph players rated 84+. Lower average similarity indicates fewer close style substitutes under these candidate constraints.",
+      "sources": [
+        "step7b_uniqueness.csv"
+      ],
+      "main_report": false,
+      "png": "figures/16_profile_uniqueness.png",
+      "pdf": "figures/16_profile_uniqueness.pdf",
+      "svg": "figures/16_profile_uniqueness.svg"
+    },
+    {
+      "id": "17_savings_and_age",
+      "title": "The deepest discounts concentrate among older candidates",
+      "caption": "At 75–90% saving, 67.7% of candidates are aged 31+; at 90%+ all eight candidates are aged 31+. These are candidate-star pairs, not 144 distinct players.",
+      "sources": [
+        "step7b_saving_bands.csv"
+      ],
+      "main_report": false,
+      "png": "figures/17_savings_and_age.png",
+      "pdf": "figures/17_savings_and_age.pdf",
+      "svg": "figures/17_savings_and_age.svg"
+    },
+    {
+      "id": "18_shortlist_stability",
+      "title": "Similar flag counts conceal different player lists",
+      "caption": "Both runs use the corrected raw data and the same peer rules. The reference reuses Eve’s supplied assignments; the fresh fit estimates new clusters with saved settings/models. A stable rerun of one fit is distinct from recovery of the original fit.",
+      "sources": [
+        "step4_valuation.csv",
+        "training/step4_valuation.csv"
+      ],
+      "main_report": true,
+      "png": "figures/18_shortlist_stability.png",
+      "pdf": "figures/18_shortlist_stability.pdf",
+      "svg": "figures/18_shortlist_stability.svg"
+    },
+    {
+      "id": "19_cluster_stability",
+      "title": "Cluster membership changes even after aligning arbitrary labels",
+      "caption": "Columns are permuted within each position group to maximize agreement. Rows show the percentage of each reference cluster assigned to the aligned fresh clusters; this avoids treating a label swap as a membership change.",
+      "sources": [
+        "step3_assignments.csv",
+        "training/step3_assignments.csv"
+      ],
+      "main_report": false,
+      "png": "figures/19_cluster_stability.png",
+      "pdf": "figures/19_cluster_stability.pdf",
+      "svg": "figures/19_cluster_stability.svg"
+    },
+    {
+      "id": "20_ego_hakimi",
+      "title": "Hakimi: direct style-neighbor network",
+      "caption": "The star and its 20 direct neighbors are shown, with all retained directed edges among these 21 players. Node size represents recorded value. Circular positions are for readability and do not encode distance or similarity.",
+      "sources": [
+        "step7b_ego_nodes.csv",
+        "step7b_ego_edges.csv"
+      ],
+      "main_report": false,
+      "png": "figures/20_ego_hakimi.png",
+      "pdf": "figures/20_ego_hakimi.pdf",
+      "svg": "figures/20_ego_hakimi.svg"
+    },
+    {
+      "id": "21_ego_haaland",
+      "title": "Haaland: direct style-neighbor network",
+      "caption": "The star and its 20 direct neighbors are shown, with all retained directed edges among these 21 players. Node size represents recorded value. Circular positions are for readability and do not encode distance or similarity.",
+      "sources": [
+        "step7b_ego_nodes.csv",
+        "step7b_ego_edges.csv"
+      ],
+      "main_report": false,
+      "png": "figures/21_ego_haaland.png",
+      "pdf": "figures/21_ego_haaland.pdf",
+      "svg": "figures/21_ego_haaland.svg"
+    },
+    {
+      "id": "22_ego_salah",
+      "title": "Salah: direct style-neighbor network",
+      "caption": "The star and its 20 direct neighbors are shown, with all retained directed edges among these 21 players. Node size represents recorded value. Circular positions are for readability and do not encode distance or similarity.",
+      "sources": [
+        "step7b_ego_nodes.csv",
+        "step7b_ego_edges.csv"
+      ],
+      "main_report": false,
+      "png": "figures/22_ego_salah.png",
+      "pdf": "figures/22_ego_salah.pdf",
+      "svg": "figures/22_ego_salah.svg"
+    },
+    {
+      "id": "23_ego_rodri",
+      "title": "Rodri: direct style-neighbor network",
+      "caption": "The star and its 20 direct neighbors are shown, with all retained directed edges among these 21 players. Node size represents recorded value. Circular positions are for readability and do not encode distance or similarity.",
+      "sources": [
+        "step7b_ego_nodes.csv",
+        "step7b_ego_edges.csv"
+      ],
+      "main_report": false,
+      "png": "figures/23_ego_rodri.png",
+      "pdf": "figures/23_ego_rodri.pdf",
+      "svg": "figures/23_ego_rodri.svg"
+    },
+    {
+      "id": "24_ego_van_dijk",
+      "title": "Van Dijk: direct style-neighbor network",
+      "caption": "The star and its 20 direct neighbors are shown, with all retained directed edges among these 21 players. Node size represents recorded value. Circular positions are for readability and do not encode distance or similarity.",
+      "sources": [
+        "step7b_ego_nodes.csv",
+        "step7b_ego_edges.csv"
+      ],
+      "main_report": false,
+      "png": "figures/24_ego_van_dijk.png",
+      "pdf": "figures/24_ego_van_dijk.pdf",
+      "svg": "figures/24_ego_van_dijk.svg"
+    },
+    {
+      "id": "25_league_coverage",
+      "title": "League rankings need a coverage filter",
+      "caption": "All 51 represented leagues are shown. Seventeen contain fewer than eight distinct clubs and are excluded from tiers and graph analysis; their means describe the sampled clubs, not necessarily an entire league.",
+      "sources": [
+        "step2_leagues.csv"
+      ],
+      "main_report": false,
+      "png": "figures/25_league_coverage.png",
+      "pdf": "figures/25_league_coverage.pdf",
+      "svg": "figures/25_league_coverage.svg"
+    }
+  ]
+}

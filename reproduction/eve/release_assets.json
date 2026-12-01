@@ -1,0 +1,23 @@
+{
+  "tag": "eve-reproduction-2026-11-30",
+  "assets": {
+    "football-project-fixes.zip": {
+      "sha256": "9122aed29b390846ab457475bdef3848596b914bbf336cc0813131ebf6898764",
+      "bytes": 11213794,
+      "url": "https://github.com/lyonsjx/football-recruitment/releases/download/eve-reproduction-2026-11-30/football-project-fixes.zip",
+      "status": "Current: corrected and validated pipeline, outputs, saved models, and logs"
+    },
+    "football-original-verification.zip": {
+      "sha256": "8bd7e7b106d616ee3bfb8e799d84919a3581026c3f6fe435a09845bb530da683",
+      "bytes": 6166914,
+      "url": "https://github.com/lyonsjx/football-recruitment/releases/download/eve-reproduction-2026-11-30/football-original-verification.zip",
+      "status": "Historical: actual supplied archive audit and original-assignment replay"
+    },
+    "football-reproduction.zip": {
+      "sha256": "088769c769c23a1e6d699408b40090eea02492bcc56e19fadfb6e28ceb437f47",
+      "bytes": 21519123,
+      "url": "https://github.com/lyonsjx/football-recruitment/releases/download/eve-reproduction-2026-11-30/football-reproduction.zip",
+      "status": "Superseded: initial notes-only reconstruction; retain as historical evidence, not the final baseline"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "runs": [
+    "training_fixed",
+    "report_training"
+  ],
+  "players": 16557,
+  "identical_assignments": true,
+  "assignment_changes": [],
+  "identical_valuations": true,
+  "valuation_changes": [],
+  "flagged_first": 728,
+  "flagged_second": 728,
+  "assignment_sha256": "46c91b38d2eeecb262dafcd4275818232767278d90ad55cc9a21de6c0b826df7",
+  "valuation_sha256": "44d01f0ca5e01b83a27a69812258edb03e450acee94f1ee84bef3b3028d0b8b5",
+  "scope": "Two fresh fits in the same pinned runtime; not a cross-version guarantee"
+}

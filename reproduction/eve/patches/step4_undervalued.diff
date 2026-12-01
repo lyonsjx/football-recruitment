@@ -1,0 +1,87 @@
+--- original/step4_undervalued.py
++++ fixed/step4_undervalued.py
+@@ -15,7 +15,7 @@
+ combinations around them, then joined on exact (archetype, overall, age). This avoids comparing
+ every player with every other player.
+ 
+-Iceberg table: fc.fc25.valuation (one row per player)
++Iceberg table: fc.run.valuation (one row per player)
+ Outputs:
+   outputs/tables/step4_threshold_sensitivity.csv - how many players are flagged at each cut-off
+   outputs/tables/step4_undervalued_vs_peers.csv  - how undervalued players differ from their peers
+@@ -25,11 +25,11 @@
+   outputs/tables/step4_valuation.csv             - full valuation table (for charts)
+ """
+ import csv
++from runtime import OUT, HDFS_BASE, MODE, RUN_DIR
+ from datetime import datetime
+ from pyspark.sql import SparkSession
+ 
+ HDFS = "hdfs://namenode:8020"
+-OUT = "/opt/spark/apps/final/outputs/tables"
+ RATIO_CUTOFF = 0.75   # first run used 0.5 -> only 3 players; EA values sit in a narrow band (p05 = 0.75)
+ MIN_PEERS = 10
+ 
+@@ -39,7 +39,8 @@
+                  "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+          .config("spark.sql.catalog.fc", "org.apache.iceberg.spark.SparkCatalog")
+          .config("spark.sql.catalog.fc.type", "hadoop")
+-         .config("spark.sql.catalog.fc.warehouse", f"{HDFS}/user/fc/warehouse")
++         .config("spark.sql.catalog.fc.warehouse", HDFS_BASE + "/warehouse")
++         .config("spark.sql.adaptive.enabled", "false")
+          .getOrCreate())
+ spark.sparkContext.setLogLevel("ERROR")
+ print(f"Step 4 run at {datetime.now():%Y-%m-%d %H:%M}")
+@@ -59,7 +60,7 @@
+ spark.sql("""
+     CREATE OR REPLACE TEMP VIEW expanded AS
+     SELECT p.player_id, p.archetype, p.overall_rating + d_o AS o, p.age + d_a AS a
+-    FROM fc.fc25.players p
++    FROM fc.run.players p
+     LATERAL VIEW EXPLODE(SEQUENCE(-2, 2)) t1 AS d_o
+     LATERAL VIEW EXPLODE(SEQUENCE(-2, 2)) t2 AS d_a
+ """)
+@@ -71,7 +72,7 @@
+            AVG(q.potential) AS peer_avg_potential,
+            AVG(q.potential - q.overall_rating) AS peer_avg_growth
+     FROM expanded e
+-    JOIN fc.fc25.players q
++    JOIN fc.run.players q
+       ON q.archetype = e.archetype AND q.overall_rating = e.o AND q.age = e.a
+      AND q.player_id <> e.player_id
+     GROUP BY e.player_id
+@@ -87,11 +88,11 @@
+            ROUND(p.value_eur / s.peer_median_value, 3) AS value_ratio,
+            COALESCE(s.n_peers, 0) >= {MIN_PEERS}
+              AND p.value_eur / s.peer_median_value < {RATIO_CUTOFF} AS undervalued
+-    FROM fc.fc25.players p
++    FROM fc.run.players p
+     LEFT JOIN peer_stats s ON p.player_id = s.player_id
+ """)
+-valuation.writeTo("fc.fc25.valuation").createOrReplace()
+-v = spark.table("fc.fc25.valuation").cache()
++valuation.writeTo("fc.run.valuation").create()
++v = spark.table("fc.run.valuation").cache()
+ v.createOrReplaceTempView("v")
+ 
+ spark.sql(f"""
+@@ -107,8 +108,8 @@
+ print("===== 2. How many players are flagged at different cut-offs =====")
+ sens = spark.sql(f"""
+     SELECT cutoff,
+-           SUM(CASE WHEN n_peers >= {MIN_PEERS} AND value_ratio < cutoff THEN 1 ELSE 0 END) AS flagged,
+-           ROUND(100 * SUM(CASE WHEN n_peers >= {MIN_PEERS} AND value_ratio < cutoff THEN 1 ELSE 0 END)
++           SUM(CASE WHEN n_peers >= {MIN_PEERS} AND value_eur / peer_median_value < cutoff THEN 1 ELSE 0 END) AS flagged,
++           ROUND(100 * SUM(CASE WHEN n_peers >= {MIN_PEERS} AND value_eur / peer_median_value < cutoff THEN 1 ELSE 0 END)
+                  / SUM(CASE WHEN n_peers >= {MIN_PEERS} THEN 1 ELSE 0 END), 2) AS pct_of_eligible
+     FROM v CROSS JOIN (SELECT EXPLODE(ARRAY(0.5, 0.6, 0.7, 0.75, 0.8)) AS cutoff)
+     GROUP BY cutoff ORDER BY cutoff
+@@ -145,7 +146,7 @@
+            SUM(CASE WHEN undervalued THEN 1 ELSE 0 END) AS undervalued,
+            ROUND(100 * AVG(CASE WHEN undervalued THEN 1 ELSE 0 END), 1) AS pct_undervalued,
+            ROUND(PERCENTILE_APPROX(value_ratio, 0.5), 3) AS median_value_ratio
+-    FROM v JOIN fc.fc25.leagues l ON v.league_id = l.league_id
++    FROM v JOIN fc.run.leagues l ON v.league_id = l.league_id
+     WHERE n_peers >= {MIN_PEERS}
+     GROUP BY v.league, l.avg_overall, l.partial_league
+     HAVING COUNT(*) >= 100

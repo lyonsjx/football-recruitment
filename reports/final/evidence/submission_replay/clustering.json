@@ -1,0 +1,99 @@
+{
+  "mode": "reproduce",
+  "fresh_kmeans_executed": false,
+  "seed": 42,
+  "input_partitions_per_group": 1,
+  "input_sort": "player_id",
+  "choices": [
+    {
+      "position_group": "DEF",
+      "selected_k": 3,
+      "silhouette": 0.24776334207881495,
+      "params": {
+        "distanceMeasure": "euclidean",
+        "featuresCol": "features",
+        "initMode": "k-means||",
+        "initSteps": 2,
+        "k": 3,
+        "maxBlockSizeInMB": 0.0,
+        "maxIter": 20,
+        "predictionCol": "prediction",
+        "seed": 42,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    },
+    {
+      "position_group": "MID",
+      "selected_k": 3,
+      "silhouette": 0.20540050865323356,
+      "params": {
+        "distanceMeasure": "euclidean",
+        "featuresCol": "features",
+        "initMode": "k-means||",
+        "initSteps": 2,
+        "k": 3,
+        "maxBlockSizeInMB": 0.0,
+        "maxIter": 20,
+        "predictionCol": "prediction",
+        "seed": 42,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    },
+    {
+      "position_group": "FWD",
+      "selected_k": 3,
+      "silhouette": 0.21502003271510103,
+      "params": {
+        "distanceMeasure": "euclidean",
+        "featuresCol": "features",
+        "initMode": "k-means||",
+        "initSteps": 2,
+        "k": 3,
+        "maxBlockSizeInMB": 0.0,
+        "maxIter": 20,
+        "predictionCol": "prediction",
+        "seed": 42,
+        "solver": "auto",
+        "tol": 0.0001
+      }
+    }
+  ],
+  "features": [
+    "crossing",
+    "finishing",
+    "heading_accuracy",
+    "short_passing",
+    "volleys",
+    "dribbling",
+    "curve",
+    "fk_accuracy",
+    "long_passing",
+    "ball_control",
+    "acceleration",
+    "sprint_speed",
+    "agility",
+    "reactions",
+    "balance",
+    "shot_power",
+    "jumping",
+    "stamina",
+    "strength",
+    "long_shots",
+    "aggression",
+    "interceptions",
+    "positioning",
+    "vision",
+    "penalties",
+    "composure",
+    "defensive_awareness",
+    "standing_tackle",
+    "sliding_tackle",
+    "height_cm",
+    "weight_kg"
+  ],
+  "centering": "subtract each player's 29-skill mean",
+  "scaling": "per-position StandardScaler, withMean=True, withStd=True",
+  "interpretation": "Train refits the submission; reproduce scores its published fitted models; reference is the historical Eve comparison."
+}

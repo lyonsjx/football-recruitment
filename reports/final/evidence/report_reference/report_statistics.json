@@ -1,0 +1,14 @@
+{
+  "raw_rows": 18773,
+  "raw_columns": 74,
+  "missing_cells": 157687,
+  "columns_with_missing": 19,
+  "used_source_columns": 41,
+  "distinct_counts_method": "Spark countDistinct, exact; not approximate estimates",
+  "spark_version": "3.5.9",
+  "spark_master": "local[2]",
+  "full_league_players": 15189,
+  "graph_players": 8730,
+  "reference_run": "report_reference",
+  "exports": "Raw audit, precise regression, conditional age contrasts, graph degrees"
+}

@@ -1,0 +1,2 @@
+# Preserve the context-space lines in the archived, reviewable unified diffs.
+patches/*.diff -whitespace

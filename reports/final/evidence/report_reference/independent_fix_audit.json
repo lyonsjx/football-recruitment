@@ -1,0 +1,774 @@
+{
+  "mode": "Independent local Python audit, checked against actual course-tool outputs",
+  "raw_rows": 18773,
+  "columns": 74,
+  "exact_duplicates": 33,
+  "cleaned": 16557,
+  "currency_changes": [
+    {
+      "player_id": "bernard-mensah_19941017",
+      "name": "Bernard Mensah",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "chemsdine-talbi_20050509",
+      "name": "Chemsdine Talbi",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "christopher-operi_19970429",
+      "name": "Christopher Téa Operi",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "djeidi-gassama_20030910",
+      "name": "Djeidi Gassama",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "faiz-selemani_19931117",
+      "name": "Faïz Selemani",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "luis-miguel-angulo_20040323",
+      "name": "Luis Miguel Angulo Sevillano",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "lukas-kubler_19920830",
+      "name": "Lukas Kübler",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "patrick-ciurria_19950209",
+      "name": "Patrick Ciurria",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "tobias-gulliksen_20030709",
+      "name": "Tobias Fjeld Gulliksen",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "albert-rusnak_19940707",
+      "name": "Albert Rusnák",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "alexandru-mitrita_19950208",
+      "name": "Alexandru Ionuț Mitriță",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "jakob-breum_20031117",
+      "name": "Jakob Breum Martinsen",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "jon-guridi-aldalur_19950228",
+      "name": "Guridi",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "robert-glatzel_19940108",
+      "name": "Robert Nesta Glatzel",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "adam-gnezda-cerin_19990716",
+      "name": "Adam Gnezda Čerin",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "franco-cervi_19940526",
+      "name": "Franco Emanuel Cervi",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "gustav-ludwigson_19931020",
+      "name": "Gustav Erik Ludwigson",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "jack-mcglynn_20030707",
+      "name": "Jack Ryan McGlynn",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "marcus-holmgren-pedersen_20000716",
+      "name": "Marcus Holmgren Pedersen",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "mijat-gacinovic_19950208",
+      "name": "Mijat Gaćinović",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "philip-zinckernagel_19941216",
+      "name": "Philip Aksel Frigast Zinckernagel",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "sofiane-boufal_19930917",
+      "name": "Sofiane Boufal",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "aaron-martin-caricol_19970422",
+      "name": "Aarón",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "abdulai-juma-bah_20060411",
+      "name": "Abdulai Juma Bah",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "adam-karabec_20030702",
+      "name": "Adam Karabec",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "aleksa-terzic_19990817",
+      "name": "Aleksa Terzić",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "emmanuel-gyasi_19940111",
+      "name": "Emanuel Quartsin Gyasi",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "federico-di-francesco_19940614",
+      "name": "Federico Di Francesco",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "gaston-martirena_20000205",
+      "name": "Gastón Nicolás Martirena Torres",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "hugo-sotelo-gomez_20031219",
+      "name": "Hugo Sotelo",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "ki-jana-hoever_20020118",
+      "name": "Ki-Jana Delano Hoever",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "paul-onuachu_19940528",
+      "name": "Paul Ebere Onuachu",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "ragnar-ache_19980728",
+      "name": "Ragnar Prince Friedel Ache",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "youssef-chermiti_20040524",
+      "name": "Youssef Ramalho Chermiti",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "aurelio-gabriel-ulineia-buta_19970210",
+      "name": "Aurélio Buta",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "dujon-sterling_19991024",
+      "name": "Dujon Henriques Sterling",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "kevin-danois_20040628",
+      "name": "Kévin Danois",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "vladimir-coufal_19920822",
+      "name": "Vladimír Coufal",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "david-jason-remeseiro-salgueiro_19940706",
+      "name": "Jason",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "jun-ho-bae_20030821",
+      "name": "Bae Jun Ho",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "philipp-treu_20001203",
+      "name": "Philipp Treu",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "saba-lobjanidze_19941218",
+      "name": "Saba Lobjanidze",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "shea-charles_20031105",
+      "name": "Shea Emmanuel Charles",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "alberto-moreno-perez_19920705",
+      "name": "Alberto Moreno",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "alexis-castro_19941018",
+      "name": "Alexis Castro",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "barnabas-varga_19940125",
+      "name": "Barnabás Varga",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "karol-linetty_19950202",
+      "name": "Karol Linetty",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "kristoffer-zachariassen_19940127",
+      "name": "Kristoffer Zachariassen",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "mattia-de-sciglio_19921020",
+      "name": "Mattia De Sciglio",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "alvaro-tejero-sacristan_19960720",
+      "name": "Álvaro Tejero",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "brandon-vazquez_19981014",
+      "name": "Brandon Vázquez Toledo",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "juan-diego-molina-martinez_19931105",
+      "name": "Stoichkov",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "oliver-arblaster_20040108",
+      "name": "Oliver Luke Arblaster",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    },
+    {
+      "player_id": "paul-joly_20000607",
+      "name": "Paul Joly",
+      "source_value": "€4.1M",
+      "before_eur": 4099999,
+      "after_eur": 4100000,
+      "change_eur": 1
+    }
+  ],
+  "total_currency_correction_eur": 54,
+  "baseline_peers": {
+    "players_checked": 16557,
+    "eligible": 16205,
+    "flagged": 726,
+    "all_exact_peer_counts_medians_flags_match_spark": true,
+    "flag_changes_from_original": [],
+    "changed_peer_medians": [
+      {
+        "player_id": "daan-rots_20010725",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "florian-thauvin_19930126",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "guilherme-haubert-sitya_19900401",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "issa-kabore_20010512",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "kyle-walker-peters_19970413",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "mert-muldur_19990403",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "nicolas-cozza_19990108",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "sam-lammers_19970430",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "welington-damascena-santos_20010219",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "xherdan-shaqiri_19911010",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "kaan-ayhan_19941110",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "lazaro-vinicius-marques_20020312",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "luca-langoni_20020209",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "nuno-caio-lisareda-abravanel_20000229",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "florian-kainz_19921024",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "joe-lolley_19920825",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "luca-pellegrini_19990307",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "fabio-goncalves-abreu_19930129",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "gustaf-nilsson_19970523",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "valentin-rosier_19960819",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "ousmane-diao_20040608",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "phillip-tietz_19970709",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "antonio-jose-pinheiro-carvalho_19930114",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "leander-dendoncker_19950415",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "patrik-hrosovsky_19920422",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "petros-mantalos_19910831",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "philipp-treu_20001203",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "jean-luc-dompe_19950812",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "kerem-demirbay_19930703",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "kilian-fischer_20001012",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "rodrigo-battaglia_19910712",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "tariq-lamptey_20000930",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "javier-munoz-jimenez_19950228",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "jesse-lingard_19921215",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "rafael-mir-vicente_19970618",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      },
+      {
+        "player_id": "rodrigo-huescas_20030918",
+        "before_eur": 4099999,
+        "after_eur": 4100000
+      }
+    ]
+  },
+  "league_tier_peers": {
+    "players_checked": 15189,
+    "eligible": 13799,
+    "flagged": 580,
+    "all_exact_peer_counts_medians_flags_match_spark": true
+  },
+  "comparisons": [
+    {
+      "file": "step2_cleaning_funnel.csv",
+      "rows_before": 6,
+      "rows_after": 6,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step2_leagues.csv",
+      "rows_before": 51,
+      "rows_after": 51,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step3_cluster_summary.csv",
+      "rows_before": 9,
+      "rows_after": 9,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step4_threshold_sensitivity.csv",
+      "rows_before": 5,
+      "rows_after": 5,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step5_league_tiers.csv",
+      "rows_before": 34,
+      "rows_after": 34,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step5_version_comparison.csv",
+      "rows_before": 1,
+      "rows_after": 1,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step5_ratios.csv",
+      "rows_before": 13799,
+      "rows_after": 13799,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step6_regression.csv",
+      "rows_before": 6,
+      "rows_after": 6,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step6_future_vs_current.csv",
+      "rows_before": 21,
+      "rows_after": 21,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7_graph_stats.csv",
+      "rows_before": 1,
+      "rows_after": 1,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7_candidates.csv",
+      "rows_before": 144,
+      "rows_after": 144,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7b_recommended.csv",
+      "rows_before": 9,
+      "rows_after": 9,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7b_uniqueness.csv",
+      "rows_before": 110,
+      "rows_after": 110,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7b_ego_nodes.csv",
+      "rows_before": 105,
+      "rows_after": 105,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7b_ego_edges.csv",
+      "rows_before": 585,
+      "rows_after": 585,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    }
+  ]
+}

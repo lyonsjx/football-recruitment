@@ -1,0 +1,112 @@
+{
+  "mode": "reference",
+  "protected_group_table_unchanged": true,
+  "runtime": {
+    "mode": "reference",
+    "source_sha256": "576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7",
+    "hdfs_input": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/raw/source.csv",
+    "spark": "3.5.9",
+    "master": "local[2]",
+    "iceberg": "1.11.0",
+    "graphframes": "0.12.2",
+    "money_parser_tests_passed": 11,
+    "group_rows": 18740,
+    "group_snapshots": [
+      {
+        "snapshot_id": 1361375625474105649,
+        "operation": "append"
+      }
+    ]
+  },
+  "tables": {
+    "players": {
+      "rows": 16557,
+      "sample_hdfs_file": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/warehouse/run/players/data/league_id=13/00000-295-6ad69b22-9375-496d-95f1-fb5645496ed9-0-00003.parquet",
+      "snapshots": [
+        {
+          "snapshot_id": 6028071512386871429,
+          "operation": "append"
+        },
+        {
+          "snapshot_id": 8754616675504550611,
+          "operation": "overwrite"
+        }
+      ]
+    },
+    "leagues": {
+      "rows": 51,
+      "sample_hdfs_file": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/warehouse/run/leagues/data/00000-182-93197d81-0557-48d1-8206-1ef9911b683c-0-00001.parquet",
+      "snapshots": [
+        {
+          "snapshot_id": 6201555829159063826,
+          "operation": "append"
+        }
+      ]
+    },
+    "player_features": {
+      "rows": 16557,
+      "sample_hdfs_file": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/warehouse/run/player_features/data/00000-234-07a93275-627b-48c7-a2f1-6af3003ab91d-0-00001.parquet",
+      "snapshots": [
+        {
+          "snapshot_id": 6293197593085725005,
+          "operation": "append"
+        }
+      ]
+    },
+    "valuation": {
+      "rows": 16557,
+      "sample_hdfs_file": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/warehouse/run/valuation/data/00000-39-f8f228f7-00fc-459e-aa59-cb277f007343-0-00001.parquet",
+      "snapshots": [
+        {
+          "snapshot_id": 757620877664610907,
+          "operation": "append"
+        }
+      ]
+    },
+    "league_strength": {
+      "rows": 34,
+      "sample_hdfs_file": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/warehouse/run/league_strength/data/00000-2-1791ff31-7ac2-4f8e-81e1-55fe5f23ba33-0-00001.parquet",
+      "snapshots": [
+        {
+          "snapshot_id": 6428831230764375087,
+          "operation": "append"
+        }
+      ]
+    },
+    "valuation_league": {
+      "rows": 15189,
+      "sample_hdfs_file": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/warehouse/run/valuation_league/data/00000-72-b5a572ce-8e7e-4497-ab57-0f2cd8a2de35-0-00001.parquet",
+      "snapshots": [
+        {
+          "snapshot_id": 8565886883054034915,
+          "operation": "append"
+        }
+      ]
+    },
+    "similarity_edges": {
+      "rows": 174600,
+      "sample_hdfs_file": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/warehouse/run/similarity_edges/data/00000-121-efcfbfd2-86cd-4fe2-a76a-2ce0b3967347-0-00001.parquet",
+      "snapshots": [
+        {
+          "snapshot_id": 7105387203695310746,
+          "operation": "append"
+        }
+      ]
+    },
+    "replacement_candidates": {
+      "rows": 144,
+      "sample_hdfs_file": "hdfs://namenode:8020/football/corrected_reproduction/report_reference/warehouse/run/replacement_candidates/data/00000-5749-19f17003-dd10-45bd-9b0d-cb0c8916203c-0-00001.parquet",
+      "snapshots": [
+        {
+          "snapshot_id": 7087975065981829969,
+          "operation": "append"
+        }
+      ]
+    }
+  },
+  "valuation_counts": {
+    "players": 16557,
+    "eligible": 16205,
+    "undervalued": 726
+  }
+}

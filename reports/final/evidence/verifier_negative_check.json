@@ -1,0 +1,7 @@
+{
+  "test": "Swap one flagged and one unflagged player, preserving count 728",
+  "expected": "fail",
+  "actual": "fail",
+  "exact_flagged_ids_match": false,
+  "passed": true
+}

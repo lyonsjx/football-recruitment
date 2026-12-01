@@ -1,0 +1,161 @@
+{
+  "mode": "Independent local Python audit, checked against actual course-tool outputs",
+  "raw_rows": 18773,
+  "columns": 74,
+  "exact_duplicates": 33,
+  "cleaned": 16557,
+  "currency_corrected_rows": 54,
+  "total_currency_correction_eur": 54,
+  "changed_baseline_peer_medians": 36,
+  "baseline_peers": {
+    "players_checked": 16557,
+    "eligible": 16205,
+    "flagged": 726,
+    "all_exact_peer_counts_medians_flags_match_spark": true,
+    "flag_changes_from_original": []
+  },
+  "league_tier_peers": {
+    "players_checked": 15189,
+    "eligible": 13799,
+    "flagged": 580,
+    "all_exact_peer_counts_medians_flags_match_spark": true
+  },
+  "comparisons": [
+    {
+      "file": "step2_cleaning_funnel.csv",
+      "rows_before": 6,
+      "rows_after": 6,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step2_leagues.csv",
+      "rows_before": 51,
+      "rows_after": 51,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step3_cluster_summary.csv",
+      "rows_before": 9,
+      "rows_after": 9,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step4_threshold_sensitivity.csv",
+      "rows_before": 5,
+      "rows_after": 5,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step5_league_tiers.csv",
+      "rows_before": 34,
+      "rows_after": 34,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step5_version_comparison.csv",
+      "rows_before": 1,
+      "rows_after": 1,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step5_ratios.csv",
+      "rows_before": 13799,
+      "rows_after": 13799,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step6_regression.csv",
+      "rows_before": 6,
+      "rows_after": 6,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step6_future_vs_current.csv",
+      "rows_before": 21,
+      "rows_after": 21,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7_graph_stats.csv",
+      "rows_before": 1,
+      "rows_after": 1,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7_candidates.csv",
+      "rows_before": 144,
+      "rows_after": 144,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7b_recommended.csv",
+      "rows_before": 9,
+      "rows_after": 9,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7b_uniqueness.csv",
+      "rows_before": 110,
+      "rows_after": 110,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7b_ego_nodes.csv",
+      "rows_before": 105,
+      "rows_after": 105,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    },
+    {
+      "file": "step7b_ego_edges.csv",
+      "rows_before": 585,
+      "rows_after": 585,
+      "missing_keys": [],
+      "extra_keys": [],
+      "changes": [],
+      "unchanged": true
+    }
+  ],
+  "full_player_level_evidence": "football-project-fixes.zip release asset"
+}

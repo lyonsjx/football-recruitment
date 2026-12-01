@@ -1,0 +1,149 @@
+{
+  "reference_run": "reference_verified",
+  "actual_course_tools": {
+    "mode": "reference",
+    "source_sha256": "576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7",
+    "hdfs_input": "hdfs://namenode:8020/football/corrected_reproduction/reference_verified/raw/source.csv",
+    "spark": "3.5.9",
+    "master": "local[2]",
+    "iceberg": "1.11.0",
+    "graphframes": "0.12.2",
+    "money_parser_tests_passed": 11,
+    "group_rows": 18740,
+    "group_snapshots": [
+      {
+        "snapshot_id": 1361375625474105649,
+        "operation": "append"
+      }
+    ]
+  },
+  "raw": 18773,
+  "duplicates": 33,
+  "cleaned": 16557,
+  "currency_rows_corrected": 54,
+  "total_currency_correction_eur": 54,
+  "peer_medians_changed": 36,
+  "eligible": 16205,
+  "undervalued": 726,
+  "percent_eligible": 4.4800987349583465,
+  "undervalued_player_changes": [],
+  "graph": {
+    "avg_in_degree": "20.0",
+    "median_in_degree": "15",
+    "max_in_degree": "197",
+    "players_with_in_degree_0": "122",
+    "nodes": "8730",
+    "edges": "174600",
+    "connected_components": "3",
+    "largest_component": "3910"
+  },
+  "recommendations": [
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Achraf Hakimi Mouh",
+      "name": "Marcos Llorente",
+      "age": "30",
+      "best_position": "RB",
+      "overall_rating": "83",
+      "overall_gap": "-3",
+      "potential": "83",
+      "value_m": "32.0",
+      "saving_pct": "59.2",
+      "similarity": "0.8753",
+      "tier": "1",
+      "club_name": "Atlético Madrid"
+    },
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Erling Braut Håland",
+      "name": "Alexander Sørloth",
+      "age": "29",
+      "best_position": "ST",
+      "overall_rating": "82",
+      "overall_gap": "-8",
+      "potential": "82",
+      "value_m": "31.0",
+      "saving_pct": "80.3",
+      "similarity": "0.7104",
+      "tier": "1",
+      "club_name": "Atlético Madrid"
+    },
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Mohamed Salah Hamed Ghaly",
+      "name": "Ronaldo Cabrais",
+      "age": "29",
+      "best_position": "RM",
+      "overall_rating": "83",
+      "overall_gap": "-8",
+      "potential": "83",
+      "value_m": "36.5",
+      "saving_pct": "64.9",
+      "similarity": "0.8274",
+      "tier": "1",
+      "club_name": "Botafogo"
+    },
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Rodri",
+      "name": "Manuel Locatelli",
+      "age": "27",
+      "best_position": "CDM",
+      "overall_rating": "83",
+      "overall_gap": "-8",
+      "potential": "86",
+      "value_m": "43.0",
+      "saving_pct": "62.8",
+      "similarity": "0.8968",
+      "tier": "1",
+      "club_name": "Juventus"
+    },
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Virgil van Dijk",
+      "name": "Manuel Obafemi Akanji",
+      "age": "29",
+      "best_position": "CB",
+      "overall_rating": "83",
+      "overall_gap": "-7",
+      "potential": "83",
+      "value_m": "31.5",
+      "saving_pct": "59.4",
+      "similarity": "0.7943",
+      "tier": "1",
+      "club_name": "Manchester City"
+    }
+  ],
+  "comparison_tables_unchanged": 15,
+  "comparison_tables_total": 15,
+  "fresh_training_counts": {
+    "players": 16557,
+    "eligible": 16229,
+    "undervalued": 728
+  },
+  "saved_models_reloaded_without_assignment_changes": true,
+  "fresh_training_repeatability": {
+    "runs": [
+      "training_fixed",
+      "training_repeat"
+    ],
+    "players": 16557,
+    "identical_assignments": true,
+    "assignment_changes": [],
+    "identical_valuations": true,
+    "valuation_changes": [],
+    "flagged_first": 728,
+    "flagged_second": 728,
+    "assignment_sha256": "46c91b38d2eeecb262dafcd4275818232767278d90ad55cc9a21de6c0b826df7",
+    "valuation_sha256": "44d01f0ca5e01b83a27a69812258edb03e450acee94f1ee84bef3b3028d0b8b5",
+    "scope": "Two fresh fits in the same pinned runtime; not a cross-version guarantee"
+  },
+  "failed_attempt": {
+    "run": "reference_fixed",
+    "stage": "step7_replacements",
+    "exit_code": 137,
+    "observed_cause": "Docker emitted an oom event while training and graph jobs ran concurrently",
+    "remedy": "Sequential rerun reference_verified; runner now rejects overlapping runs; guard tested"
+  },
+  "group_repository_and_table_unchanged": true
+}

@@ -1,0 +1,65 @@
+--- original/step7b_followup.py
++++ fixed/step7b_followup.py
+@@ -20,12 +20,12 @@
+   outputs/tables/step7b_ego_nodes.csv, step7b_ego_edges.csv
+ """
+ import csv
++from runtime import OUT, HDFS_BASE, MODE, RUN_DIR
+ from datetime import datetime
+ from pyspark.sql import SparkSession, functions as F
+ from graphframes import GraphFrame
+ 
+ HDFS = "hdfs://namenode:8020"
+-OUT = "/opt/spark/apps/final/outputs/tables"
+ STARS = [("Erling Braut Håland", "Manchester City"),
+          ("Mohamed Salah Hamed Ghaly", "Liverpool"),
+          ("Rodri", "Manchester City"),
+@@ -38,7 +38,8 @@
+                  "org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions")
+          .config("spark.sql.catalog.fc", "org.apache.iceberg.spark.SparkCatalog")
+          .config("spark.sql.catalog.fc.type", "hadoop")
+-         .config("spark.sql.catalog.fc.warehouse", f"{HDFS}/user/fc/warehouse")
++         .config("spark.sql.catalog.fc.warehouse", HDFS_BASE + "/warehouse")
++         .config("spark.sql.adaptive.enabled", "false")
+          .getOrCreate())
+ spark.sparkContext.setLogLevel("ERROR")
+ print(f"Step 7b run at {datetime.now():%Y-%m-%d %H:%M}")
+@@ -56,10 +57,10 @@
+ nodes = spark.sql("""
+     SELECT p.player_id AS id, p.name, p.age, p.position_group, p.archetype, p.best_position,
+            p.overall_rating, p.potential, ROUND(p.value_eur / 1e6, 2) AS value_m, p.club_name, s.tier
+-    FROM fc.fc25.players p JOIN fc.fc25.league_strength s ON p.league_id = s.league_id
++    FROM fc.run.players p JOIN fc.run.league_strength s ON p.league_id = s.league_id
+     WHERE p.overall_rating >= 65
+-""").cache()
+-edges = spark.table("fc.fc25.similarity_edges")
++""").localCheckpoint(eager=True)
++edges = spark.table("fc.run.similarity_edges")
+ g = GraphFrame(nodes, edges)
+ nodes.createOrReplaceTempView("n")
+ edges.createOrReplaceTempView("e")
+@@ -92,7 +93,7 @@
+ 
+ #b) Recommendations
+ print("===== b) Recommended replacements =====")
+-spark.table("fc.fc25.replacement_candidates").createOrReplaceTempView("cand")
++spark.table("fc.run.replacement_candidates").createOrReplaceTempView("cand")
+ rec = spark.sql("""
+     SELECT 'Like-for-like: save 50%+, age <= 30, tier 1-2, most similar' AS rule, * FROM (
+       SELECT star, name, age, best_position, overall_rating, overall_gap, potential, value_m,
+@@ -132,12 +133,14 @@
+         .select(F.col("a.name").alias("star"), F.col("a.id").alias("src"), F.col("b.id").alias("dst"),
+                 F.col("e.similarity").alias("similarity")))
+ members = hop1.select("star", F.col("dst").alias("id")).union(
+-    hop1.select("star", F.col("src").alias("id"))).distinct()
++    hop1.select("star", F.col("src").alias("id"))).distinct().localCheckpoint(eager=True)
+ between = (g.find("(b)-[e]->(c)")
+            .select(F.col("b.id").alias("src"), F.col("c.id").alias("dst"), F.col("e.similarity").alias("similarity"))
+            .join(members.withColumnRenamed("id", "src"), "src")
+            .join(members.withColumnRenamed("id", "dst").withColumnRenamed("star", "star2"), "dst")
+            .where("star = star2").drop("star2"))
++between = between.localCheckpoint(eager=True)
++hop1 = hop1.localCheckpoint(eager=True)
+ ego_edges = (hop1.unionByName(between.select("star", "src", "dst", "similarity")).distinct()
+              .join(nodes.select(F.col("id").alias("src"), F.col("name").alias("src_name")), "src")
+              .join(nodes.select(F.col("id").alias("dst"), F.col("name").alias("dst_name")), "dst")

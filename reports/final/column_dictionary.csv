@@ -1,0 +1,75 @@
+column,spark_type,group,used,reason,missing_rows,pct_missing,distinct_non_null
+player_slug,string,Identifier,Used,Combined with date of birth to form the analysis ID; slug alone is not unique,0,0.0,18648
+version,date,Metadata,Not used,Single game-version value; no variation,0,0.0,1
+name,string,Identifier,Used,Player name for labelling results and case studies,0,0.0,18638
+full_name,string,Identifier,Not used,Duplicates name,0,0.0,18721
+description,string,Metadata,Not used,Free-text page description; not an attribute,0,0.0,18740
+image,string,Metadata,Not used,Image URL,0,0.0,18740
+height_cm,int,Player characteristics,Used,Physical profile; used in clustering/similarity,0,0.0,52
+weight_kg,int,Player characteristics,Used,Physical profile; used in clustering/similarity,0,0.0,55
+dob,date,Player characteristics,Used,Converted to age (Finding 4 and comparison groups),0,0.0,6325
+positions,string,Player characteristics,Not used,List of all playable positions; best_position is used instead,0,0.0,485
+best_position,string,Player characteristics,Used,Grouped into GK/DEF/MID/FWD so players are only compared within their position,0,0.0,15
+overall_rating,int,Ability and development,Used,Current ability; defines comparison groups (+/-2),0,0.0,45
+potential,int,Ability and development,Used,"Future ability (Finding 4, Finding 5)",0,0.0,49
+value,string,Financial,Used,Market value: the cost measure for undervalued players and savings,0,0.0,252
+wage,string,Financial,Not used,Closely tied to value; value chosen as the single cost measure,0,0.0,135
+preferred_foot,string,Game mechanics,Not used,Left/right only; not an ability level,0,0.0,2
+weak_foot,int,Game mechanics,Not used,1-5 star game mechanic on a different scale from skill ratings,0,0.0,5
+skill_moves,int,Game mechanics,Not used,1-5 star game mechanic on a different scale from skill ratings,0,0.0,5
+international_reputation,int,Game mechanics,Not used,"Measures fame, not ability; would push 'similar' players toward famous ones",0,0.0,5
+body_type,string,Game mechanics,Not used,Cosmetic in-game body model,0,0.0,10
+real_face,string,Metadata,Not used,Whether the game has a scanned face; cosmetic,0,0.0,2
+release_clause,string,Financial,Not used,Often missing and calculated from value,1610,8.5761,1234
+specialities,string,Game mechanics,Not used,Free-text tag list; not consistently comparable,17862,95.1473,52
+club_id,double,Competition,Not used,Duplicates club_name,85,0.4528,659
+club_name,string,Competition,Used,Labels for case studies,85,0.4528,659
+club_league_id,double,Competition,Used,League key for league-strength measure,85,0.4528,51
+club_league_name,string,Competition,Used,League name; Iceberg partition column (Finding 3),85,0.4528,42
+club_logo,string,Metadata,Not used,Image URL,85,0.4528,659
+club_position,string,Competition,Not used,"Squad role (e.g. SUB/RES), not ability",85,0.4528,24
+club_kit_number,double,Competition,Not used,Shirt number; no analytical meaning,85,0.4528,99
+club_joined,date,Competition,Not used,Join date; contract details out of scope (future work),1602,8.5335,1917
+club_contract_valid_until,string,Competition,Not used,Contract length affects real fees but is out of scope (future work),85,0.4528,34
+country_id,double,National team,Not used,Nationality/national team is outside the research question,18014,95.957,29
+country_name,string,National team,Not used,Nationality is outside the research question,18014,95.957,29
+country_league_id,double,National team,Not used,National team info; outside the research question,18014,95.957,1
+country_league_name,string,National team,Not used,National team info; outside the research question,18014,95.957,1
+country_flag,string,Metadata,Not used,Image URL,18014,95.957,29
+country_position,string,National team,Not used,National team role; mostly missing,18014,95.957,24
+country_kit_number,double,National team,Not used,National team shirt number,18014,95.957,29
+crossing,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,89
+finishing,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,91
+heading_accuracy,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,88
+short_passing,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,82
+volleys,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,88
+dribbling,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,89
+curve,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,87
+fk_accuracy,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,87
+long_passing,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,85
+ball_control,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,84
+acceleration,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,84
+sprint_speed,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,84
+agility,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,78
+reactions,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,66
+balance,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,76
+shot_power,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,75
+jumping,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,69
+stamina,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,82
+strength,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,73
+long_shots,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,87
+aggression,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,84
+interceptions,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,86
+positioning,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,94
+vision,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,79
+penalties,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,85
+composure,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,80
+defensive_awareness,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,89
+standing_tackle,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,84
+sliding_tackle,int,Technical and physical attributes,Used,Skill rating (0-99); core input for clustering and similarity,0,0.0,83
+gk_diving,int,Goalkeeping attributes,Not used,Goalkeepers are excluded; GK ratings would dominate distances between outfield players,0,0.0,65
+gk_handling,int,Goalkeeping attributes,Not used,Goalkeepers are excluded; GK ratings would dominate distances between outfield players,0,0.0,63
+gk_kicking,int,Goalkeeping attributes,Not used,Goalkeepers are excluded; GK ratings would dominate distances between outfield players,0,0.0,73
+gk_positioning,int,Goalkeeping attributes,Not used,Goalkeepers are excluded; GK ratings would dominate distances between outfield players,0,0.0,72
+gk_reflexes,int,Goalkeeping attributes,Not used,Goalkeepers are excluded; GK ratings would dominate distances between outfield players,0,0.0,68
+play_styles,string,Game mechanics,Not used,Free-text tag list; not consistently comparable,9835,52.3891,2303
