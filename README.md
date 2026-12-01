@@ -8,7 +8,9 @@ The integration check uses a synthetic graph to verify the libraries and storage
 
 The submitted analysis now uses one reproducible **728-player fresh-fit baseline**. The [professor reproduction guide](reproduction/eve/SUBMISSION.md) gives the commands and exact expected results. Both independent refitting and published-model reproduction must match 36 full result tables and the same flagged player IDs. Eve's original 726-player list is an explicitly labeled historical comparison.
 
-The revised [19-page report and 25-figure gallery](reports/final/README.md) use the submission baseline throughout, including its cluster labels, league comparisons and prospect examples. The [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v1) includes fitted models, complete runs, the report and instructions for the separately supplied raw input. Exact currency parsing and consistent full-precision threshold checks remain in place. Tardu Akinci and Gadmar Belamide's presentation duties are marked planned.
+The revised [19-page report and 25-figure gallery](reports/final/README.md) use the submission baseline throughout, including its cluster labels, league comparisons and prospect examples. The [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-marking-v1) includes fitted models, complete runs, the report and instructions for the separately supplied raw input. Exact currency parsing and consistent full-precision threshold checks remain in place. Tardu Akinci and Gadmar Belamide's presentation duties are marked planned.
+
+For an independent marking rehearsal, follow [MARKING.md](MARKING.md). The standalone checker refits and scores models, checks full result tables and report metrics, and regenerates the figures and Word report.
 
 ## Technology roles
 

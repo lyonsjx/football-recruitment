@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Build the rubric-aligned editable report from verified metrics and figures."""
-import argparse, csv, json, math, subprocess, sys, tempfile
+import argparse, csv, json, math
+from portable_notes import add_footnotes
 from pathlib import Path
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
@@ -10,7 +11,7 @@ from docx.oxml.ns import qn
 
 ROOT=Path(__file__).resolve().parents[1]
 p=argparse.ArgumentParser(); p.add_argument('--output',type=Path,required=True); p.add_argument('--team',type=Path,required=True)
-p.add_argument('--document-skill',type=Path,required=True); a=p.parse_args()
+p.add_argument('--document-skill',type=Path,help=argparse.SUPPRESS); a=p.parse_args()
 OUT=a.output.resolve(); m=json.loads((OUT/'analysis_summary.json').read_text()); team=json.loads(a.team.read_text())
 manifest=json.loads((OUT/'figure_manifest.json').read_text()); figs={f['id']:f for f in manifest['figures']}
 TABLES=ROOT/'runs'/m['primary_run']/'tables'
@@ -300,17 +301,10 @@ for text,url in references:
         color=OxmlElement('w:color'); color.set(qn('w:val'),'1F4E79'); rpr.append(color); run.append(rpr)
         t=OxmlElement('w:t'); t.set(qn('xml:space'),'preserve'); t.text=' Source link'; run.append(t); link.append(run); p0._p.append(link)
         md.append(url+'\n')
-para('Primary result evidence: Spark-generated tables under runs/report_training/tables; submission/baseline.json; submission_check.json for each independent run; course_execution.json; regression_full_precision.json; and figure_manifest.json. The raw CSV SHA-256 is 576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7.')
+para(f'Primary result evidence: Spark-generated tables under runs/{m["primary_run"]}/tables; submission/baseline.json; submission_check.json for each independent run; course_execution.json; regression_full_precision.json; and figure_manifest.json. The raw CSV SHA-256 is 576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7.')
 
 target=OUT/'DS8003_Football_Recruitment_Report.docx'; doc.save(target)
-with tempfile.TemporaryDirectory(prefix='ds8003-footnotes-') as folder:
-    for i,entry in enumerate(notes):
-        staged=Path(folder)/f'notes-{i}.docx'
-        command=[sys.executable,str(a.document_skill/'scripts/insert_note.py'),str(target),'--kind','footnote',
-                 '--marker',entry['marker'],'--text',entry['text'],'--out',str(staged)]
-        if entry['url']: command += ['--link-text',entry['link_text'],'--link-url',entry['url']]
-        subprocess.run(command,check=True,stdout=subprocess.DEVNULL)
-        target.write_bytes(staged.read_bytes())
+add_footnotes(target, notes)
 (OUT/'report.md').write_text('# Value-Aware Football Recruitment\n\n'+'\n'.join(md))
 (OUT/'report_structure.json').write_text(json.dumps({'structural_sections':page_sections,'figures_in_report':figure_number,
     'font':'Calibri','body_pt':12,'line_spacing':1.5,'members':team['members'],'footnotes':len(notes)},indent=2))

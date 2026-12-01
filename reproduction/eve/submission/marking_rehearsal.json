@@ -1,0 +1,980 @@
+{
+  "status": "pass",
+  "prefix": "marker_rehearsal",
+  "environment": {
+    "source_sha256": "576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7",
+    "image_id": "sha256:b5f1f6733e160144dfa3526309f3c43072b16a07a66e6d531a4b6ea795b20e2d",
+    "network": "football-recruitment_default",
+    "report_packages": {
+      "numpy": "2.3.5",
+      "pandas": "2.2.3",
+      "matplotlib": "3.11.2",
+      "python-docx": "1.2.0",
+      "lxml": "6.0.2",
+      "pypdf": "6.1.3"
+    },
+    "python": "3.12.13 (main, Mar  3 2026, 12:39:30) [Clang 17.0.0 (clang-1700.6.4.2)]",
+    "platform": "darwin",
+    "analysis": "Actual Spark, HDFS, Iceberg and GraphFrames; Spark local[2]",
+    "checker_sha256": "78b887b62b342977b4a6fe7ac80b221d6159924864c1cf379c07cfd7870a3cf3"
+  },
+  "runs": {
+    "train": {
+      "baseline": "ds8003-submission-v1",
+      "run_id": "marker_rehearsal_train",
+      "mode": "train",
+      "tables_checked": 36,
+      "tables": [
+        {
+          "table": "audit_players.csv",
+          "expected": {
+            "rows": 16557,
+            "sha256": "79efb43bc44340b10f49f48ed5d30d8fa49dcf4f232ca72cdc6e6fe54a80671a"
+          },
+          "actual": {
+            "rows": 16557,
+            "sha256": "79efb43bc44340b10f49f48ed5d30d8fa49dcf4f232ca72cdc6e6fe54a80671a"
+          },
+          "matches": true
+        },
+        {
+          "table": "audit_valuation_league.csv",
+          "expected": {
+            "rows": 15189,
+            "sha256": "77764f334106c4c8177d83e35b82ceef7f120b8119cbc20b126cdc948c53e79d"
+          },
+          "actual": {
+            "rows": 15189,
+            "sha256": "77764f334106c4c8177d83e35b82ceef7f120b8119cbc20b126cdc948c53e79d"
+          },
+          "matches": true
+        },
+        {
+          "table": "step2_cleaning_funnel.csv",
+          "expected": {
+            "rows": 6,
+            "sha256": "c3dc328c292ace45dfbd6215d906640bbac7ab12f4ccf2fd73348b8572668902"
+          },
+          "actual": {
+            "rows": 6,
+            "sha256": "c3dc328c292ace45dfbd6215d906640bbac7ab12f4ccf2fd73348b8572668902"
+          },
+          "matches": true
+        },
+        {
+          "table": "step2_leagues.csv",
+          "expected": {
+            "rows": 51,
+            "sha256": "2e348125936a073598c55a06bee1b6c58d057fe7468a7c36d07acb53282670f4"
+          },
+          "actual": {
+            "rows": 51,
+            "sha256": "2e348125936a073598c55a06bee1b6c58d057fe7468a7c36d07acb53282670f4"
+          },
+          "matches": true
+        },
+        {
+          "table": "step2_stats_by_position.csv",
+          "expected": {
+            "rows": 3,
+            "sha256": "4cd6954fd1ebcc161a187ba7a92e3158de324afa3eee4ff8f31b5ddc64e067c4"
+          },
+          "actual": {
+            "rows": 3,
+            "sha256": "4cd6954fd1ebcc161a187ba7a92e3158de324afa3eee4ff8f31b5ddc64e067c4"
+          },
+          "matches": true
+        },
+        {
+          "table": "step2_summary_stats.csv",
+          "expected": {
+            "rows": 8,
+            "sha256": "52eab37c273852dd1b324afa47df6c761e98f9ad63a0ba0c27719c2849b7ccdc"
+          },
+          "actual": {
+            "rows": 8,
+            "sha256": "52eab37c273852dd1b324afa47df6c761e98f9ad63a0ba0c27719c2849b7ccdc"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_assignments.csv",
+          "expected": {
+            "rows": 16557,
+            "sha256": "7e5e52f8be074dc3624cc083c321ef3c214e6eda917fe885542f9358574cdf67"
+          },
+          "actual": {
+            "rows": 16557,
+            "sha256": "7e5e52f8be074dc3624cc083c321ef3c214e6eda917fe885542f9358574cdf67"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_cluster_positions.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "7a85e20354c9886332c60ad915f7e7812b7677cc9a8604c3a123eb95f1bbdcd3"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "7a85e20354c9886332c60ad915f7e7812b7677cc9a8604c3a123eb95f1bbdcd3"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_cluster_profiles.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "af2eb66d3620dd5a3a33443aed2add70e0a88f266b5b74bdfe866098465dfc33"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "af2eb66d3620dd5a3a33443aed2add70e0a88f266b5b74bdfe866098465dfc33"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_cluster_summary.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "5fe8b9f2a404881f2f20f534c6519f0f26b7957258b9c586c3bb4fead40a792d"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "5fe8b9f2a404881f2f20f534c6519f0f26b7957258b9c586c3bb4fead40a792d"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_k_selection.csv",
+          "expected": {
+            "rows": 21,
+            "sha256": "571f6d92cec91a012fbaad1ea3bf844d51ad4430c75053bde228d10f798e42a9"
+          },
+          "actual": {
+            "rows": 21,
+            "sha256": "571f6d92cec91a012fbaad1ea3bf844d51ad4430c75053bde228d10f798e42a9"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_by_archetype.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "b1330ef313f78047036e0ac612d461c193599c13554010ff7404f5d01ac07820"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "b1330ef313f78047036e0ac612d461c193599c13554010ff7404f5d01ac07820"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_by_league.csv",
+          "expected": {
+            "rows": 41,
+            "sha256": "8649923fc4db89d7e3ecdc4682696854f06961e64f5aae5d56414c5a0fa254c5"
+          },
+          "actual": {
+            "rows": 41,
+            "sha256": "8649923fc4db89d7e3ecdc4682696854f06961e64f5aae5d56414c5a0fa254c5"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_threshold_sensitivity.csv",
+          "expected": {
+            "rows": 5,
+            "sha256": "7c0f4b783b2d7d4b644ed3fa0104b5ddff3baf8d27883b96e39885aba2fd555d"
+          },
+          "actual": {
+            "rows": 5,
+            "sha256": "7c0f4b783b2d7d4b644ed3fa0104b5ddff3baf8d27883b96e39885aba2fd555d"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_undervalued_vs_peers.csv",
+          "expected": {
+            "rows": 2,
+            "sha256": "1c9cc700f1da1a531d4eb891383edd4264fbba9ed77f7dfa0e2859c8c2507ac1"
+          },
+          "actual": {
+            "rows": 2,
+            "sha256": "1c9cc700f1da1a531d4eb891383edd4264fbba9ed77f7dfa0e2859c8c2507ac1"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_valuation.csv",
+          "expected": {
+            "rows": 16557,
+            "sha256": "f0d3764f195f6e90a9986008eb41ddc9f62e1bd9b26049b271d784ef86ebf7d4"
+          },
+          "actual": {
+            "rows": 16557,
+            "sha256": "f0d3764f195f6e90a9986008eb41ddc9f62e1bd9b26049b271d784ef86ebf7d4"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_by_tier.csv",
+          "expected": {
+            "rows": 4,
+            "sha256": "5615970d487af88640dc4fc212949d98712e549c0a11b3f6beb4672c8985f410"
+          },
+          "actual": {
+            "rows": 4,
+            "sha256": "5615970d487af88640dc4fc212949d98712e549c0a11b3f6beb4672c8985f410"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_league_tiers.csv",
+          "expected": {
+            "rows": 34,
+            "sha256": "72f65c623912e8eb2ce710f284302cc81dea1f0fce2eb201fa38bfce27cc1f30"
+          },
+          "actual": {
+            "rows": 34,
+            "sha256": "72f65c623912e8eb2ce710f284302cc81dea1f0fce2eb201fa38bfce27cc1f30"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_ratios.csv",
+          "expected": {
+            "rows": 13868,
+            "sha256": "3db96416efaa9daeb9c410651e777a4e4aa05241760949566ac12ae24737efe7"
+          },
+          "actual": {
+            "rows": 13868,
+            "sha256": "3db96416efaa9daeb9c410651e777a4e4aa05241760949566ac12ae24737efe7"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_status_counts.csv",
+          "expected": {
+            "rows": 4,
+            "sha256": "c00b32f52568f4086a905d851ce5d1a3e42e3381a20c58bd22a2c3d6012c96c9"
+          },
+          "actual": {
+            "rows": 4,
+            "sha256": "c00b32f52568f4086a905d851ce5d1a3e42e3381a20c58bd22a2c3d6012c96c9"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_version_comparison.csv",
+          "expected": {
+            "rows": 1,
+            "sha256": "7a24036df9e814d465f0611eaa5f163dc37c447754c477a8783071e3f47f8c1b"
+          },
+          "actual": {
+            "rows": 1,
+            "sha256": "7a24036df9e814d465f0611eaa5f163dc37c447754c477a8783071e3f47f8c1b"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_age_bands.csv",
+          "expected": {
+            "rows": 6,
+            "sha256": "2943586c70af6b3055426df7d49410057c9aeb41f8edde6076724c64c42e3f2f"
+          },
+          "actual": {
+            "rows": 6,
+            "sha256": "2943586c70af6b3055426df7d49410057c9aeb41f8edde6076724c64c42e3f2f"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_future_vs_current.csv",
+          "expected": {
+            "rows": 21,
+            "sha256": "a59427c873153e1136f1374986d17a3f47cc3519145466b081f79d9e19f5a293"
+          },
+          "actual": {
+            "rows": 21,
+            "sha256": "a59427c873153e1136f1374986d17a3f47cc3519145466b081f79d9e19f5a293"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_players.csv",
+          "expected": {
+            "rows": 15189,
+            "sha256": "158689c8941e7adb8a8b0842cd638b70b1e7a645e42100926881265d0397ab25"
+          },
+          "actual": {
+            "rows": 15189,
+            "sha256": "158689c8941e7adb8a8b0842cd638b70b1e7a645e42100926881265d0397ab25"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_regression.csv",
+          "expected": {
+            "rows": 6,
+            "sha256": "398eb754c7e650d43d4189ca836e9c52762accac0ac49e3c07d2a0fafefcdfd4"
+          },
+          "actual": {
+            "rows": 6,
+            "sha256": "398eb754c7e650d43d4189ca836e9c52762accac0ac49e3c07d2a0fafefcdfd4"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_value_by_age_and_ability.csv",
+          "expected": {
+            "rows": 24,
+            "sha256": "42f77edf97df88738f12db2c9952028de843b10562fe34d709cf1269e8c135da"
+          },
+          "actual": {
+            "rows": 24,
+            "sha256": "42f77edf97df88738f12db2c9952028de843b10562fe34d709cf1269e8c135da"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_candidates.csv",
+          "expected": {
+            "rows": 144,
+            "sha256": "c0691a4f187f156c17f141fd9820d8606df383eadf3a3d80fb3ac8e8974d9e26"
+          },
+          "actual": {
+            "rows": 144,
+            "sha256": "c0691a4f187f156c17f141fd9820d8606df383eadf3a3d80fb3ac8e8974d9e26"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_graph_stats.csv",
+          "expected": {
+            "rows": 1,
+            "sha256": "5ab97b4fea27a42b09e99e85b594595b1492eb937c9e47bc761f39290207fdd7"
+          },
+          "actual": {
+            "rows": 1,
+            "sha256": "5ab97b4fea27a42b09e99e85b594595b1492eb937c9e47bc761f39290207fdd7"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_recommended.csv",
+          "expected": {
+            "rows": 0,
+            "sha256": "30cdb4f233f9e7761ddf2dd2fe608c9c456c8ce5c11dfab2fb74661c6e288494"
+          },
+          "actual": {
+            "rows": 0,
+            "sha256": "30cdb4f233f9e7761ddf2dd2fe608c9c456c8ce5c11dfab2fb74661c6e288494"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_tradeoff.csv",
+          "expected": {
+            "rows": 13,
+            "sha256": "2e2eab56833fba643ad652dcd3802add6770343ce131f3ac5b704660a4081b79"
+          },
+          "actual": {
+            "rows": 13,
+            "sha256": "2e2eab56833fba643ad652dcd3802add6770343ce131f3ac5b704660a4081b79"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_unique_stars.csv",
+          "expected": {
+            "rows": 110,
+            "sha256": "65a34338cb237298ba99b2159dd7f0c520a846566cc1c4b80e672e432f7bde6d"
+          },
+          "actual": {
+            "rows": 110,
+            "sha256": "65a34338cb237298ba99b2159dd7f0c520a846566cc1c4b80e672e432f7bde6d"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_ego_edges.csv",
+          "expected": {
+            "rows": 585,
+            "sha256": "07426dd6e5da318ecd74cc7db5d91adac44741948f727a628c5877af03c2b7db"
+          },
+          "actual": {
+            "rows": 585,
+            "sha256": "07426dd6e5da318ecd74cc7db5d91adac44741948f727a628c5877af03c2b7db"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_ego_nodes.csv",
+          "expected": {
+            "rows": 105,
+            "sha256": "47cda1d328ba6525dc9de6f15322be8ff54ab96eb0448023a19ebb6f56147572"
+          },
+          "actual": {
+            "rows": 105,
+            "sha256": "47cda1d328ba6525dc9de6f15322be8ff54ab96eb0448023a19ebb6f56147572"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_recommended.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "3db609e78cef3b1ef555125d413745475f272e36396ff472e5f9a12a8be32deb"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "3db609e78cef3b1ef555125d413745475f272e36396ff472e5f9a12a8be32deb"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_saving_bands.csv",
+          "expected": {
+            "rows": 5,
+            "sha256": "c2c1bb41201729dc36860596d1ec82ea3a8ceefeec47154276b072a1a192e210"
+          },
+          "actual": {
+            "rows": 5,
+            "sha256": "c2c1bb41201729dc36860596d1ec82ea3a8ceefeec47154276b072a1a192e210"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_uniqueness.csv",
+          "expected": {
+            "rows": 110,
+            "sha256": "0b63f9acf0848f68de183af6774bdbfcf2282f0d429c966a36e5c26df8091fbb"
+          },
+          "actual": {
+            "rows": 110,
+            "sha256": "0b63f9acf0848f68de183af6774bdbfcf2282f0d429c966a36e5c26df8091fbb"
+          },
+          "matches": true
+        }
+      ],
+      "flags": 728,
+      "flagged_ids_sha256": "cdb460ba5e403ee471b04c01aca4ac46e18a81e762550517d82eeefe2c42daa7",
+      "exact_flagged_ids_match": true,
+      "scope": "Exact exported values and player IDs; CSV row/column ordering ignored. No flags are altered.",
+      "status": "pass"
+    },
+    "reproduce": {
+      "baseline": "ds8003-submission-v1",
+      "run_id": "marker_rehearsal_replay",
+      "mode": "reproduce",
+      "tables_checked": 36,
+      "tables": [
+        {
+          "table": "audit_players.csv",
+          "expected": {
+            "rows": 16557,
+            "sha256": "79efb43bc44340b10f49f48ed5d30d8fa49dcf4f232ca72cdc6e6fe54a80671a"
+          },
+          "actual": {
+            "rows": 16557,
+            "sha256": "79efb43bc44340b10f49f48ed5d30d8fa49dcf4f232ca72cdc6e6fe54a80671a"
+          },
+          "matches": true
+        },
+        {
+          "table": "audit_valuation_league.csv",
+          "expected": {
+            "rows": 15189,
+            "sha256": "77764f334106c4c8177d83e35b82ceef7f120b8119cbc20b126cdc948c53e79d"
+          },
+          "actual": {
+            "rows": 15189,
+            "sha256": "77764f334106c4c8177d83e35b82ceef7f120b8119cbc20b126cdc948c53e79d"
+          },
+          "matches": true
+        },
+        {
+          "table": "step2_cleaning_funnel.csv",
+          "expected": {
+            "rows": 6,
+            "sha256": "c3dc328c292ace45dfbd6215d906640bbac7ab12f4ccf2fd73348b8572668902"
+          },
+          "actual": {
+            "rows": 6,
+            "sha256": "c3dc328c292ace45dfbd6215d906640bbac7ab12f4ccf2fd73348b8572668902"
+          },
+          "matches": true
+        },
+        {
+          "table": "step2_leagues.csv",
+          "expected": {
+            "rows": 51,
+            "sha256": "2e348125936a073598c55a06bee1b6c58d057fe7468a7c36d07acb53282670f4"
+          },
+          "actual": {
+            "rows": 51,
+            "sha256": "2e348125936a073598c55a06bee1b6c58d057fe7468a7c36d07acb53282670f4"
+          },
+          "matches": true
+        },
+        {
+          "table": "step2_stats_by_position.csv",
+          "expected": {
+            "rows": 3,
+            "sha256": "4cd6954fd1ebcc161a187ba7a92e3158de324afa3eee4ff8f31b5ddc64e067c4"
+          },
+          "actual": {
+            "rows": 3,
+            "sha256": "4cd6954fd1ebcc161a187ba7a92e3158de324afa3eee4ff8f31b5ddc64e067c4"
+          },
+          "matches": true
+        },
+        {
+          "table": "step2_summary_stats.csv",
+          "expected": {
+            "rows": 8,
+            "sha256": "52eab37c273852dd1b324afa47df6c761e98f9ad63a0ba0c27719c2849b7ccdc"
+          },
+          "actual": {
+            "rows": 8,
+            "sha256": "52eab37c273852dd1b324afa47df6c761e98f9ad63a0ba0c27719c2849b7ccdc"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_assignments.csv",
+          "expected": {
+            "rows": 16557,
+            "sha256": "7e5e52f8be074dc3624cc083c321ef3c214e6eda917fe885542f9358574cdf67"
+          },
+          "actual": {
+            "rows": 16557,
+            "sha256": "7e5e52f8be074dc3624cc083c321ef3c214e6eda917fe885542f9358574cdf67"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_cluster_positions.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "7a85e20354c9886332c60ad915f7e7812b7677cc9a8604c3a123eb95f1bbdcd3"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "7a85e20354c9886332c60ad915f7e7812b7677cc9a8604c3a123eb95f1bbdcd3"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_cluster_profiles.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "af2eb66d3620dd5a3a33443aed2add70e0a88f266b5b74bdfe866098465dfc33"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "af2eb66d3620dd5a3a33443aed2add70e0a88f266b5b74bdfe866098465dfc33"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_cluster_summary.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "5fe8b9f2a404881f2f20f534c6519f0f26b7957258b9c586c3bb4fead40a792d"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "5fe8b9f2a404881f2f20f534c6519f0f26b7957258b9c586c3bb4fead40a792d"
+          },
+          "matches": true
+        },
+        {
+          "table": "step3_k_selection.csv",
+          "expected": {
+            "rows": 21,
+            "sha256": "571f6d92cec91a012fbaad1ea3bf844d51ad4430c75053bde228d10f798e42a9"
+          },
+          "actual": {
+            "rows": 21,
+            "sha256": "571f6d92cec91a012fbaad1ea3bf844d51ad4430c75053bde228d10f798e42a9"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_by_archetype.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "b1330ef313f78047036e0ac612d461c193599c13554010ff7404f5d01ac07820"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "b1330ef313f78047036e0ac612d461c193599c13554010ff7404f5d01ac07820"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_by_league.csv",
+          "expected": {
+            "rows": 41,
+            "sha256": "8649923fc4db89d7e3ecdc4682696854f06961e64f5aae5d56414c5a0fa254c5"
+          },
+          "actual": {
+            "rows": 41,
+            "sha256": "8649923fc4db89d7e3ecdc4682696854f06961e64f5aae5d56414c5a0fa254c5"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_threshold_sensitivity.csv",
+          "expected": {
+            "rows": 5,
+            "sha256": "7c0f4b783b2d7d4b644ed3fa0104b5ddff3baf8d27883b96e39885aba2fd555d"
+          },
+          "actual": {
+            "rows": 5,
+            "sha256": "7c0f4b783b2d7d4b644ed3fa0104b5ddff3baf8d27883b96e39885aba2fd555d"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_undervalued_vs_peers.csv",
+          "expected": {
+            "rows": 2,
+            "sha256": "1c9cc700f1da1a531d4eb891383edd4264fbba9ed77f7dfa0e2859c8c2507ac1"
+          },
+          "actual": {
+            "rows": 2,
+            "sha256": "1c9cc700f1da1a531d4eb891383edd4264fbba9ed77f7dfa0e2859c8c2507ac1"
+          },
+          "matches": true
+        },
+        {
+          "table": "step4_valuation.csv",
+          "expected": {
+            "rows": 16557,
+            "sha256": "f0d3764f195f6e90a9986008eb41ddc9f62e1bd9b26049b271d784ef86ebf7d4"
+          },
+          "actual": {
+            "rows": 16557,
+            "sha256": "f0d3764f195f6e90a9986008eb41ddc9f62e1bd9b26049b271d784ef86ebf7d4"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_by_tier.csv",
+          "expected": {
+            "rows": 4,
+            "sha256": "5615970d487af88640dc4fc212949d98712e549c0a11b3f6beb4672c8985f410"
+          },
+          "actual": {
+            "rows": 4,
+            "sha256": "5615970d487af88640dc4fc212949d98712e549c0a11b3f6beb4672c8985f410"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_league_tiers.csv",
+          "expected": {
+            "rows": 34,
+            "sha256": "72f65c623912e8eb2ce710f284302cc81dea1f0fce2eb201fa38bfce27cc1f30"
+          },
+          "actual": {
+            "rows": 34,
+            "sha256": "72f65c623912e8eb2ce710f284302cc81dea1f0fce2eb201fa38bfce27cc1f30"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_ratios.csv",
+          "expected": {
+            "rows": 13868,
+            "sha256": "3db96416efaa9daeb9c410651e777a4e4aa05241760949566ac12ae24737efe7"
+          },
+          "actual": {
+            "rows": 13868,
+            "sha256": "3db96416efaa9daeb9c410651e777a4e4aa05241760949566ac12ae24737efe7"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_status_counts.csv",
+          "expected": {
+            "rows": 4,
+            "sha256": "c00b32f52568f4086a905d851ce5d1a3e42e3381a20c58bd22a2c3d6012c96c9"
+          },
+          "actual": {
+            "rows": 4,
+            "sha256": "c00b32f52568f4086a905d851ce5d1a3e42e3381a20c58bd22a2c3d6012c96c9"
+          },
+          "matches": true
+        },
+        {
+          "table": "step5_version_comparison.csv",
+          "expected": {
+            "rows": 1,
+            "sha256": "7a24036df9e814d465f0611eaa5f163dc37c447754c477a8783071e3f47f8c1b"
+          },
+          "actual": {
+            "rows": 1,
+            "sha256": "7a24036df9e814d465f0611eaa5f163dc37c447754c477a8783071e3f47f8c1b"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_age_bands.csv",
+          "expected": {
+            "rows": 6,
+            "sha256": "2943586c70af6b3055426df7d49410057c9aeb41f8edde6076724c64c42e3f2f"
+          },
+          "actual": {
+            "rows": 6,
+            "sha256": "2943586c70af6b3055426df7d49410057c9aeb41f8edde6076724c64c42e3f2f"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_future_vs_current.csv",
+          "expected": {
+            "rows": 21,
+            "sha256": "a59427c873153e1136f1374986d17a3f47cc3519145466b081f79d9e19f5a293"
+          },
+          "actual": {
+            "rows": 21,
+            "sha256": "a59427c873153e1136f1374986d17a3f47cc3519145466b081f79d9e19f5a293"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_players.csv",
+          "expected": {
+            "rows": 15189,
+            "sha256": "158689c8941e7adb8a8b0842cd638b70b1e7a645e42100926881265d0397ab25"
+          },
+          "actual": {
+            "rows": 15189,
+            "sha256": "158689c8941e7adb8a8b0842cd638b70b1e7a645e42100926881265d0397ab25"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_regression.csv",
+          "expected": {
+            "rows": 6,
+            "sha256": "398eb754c7e650d43d4189ca836e9c52762accac0ac49e3c07d2a0fafefcdfd4"
+          },
+          "actual": {
+            "rows": 6,
+            "sha256": "398eb754c7e650d43d4189ca836e9c52762accac0ac49e3c07d2a0fafefcdfd4"
+          },
+          "matches": true
+        },
+        {
+          "table": "step6_value_by_age_and_ability.csv",
+          "expected": {
+            "rows": 24,
+            "sha256": "42f77edf97df88738f12db2c9952028de843b10562fe34d709cf1269e8c135da"
+          },
+          "actual": {
+            "rows": 24,
+            "sha256": "42f77edf97df88738f12db2c9952028de843b10562fe34d709cf1269e8c135da"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_candidates.csv",
+          "expected": {
+            "rows": 144,
+            "sha256": "c0691a4f187f156c17f141fd9820d8606df383eadf3a3d80fb3ac8e8974d9e26"
+          },
+          "actual": {
+            "rows": 144,
+            "sha256": "c0691a4f187f156c17f141fd9820d8606df383eadf3a3d80fb3ac8e8974d9e26"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_graph_stats.csv",
+          "expected": {
+            "rows": 1,
+            "sha256": "5ab97b4fea27a42b09e99e85b594595b1492eb937c9e47bc761f39290207fdd7"
+          },
+          "actual": {
+            "rows": 1,
+            "sha256": "5ab97b4fea27a42b09e99e85b594595b1492eb937c9e47bc761f39290207fdd7"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_recommended.csv",
+          "expected": {
+            "rows": 0,
+            "sha256": "30cdb4f233f9e7761ddf2dd2fe608c9c456c8ce5c11dfab2fb74661c6e288494"
+          },
+          "actual": {
+            "rows": 0,
+            "sha256": "30cdb4f233f9e7761ddf2dd2fe608c9c456c8ce5c11dfab2fb74661c6e288494"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_tradeoff.csv",
+          "expected": {
+            "rows": 13,
+            "sha256": "2e2eab56833fba643ad652dcd3802add6770343ce131f3ac5b704660a4081b79"
+          },
+          "actual": {
+            "rows": 13,
+            "sha256": "2e2eab56833fba643ad652dcd3802add6770343ce131f3ac5b704660a4081b79"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7_unique_stars.csv",
+          "expected": {
+            "rows": 110,
+            "sha256": "65a34338cb237298ba99b2159dd7f0c520a846566cc1c4b80e672e432f7bde6d"
+          },
+          "actual": {
+            "rows": 110,
+            "sha256": "65a34338cb237298ba99b2159dd7f0c520a846566cc1c4b80e672e432f7bde6d"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_ego_edges.csv",
+          "expected": {
+            "rows": 585,
+            "sha256": "07426dd6e5da318ecd74cc7db5d91adac44741948f727a628c5877af03c2b7db"
+          },
+          "actual": {
+            "rows": 585,
+            "sha256": "07426dd6e5da318ecd74cc7db5d91adac44741948f727a628c5877af03c2b7db"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_ego_nodes.csv",
+          "expected": {
+            "rows": 105,
+            "sha256": "47cda1d328ba6525dc9de6f15322be8ff54ab96eb0448023a19ebb6f56147572"
+          },
+          "actual": {
+            "rows": 105,
+            "sha256": "47cda1d328ba6525dc9de6f15322be8ff54ab96eb0448023a19ebb6f56147572"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_recommended.csv",
+          "expected": {
+            "rows": 9,
+            "sha256": "3db609e78cef3b1ef555125d413745475f272e36396ff472e5f9a12a8be32deb"
+          },
+          "actual": {
+            "rows": 9,
+            "sha256": "3db609e78cef3b1ef555125d413745475f272e36396ff472e5f9a12a8be32deb"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_saving_bands.csv",
+          "expected": {
+            "rows": 5,
+            "sha256": "c2c1bb41201729dc36860596d1ec82ea3a8ceefeec47154276b072a1a192e210"
+          },
+          "actual": {
+            "rows": 5,
+            "sha256": "c2c1bb41201729dc36860596d1ec82ea3a8ceefeec47154276b072a1a192e210"
+          },
+          "matches": true
+        },
+        {
+          "table": "step7b_uniqueness.csv",
+          "expected": {
+            "rows": 110,
+            "sha256": "0b63f9acf0848f68de183af6774bdbfcf2282f0d429c966a36e5c26df8091fbb"
+          },
+          "actual": {
+            "rows": 110,
+            "sha256": "0b63f9acf0848f68de183af6774bdbfcf2282f0d429c966a36e5c26df8091fbb"
+          },
+          "matches": true
+        }
+      ],
+      "flags": 728,
+      "flagged_ids_sha256": "cdb460ba5e403ee471b04c01aca4ac46e18a81e762550517d82eeefe2c42daa7",
+      "exact_flagged_ids_match": true,
+      "scope": "Exact exported values and player IDs; CSV row/column ordering ignored. No flags are altered.",
+      "status": "pass"
+    }
+  },
+  "report_checks": [
+    {
+      "table": "report_column_audit.csv",
+      "actual": {
+        "rows": 74,
+        "sha256": "3dfe3c71eabf092cede3e02befcd236feb15367424f061eeb39c79475957102f"
+      },
+      "expected": {
+        "rows": 74,
+        "sha256": "3dfe3c71eabf092cede3e02befcd236feb15367424f061eeb39c79475957102f"
+      },
+      "matches": true
+    },
+    {
+      "table": "report_regression_predictions.csv",
+      "actual": {
+        "rows": 15189,
+        "sha256": "2ac24e426a61bd86d9dea008109e265016b073cde40af00c009d639f9879e8d8"
+      },
+      "expected": {
+        "rows": 15189,
+        "sha256": "2ac24e426a61bd86d9dea008109e265016b073cde40af00c009d639f9879e8d8"
+      },
+      "matches": true
+    },
+    {
+      "table": "report_age_effects.csv",
+      "actual": {
+        "rows": 26,
+        "sha256": "00f94f7d1059f5e4c689d3de6c316bb6d4aa7c3cd1e111c0e1f81f46f37dce12"
+      },
+      "expected": {
+        "rows": 26,
+        "sha256": "00f94f7d1059f5e4c689d3de6c316bb6d4aa7c3cd1e111c0e1f81f46f37dce12"
+      },
+      "matches": true
+    },
+    {
+      "table": "report_graph_degrees.csv",
+      "actual": {
+        "rows": 8730,
+        "sha256": "22711e4cd5a117e45484b8323fffb5fb0e925a8f6ba3b0c13a88d37913c69376"
+      },
+      "expected": {
+        "rows": 8730,
+        "sha256": "22711e4cd5a117e45484b8323fffb5fb0e925a8f6ba3b0c13a88d37913c69376"
+      },
+      "matches": true
+    }
+  ],
+  "scope": "Fresh training and published-model reproduction from raw CSV, exact result checks, report statistics, all 25 figures and editable Word report. Historical comparison inputs are explicitly retained.",
+  "metric_differences": [],
+  "artifacts": {
+    "figures": 25,
+    "formats": [
+      "png",
+      "pdf",
+      "svg"
+    ],
+    "native_footnotes": 5,
+    "layout": "DOCX rebuilt; pagination must be checked after export in Word/LibreOffice. PDF generation is not part of numerical verification."
+  },
+  "limitations": [
+    "Uses the existing pinned Docker image and healthy HDFS services; this is not an independent image-build or different-hardware test.",
+    "Figure styling and Word/PDF bytes are not numerical results. All analytical comparisons are exact; image-byte identity and Word pagination are not asserted."
+  ],
+  "rehearsal_note": "The fresh run was started directly from the published v1 runner, then explicitly verified/reused by the wrapper to finish replay, report statistics, figures and DOCX. Analysis scripts and baseline were unchanged. Subsequent default commands start both runs anew."
+}

@@ -2,7 +2,7 @@
 
 The primary report now uses `report_training`, the published 728-player fresh-fit baseline. Read [SUBMISSION.md](../SUBMISSION.md) for professor commands and exact-result verification. The default figure run is `--primary-run report_training`; `report_reference` is used only for labeled historical comparisons. The independently executed `submission_train` and `submission_replay` checks must each match all 36 complete baseline tables and exact flagged IDs.
 
-The earlier report based primarily on archived assignments is superseded. The revised files are in `reports/final/` and the [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v1).
+The earlier report based primarily on archived assignments is superseded. The revised files are in `reports/final/` and the [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-marking-v1).
 
 ## Execution and evidence
 
@@ -10,7 +10,7 @@ Both `report_reference` and `report_training` completed all ten stages using the
 
 The reference run replays Eve's archived cluster assignments, then recalculates the downstream analysis. The training run fits new models. Reference flags: 726; fresh flags: 728; common flags: 571. Repeated new fits reproduce every assignment and valuation row; missing original fitted models prevent claiming exact recovery of Eve's original fit.
 
-`football-submission-v1.zip` is the current standalone package: infrastructure, reproduction code, published models, the primary and historical runs, both new validation runs, logs, report and figures. The raw CSV is a separate, checksum-verified input. Extract it into a new directory. Its file manifest records every included checksum. The older `football-report-run-evidence.zip` and `football-project-fixes.zip` remain unchanged historical evidence and are superseded for the current submission.
+`football-marking-check-v1.zip` is the current standalone package: infrastructure, reproduction code, published models, the primary and historical runs, both new validation runs, logs, report and figures. The raw CSV is a separate, checksum-verified input. Extract it into a new directory. Its file manifest records every included checksum. The older `football-report-run-evidence.zip` and `football-project-fixes.zip` remain unchanged historical evidence and are superseded for the current submission.
 
 ## Regenerate outputs
 
@@ -35,13 +35,14 @@ python3 reproduction/eve/reporting/generate_figures.py \
 
 An optional `--font /path/to/Carlito-Regular.ttf` selects the font used in the delivered figures; otherwise Matplotlib uses DejaVu Sans. Figure captions and input CSV checksums are recorded in `figure_manifest.json`. Plot titles and report prose describe the validated baseline; reassess those statements after changes to the method or source snapshot.
 
-The editable report builder requires `python-docx` and the Codex document runtime's `scripts/insert_note.py` helper for native footnotes. Set `DOCUMENT_SKILL_DIR` to that installed document-tool directory. This document-formatting dependency is separate from the portable analysis and figure scripts. The supplied DOCX can also be edited directly in Word without running the builder.
+For the full independent checking workflow, use [MARKING.md](../../../MARKING.md). Install the pinned reporting packages in a normal Python 3.12 virtual environment. The report builder now inserts native Word footnotes itself and has no Codex helper dependency.
 
 ```bash
-python3 reproduction/eve/reporting/build_report.py \
-  --output reports/final --team reproduction/eve/reporting/team.json \
-  --document-skill "$DOCUMENT_SKILL_DIR"
+.venv-report/bin/python reproduction/eve/reporting/build_report.py \
+  --output reports/final --team reproduction/eve/reporting/team.json
 ```
+
+The complete checker writes new reports under `checks/` and preserves the submitted report. The direct builder command above is for deliberately rebuilding `reports/final/` after reviewing changes.
 
 Render the DOCX to PDF with Word or LibreOffice, then inspect pagination before submission. The DOCX specifies Calibri 12 and 1.5 spacing. The supplied 19-page PDF was rendered with LibreOffice using Carlito, a font substitution because Calibri was unavailable. Charts are separate figure artwork. The report contains nine figures; the gallery supplies all 25 as PNG, vector PDF and SVG.
 

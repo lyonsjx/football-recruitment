@@ -1,0 +1,26 @@
+{
+  "native_footnotes": 5,
+  "rendered_pages": 19,
+  "pixel_identical_to_reviewed_submission_pages": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "scope": "Standalone footnote implementation; same submitted figures; no external Codex helper used by builder."
+}

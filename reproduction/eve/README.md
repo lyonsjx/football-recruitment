@@ -5,7 +5,7 @@
 Start with the [professor reproduction guide](SUBMISSION.md). The default runner now fits the submission from raw data. The explicit `--mode reproduce` route loads published fitted scalers/KMeans models and recomputes the analysis from raw data; it does not reuse Eve's assignments. Both routes automatically verify 36 complete result tables and the exact flagged player IDs. A mismatch fails the run instead of silently accepting a nearby count.
 
 - [Final report and 25-figure gallery](../../reports/final/README.md)
-- [Submission bundle with models, evidence and input instructions](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v1)
+- [Submission bundle with models, evidence and input instructions](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-marking-v1)
 - [Published result and model hashes](submission/baseline.json)
 - [Figure and report builders](reporting/README.md)
 - [Earlier correction methodology and historical checks](METHODS_AND_RUNS.md)

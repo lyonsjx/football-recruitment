@@ -11,7 +11,7 @@ lock = (ROOT / '.runner.lock').open('a')
 fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
 manifest = json.loads((ROOT / 'manifest.json').read_text())
 image = subprocess.check_output(['docker','image','inspect','--format','{{.Id}}',manifest['image']],text=True).strip()
-assert image == manifest['image_id']
+assert image == state['image_id'], 'Runtime differs from the completed run; report statistics must use the same image'
 if (run / 'evidence/report_statistics.json').exists():
     raise SystemExit('Report evidence already exists; preserved')
 command = ['docker','run','--rm','--name','eve-report-statistics','--network',
