@@ -19,8 +19,10 @@ The primary baseline is **18,773 raw rows; 33 duplicate copies removed; 16,557 c
 
 Eve’s 726-player list is historical comparison only, sharing 571 players with the submission. Her missing fitted models prevent claiming recovery of that original fit. Historical audits are preserved under `evidence/report_reference/`; they do not define the current report baseline. See `evidence/submission_train/` and `evidence/submission_replay/` for the current validation.
 
-The [private submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v1) contains `football-submission-v1.zip`: infrastructure, code, published models, complete runs, report and figures. Use a new directory when extracting. Place the separately supplied, checksum-verified raw CSV in `data/raw/`; the existing repository policy keeps this source data out of shared bundles. The runner defaults to refitting; `--mode reproduce` recalculates from raw data using published models. Both routes check exact outputs. Different hardware or rebuilt runtimes must pass those checks before being called reproductions.
+The [private submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-marking-v1) contains `football-marking-check-v1.zip`: infrastructure, code, published models, complete runs, report and figures. Use a new directory when extracting. Place the separately supplied, checksum-verified raw CSV in `data/raw/`; the existing repository policy keeps this source data out of shared bundles. The runner defaults to refitting; `--mode reproduce` recalculates from raw data using published models. Both routes check exact outputs. Different hardware or rebuilt runtimes must pass those checks before being called reproductions.
 
 Members: Eve Widdifield, James Lyons, Tardu Akinci and Gadmar Belamide. Tardu and Gadmar’s joint presentation preparation/delivery is marked **planned**. The presentation is their separate deliverable.
 
 Changes are on the existing [GitHub pull request](https://github.com/lyonsjx/football-recruitment/pull/1). Original group source and its 18,740-player table are preserved.
+
+For the complete standalone marking check, follow [MARKING.md](../../MARKING.md). It regenerates both analyses, the extra report statistics, all figures and the editable Word report without a Codex installation.

@@ -2,9 +2,11 @@
 
 The submission has one primary baseline: **728 flagged players**, produced by the published fresh KMeans fit. The report, cluster descriptions, figures, league comparisons and prospect examples all use this baseline. Eve's original **726-player** list is a historical comparison only.
 
+For the complete one-command marking rehearsal, including all figures and the editable report, use [MARKING.md](../../MARKING.md).
+
 ## Start here
 
-Download `football-submission-v1.zip` from the private [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v1). Extract it into a **new directory**, never over group code. The bundle contains course infrastructure/code, fitted models, both baseline-comparison runs, historical comparison data, final report and all 25 figures. The raw CSV remains a separate input under the repository’s existing data-sharing policy. Place the supplied unchanged `new-players-data-full.csv` in `data/raw/`, or obtain the reviewed snapshot using `data/README.md`. Its required SHA-256 is `576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7`. Model binaries and bulk run data are excluded from Git history.
+Download `football-marking-check-v1.zip` from the private [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-marking-v1). Extract it into a **new directory**, never over group code. The bundle contains course infrastructure/code, fitted models, both baseline-comparison runs, historical comparison data, final report and all 25 figures. The raw CSV remains a separate input under the repository’s existing data-sharing policy. Place the supplied unchanged `new-players-data-full.csv` in `data/raw/`, or obtain the reviewed snapshot using `data/README.md`. Its required SHA-256 is `576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7`. Model binaries and bulk run data are excluded from Git history.
 
 On the already configured project computer, reuse the existing Docker image, HDFS services and network. No installation or rebuild is needed. On a new computer, follow the root README's prerequisites and Docker image/HDFS setup. The reproduction runner creates its own tables; it does not require the broader group player table to exist. It verifies that an existing group table stays unchanged, or that an absent one remains absent.
 
