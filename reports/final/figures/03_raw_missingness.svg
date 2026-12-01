@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="507.276562pt" height="418.956pt" viewBox="0 0 507.276562 418.956" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T20:26:16.108810</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 418.956
+L 507.276562 418.956
+L 507.276562 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 113.548438 382.256
+L 500.076562 382.256
+L 500.076562 52.356
+L 113.548438 52.356
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1">
+      <path d="M 113.548438 382.256
+L 113.548438 52.356
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_2"/>
+     <g id="text_1">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="113.548438" y="393.256" transform="rotate(-0 113.548438 393.256)">0</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_3">
+      <path d="M 187.172842 382.256
+L 187.172842 52.356
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_4"/>
+     <g id="text_2">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="187.172842" y="393.256" transform="rotate(-0 187.172842 393.256)">20</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_5">
+      <path d="M 260.797247 382.256
+L 260.797247 52.356
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_3">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="260.797247" y="393.256" transform="rotate(-0 260.797247 393.256)">40</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_7">
+      <path d="M 334.421652 382.256
+L 334.421652 52.356
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_4">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="334.421652" y="393.256" transform="rotate(-0 334.421652 393.256)">60</text>
+     </g>
+    </g>
+    <g id="xtick_5">
+     <g id="line2d_9">
+      <path d="M 408.046057 382.256
+L 408.046057 52.356
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_5">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="408.046057" y="393.256" transform="rotate(-0 408.046057 393.256)">80</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_11">
+      <path d="M 481.670461 382.256
+L 481.670461 52.356
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_6">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="481.670461" y="393.256" transform="rotate(-0 481.670461 393.256)">100</text>
+     </g>
+    </g>
+    <g id="text_7">
+     <text style="font-size: 12px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="306.8125" y="408.756" transform="rotate(-0 306.8125 408.756)">Missing raw rows (%)</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_13">
+      <path d="M 113.548438 360.879501
+L 500.076562 360.879501
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_8">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="364.629501" transform="rotate(-0 110.048438 364.629501)">club_contract_valid_until</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_15">
+      <path d="M 113.548438 344.92689
+L 500.076562 344.92689
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_9">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="348.67689" transform="rotate(-0 110.048438 348.67689)">club_id</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_17">
+      <path d="M 113.548438 328.974279
+L 500.076562 328.974279
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_10">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="332.724279" transform="rotate(-0 110.048438 332.724279)">club_name</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_19">
+      <path d="M 113.548438 313.021667
+L 500.076562 313.021667
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_11">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="316.771667" transform="rotate(-0 110.048438 316.771667)">club_league_id</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_21">
+      <path d="M 113.548438 297.069056
+L 500.076562 297.069056
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_22"/>
+     <g id="text_12">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="300.819056" transform="rotate(-0 110.048438 300.819056)">club_league_name</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_23">
+      <path d="M 113.548438 281.116445
+L 500.076562 281.116445
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_24"/>
+     <g id="text_13">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="284.866445" transform="rotate(-0 110.048438 284.866445)">club_logo</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_25">
+      <path d="M 113.548438 265.163834
+L 500.076562 265.163834
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_26"/>
+     <g id="text_14">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="268.913834" transform="rotate(-0 110.048438 268.913834)">club_position</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_27">
+      <path d="M 113.548438 249.211222
+L 500.076562 249.211222
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_28"/>
+     <g id="text_15">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="252.961222" transform="rotate(-0 110.048438 252.961222)">club_kit_number</text>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_29">
+      <path d="M 113.548438 233.258611
+L 500.076562 233.258611
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_30"/>
+     <g id="text_16">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="237.008611" transform="rotate(-0 110.048438 237.008611)">club_joined</text>
+     </g>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_31">
+      <path d="M 113.548438 217.306
+L 500.076562 217.306
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_32"/>
+     <g id="text_17">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="221.056" transform="rotate(-0 110.048438 221.056)">release_clause</text>
+     </g>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_33">
+      <path d="M 113.548438 201.353389
+L 500.076562 201.353389
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_34"/>
+     <g id="text_18">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="205.103389" transform="rotate(-0 110.048438 205.103389)">play_styles</text>
+     </g>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_35">
+      <path d="M 113.548438 185.400778
+L 500.076562 185.400778
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_36"/>
+     <g id="text_19">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="189.150778" transform="rotate(-0 110.048438 189.150778)">specialities</text>
+     </g>
+    </g>
+    <g id="ytick_13">
+     <g id="line2d_37">
+      <path d="M 113.548438 169.448166
+L 500.076562 169.448166
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_38"/>
+     <g id="text_20">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="173.198166" transform="rotate(-0 110.048438 173.198166)">country_id</text>
+     </g>
+    </g>
+    <g id="ytick_14">
+     <g id="line2d_39">
+      <path d="M 113.548438 153.495555
+L 500.076562 153.495555
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_40"/>
+     <g id="text_21">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="157.245555" transform="rotate(-0 110.048438 157.245555)">country_name</text>
+     </g>
+    </g>
+    <g id="ytick_15">
+     <g id="line2d_41">
+      <path d="M 113.548438 137.542944
+L 500.076562 137.542944
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_42"/>
+     <g id="text_22">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="141.292944" transform="rotate(-0 110.048438 141.292944)">country_league_id</text>
+     </g>
+    </g>
+    <g id="ytick_16">
+     <g id="line2d_43">
+      <path d="M 113.548438 121.590333
+L 500.076562 121.590333
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_44"/>
+     <g id="text_23">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="125.340333" transform="rotate(-0 110.048438 125.340333)">country_league_name</text>
+     </g>
+    </g>
+    <g id="ytick_17">
+     <g id="line2d_45">
+      <path d="M 113.548438 105.637721
+L 500.076562 105.637721
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_46"/>
+     <g id="text_24">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="109.387721" transform="rotate(-0 110.048438 109.387721)">country_flag</text>
+     </g>
+    </g>
+    <g id="ytick_18">
+     <g id="line2d_47">
+      <path d="M 113.548438 89.68511
+L 500.076562 89.68511
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_48"/>
+     <g id="text_25">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="93.43511" transform="rotate(-0 110.048438 93.43511)">country_position</text>
+     </g>
+    </g>
+    <g id="ytick_19">
+     <g id="line2d_49">
+      <path d="M 113.548438 73.732499
+L 500.076562 73.732499
+" clip-path="url(#p9161846d18)" style="fill: none; stroke: #cccccc; stroke-opacity: 0.3; stroke-width: 0.8; stroke-linecap: round"/>
+     </g>
+     <g id="line2d_50"/>
+     <g id="text_26">
+      <text style="font-size: 10px; font-family: 'Carlito'; text-anchor: end; fill: #262626" x="110.048438" y="77.482499" transform="rotate(-0 110.048438 77.482499)">country_kit_number</text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 113.548438 367.260545
+L 115.215294 367.260545
+L 115.215294 354.498456
+L 113.548438 354.498456
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 113.548438 351.307934
+L 115.215294 351.307934
+L 115.215294 338.545845
+L 113.548438 338.545845
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 113.548438 335.355323
+L 115.215294 335.355323
+L 115.215294 322.593234
+L 113.548438 322.593234
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 113.548438 319.402712
+L 115.215294 319.402712
+L 115.215294 306.640623
+L 113.548438 306.640623
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 113.548438 303.450101
+L 115.215294 303.450101
+L 115.215294 290.688012
+L 113.548438 290.688012
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 113.548438 287.497489
+L 115.215294 287.497489
+L 115.215294 274.7354
+L 113.548438 274.7354
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 113.548438 271.544878
+L 115.215294 271.544878
+L 115.215294 258.782789
+L 113.548438 258.782789
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 113.548438 255.592267
+L 115.215294 255.592267
+L 115.215294 242.830178
+L 113.548438 242.830178
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 113.548438 239.639656
+L 144.96213 239.639656
+L 144.96213 226.877567
+L 113.548438 226.877567
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 113.548438 223.687044
+L 145.11895 223.687044
+L 145.11895 210.924956
+L 113.548438 210.924956
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 113.548438 207.734433
+L 306.404253 207.734433
+L 306.404253 194.972344
+L 113.548438 194.972344
+z
+" clip-path="url(#p9161846d18)" style="fill: #2166ac"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 113.548438 191.781822
+L 463.806604 191.781822
+L 463.806604 179.019733
+L 113.548438 179.019733
+z
+" clip-path="url(#p9161846d18)" style="fill: #b64d48"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 113.548438 175.829211
+L 466.787288 175.829211
+L 466.787288 163.067122
+L 113.548438 163.067122
+z
+" clip-path="url(#p9161846d18)" style="fill: #b64d48"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 113.548438 159.8766
+L 466.787288 159.8766
+L 466.787288 147.114511
+L 113.548438 147.114511
+z
+" clip-path="url(#p9161846d18)" style="fill: #b64d48"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 113.548438 143.923988
+L 466.787288 143.923988
+L 466.787288 131.161899
+L 113.548438 131.161899
+z
+" clip-path="url(#p9161846d18)" style="fill: #b64d48"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 113.548438 127.971377
+L 466.787288 127.971377
+L 466.787288 115.209288
+L 113.548438 115.209288
+z
+" clip-path="url(#p9161846d18)" style="fill: #b64d48"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 113.548438 112.018766
+L 466.787288 112.018766
+L 466.787288 99.256677
+L 113.548438 99.256677
+z
+" clip-path="url(#p9161846d18)" style="fill: #b64d48"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 113.548438 96.066155
+L 466.787288 96.066155
+L 466.787288 83.304066
+L 113.548438 83.304066
+z
+" clip-path="url(#p9161846d18)" style="fill: #b64d48"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 113.548438 80.113544
+L 466.787288 80.113544
+L 466.787288 67.351455
+L 113.548438 67.351455
+z
+" clip-path="url(#p9161846d18)" style="fill: #b64d48"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 113.548438 382.256
+L 113.548438 52.356
+" style="fill: none; stroke: #cccccc; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 113.548438 382.256
+L 500.076563 382.256
+" style="fill: none; stroke: #cccccc; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+  </g>
+  <g id="text_27">
+   <text style="font-weight: 700; font-size: 15px; font-family: 'Carlito'; text-anchor: middle; fill: #262626" x="252.876563" y="18.45" transform="rotate(-0 252.876563 18.45)">Missingness is concentrated in optional metadata</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9161846d18">
+   <rect x="113.548438" y="52.356" width="386.528125" height="329.9"/>
+  </clipPath>
+ </defs>
+</svg>

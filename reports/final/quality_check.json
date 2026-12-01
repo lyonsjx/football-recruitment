@@ -1,0 +1,25 @@
+{
+  "status": "pass",
+  "pages": 19,
+  "figures": 25,
+  "embedded_figures": 9,
+  "native_footnotes": 5,
+  "original_comparisons_passed": 15,
+  "complete_course_runs": [
+    "report_reference",
+    "report_training"
+  ],
+  "pdf_fonts": [
+    "/BAAAAA+Carlito",
+    "/CAAAAA+Carlito-Bold",
+    "/DAAAAA+Carlito",
+    "/EAAAAA+Carlito-BoldItalic"
+  ],
+  "docx_font": "Calibri 12 pt, 1.5 spacing",
+  "pdf_font_note": "Carlito substituted by LibreOffice because Calibri is not installed.",
+  "artifact_sha256": {
+    "DS8003_Football_Recruitment_Report.docx": "5fee9eab42cd4debf5d345a4697a4454a777ef09ff9d29b9077a744cbde440cf",
+    "DS8003_Football_Recruitment_Report.pdf": "d8b81ef49642def9c092095c58f63a98594218f0f5af75f7e72174c357bbe37f"
+  },
+  "visual_review": "All 19 rendered pages and all 25 figures inspected; final changed pages rechecked."
+}

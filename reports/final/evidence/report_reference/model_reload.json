@@ -1,0 +1,17 @@
+[
+  {
+    "group": "DEF",
+    "scaler_reloaded": true,
+    "rows": 6168
+  },
+  {
+    "group": "MID",
+    "scaler_reloaded": true,
+    "rows": 7301
+  },
+  {
+    "group": "FWD",
+    "scaler_reloaded": true,
+    "rows": 3088
+  }
+]

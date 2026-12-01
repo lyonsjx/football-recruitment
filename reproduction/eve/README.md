@@ -16,16 +16,21 @@ This is a separate analysis alongside the existing group pipeline. The group's b
 
 ## Files and complete downloads
 
+The completed [19-page final report and 25-figure gallery](../../reports/final/README.md) use two newly completed full course-tool runs: `report_reference` and `report_training`. The [reporting guide](reporting/README.md) explains rebuilding figures and the report. Their 726 and 728 flags share 571 players; similar totals do not establish recovery of the original fit.
+
 The repository contains runnable scripts, source/reference hashes, diffs against Eve's archived scripts, methodology, and aggregate validation evidence. Generated player datasets, complete logs, and saved model binaries are kept outside Git history in the private repository's [reproduction release](https://github.com/lyonsjx/football-recruitment/releases/tag/eve-reproduction-2026-11-30).
 
 | Release asset | Purpose |
 | --- | --- |
-| `football-project-fixes.zip` | **Current package:** corrected code, all reference tables, complete outputs, fitted models, logs, and verification report |
+| `football-final-report.zip` | **Final report:** editable DOCX, PDF preview, 25 figures in three formats, gallery, dictionary and validation evidence |
+| `football-report-run-evidence.zip` | **Complete report runs:** code, reference tables, both new full runs, models, logs and file checksums |
+| `football-final-report-sha256.txt` | Checksums for the report and its run-evidence packages |
+| `football-project-fixes.zip` | Preserved correction package: corrected code, all reference tables, complete outputs, fitted models, logs, and verification report |
 | `football-original-verification.zip` | Audit of the actual supplied ZIP, its original scripts/results, the original fresh fit, and exact downstream assignment replay |
 | `football-reproduction.zip` | **Superseded historical work:** initial reconstruction from email notes before the actual ZIP was available; not the final baseline |
 | `football-reproduction-release-sha256.txt` | SHA-256 checksums for the three packages |
 
-All three packages are preserved as completed evidence. Use the current correction package for new work. The original uploaded source ZIP is identified by its hash in `manifest.json`; the raw CSV is obtained separately using the existing [source instructions](../../data/README.md).
+The earlier three packages are preserved unchanged as completed evidence. Use the final report and report-run evidence for the finished write-up. The correction package remains the input for the restore helper below. The original uploaded source ZIP is identified by its hash in `manifest.json`; the raw CSV is obtained separately using the existing [source instructions](../../data/README.md).
 
 ## Restore the full working package
 

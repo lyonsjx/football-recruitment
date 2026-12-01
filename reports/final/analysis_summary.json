@@ -1,0 +1,191 @@
+{
+  "reference_run": "report_reference",
+  "training_run": "report_training",
+  "raw": {
+    "raw_rows": 18773,
+    "raw_columns": 74,
+    "missing_cells": 157687,
+    "columns_with_missing": 19,
+    "used_source_columns": 41,
+    "distinct_counts_method": "Spark countDistinct, exact; not approximate estimates",
+    "spark_version": "3.5.9",
+    "spark_master": "local[2]",
+    "full_league_players": 15189,
+    "graph_players": 8730,
+    "reference_run": "report_reference",
+    "exports": "Raw audit, precise regression, conditional age contrasts, graph degrees"
+  },
+  "cleaned": 16557,
+  "eligible": 16205,
+  "reference_flags": 726,
+  "fresh_flags": 728,
+  "flag_overlap": 571,
+  "reference_only": 155,
+  "fresh_only": 157,
+  "flag_jaccard": 0.6466591166477916,
+  "cluster_stability": [
+    {
+      "position_group": "DEF",
+      "players": 6168,
+      "changed_after_label_alignment": 3043,
+      "adjusted_rand_index": 0.37448298215615045,
+      "column_alignment": [
+        "DEF-1",
+        "DEF-2",
+        "DEF-3"
+      ]
+    },
+    {
+      "position_group": "MID",
+      "players": 7301,
+      "changed_after_label_alignment": 2465,
+      "adjusted_rand_index": 0.3799072622627173,
+      "column_alignment": [
+        "MID-3",
+        "MID-2",
+        "MID-1"
+      ]
+    },
+    {
+      "position_group": "FWD",
+      "players": 3088,
+      "changed_after_label_alignment": 353,
+      "adjusted_rand_index": 0.6903913738448321,
+      "column_alignment": [
+        "FWD-2",
+        "FWD-3",
+        "FWD-1"
+      ]
+    }
+  ],
+  "league_comparison": {
+    "players_compared": 13799.0,
+    "flagged_a": 561.0,
+    "flagged_b": 580.0,
+    "flagged_both": 336.0,
+    "overlap_jaccard": 0.417,
+    "rank_correlation_spearman": 0.75
+  },
+  "graph": {
+    "avg_in_degree": 20.0,
+    "median_in_degree": 15.0,
+    "max_in_degree": 197.0,
+    "players_with_in_degree_0": 122.0,
+    "nodes": 8730.0,
+    "edges": 174600.0,
+    "connected_components": 3.0,
+    "largest_component": 3910.0
+  },
+  "regression": {
+    "mode": "Actual Spark MLlib in-sample explanatory regression; not a forecast validation",
+    "n": 15189,
+    "r_squared": 0.9763805367730752,
+    "rmse_log": 0.19350785466465284,
+    "coefficients": {
+      "overall_rating": 0.15355958689127486,
+      "potential": 0.040444294879583134,
+      "age": 0.19812322143456054,
+      "age_sq": -0.004960979801061861,
+      "league_avg_overall": 0.0025130350755258007,
+      "intercept": -0.9057514426808737
+    },
+    "standard_errors": {
+      "overall_rating": 0.0009049170501031578,
+      "potential": 0.0008827297779716705,
+      "age": 0.006010924293331462,
+      "age_sq": 9.95659488214805e-05,
+      "league_avg_overall": 0.0005098007407169702,
+      "intercept": 0.09346623567907966
+    },
+    "p_values": {
+      "overall_rating": 0.0,
+      "potential": 0.0,
+      "age": 0.0,
+      "age_sq": 0.0,
+      "league_avg_overall": 8.333361432022457e-07,
+      "intercept": 0.0
+    }
+  },
+  "recommendations": [
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Achraf Hakimi Mouh",
+      "name": "Marcos Llorente",
+      "age": 30,
+      "best_position": "RB",
+      "overall_rating": 83,
+      "overall_gap": -3,
+      "potential": 83,
+      "value_m": 32.0,
+      "saving_pct": 59.2,
+      "similarity": 0.8753,
+      "tier": 1,
+      "club_name": "Atlético Madrid"
+    },
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Erling Braut Håland",
+      "name": "Alexander Sørloth",
+      "age": 29,
+      "best_position": "ST",
+      "overall_rating": 82,
+      "overall_gap": -8,
+      "potential": 82,
+      "value_m": 31.0,
+      "saving_pct": 80.3,
+      "similarity": 0.7104,
+      "tier": 1,
+      "club_name": "Atlético Madrid"
+    },
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Mohamed Salah Hamed Ghaly",
+      "name": "Ronaldo Cabrais",
+      "age": 29,
+      "best_position": "RM",
+      "overall_rating": 83,
+      "overall_gap": -8,
+      "potential": 83,
+      "value_m": 36.5,
+      "saving_pct": 64.9,
+      "similarity": 0.8274,
+      "tier": 1,
+      "club_name": "Botafogo"
+    },
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Rodri",
+      "name": "Manuel Locatelli",
+      "age": 27,
+      "best_position": "CDM",
+      "overall_rating": 83,
+      "overall_gap": -8,
+      "potential": 86,
+      "value_m": 43.0,
+      "saving_pct": 62.8,
+      "similarity": 0.8968,
+      "tier": 1,
+      "club_name": "Juventus"
+    },
+    {
+      "rule": "Like-for-like: save 50%+, age <= 30, tier 1-2, most similar",
+      "star": "Virgil van Dijk",
+      "name": "Manuel Obafemi Akanji",
+      "age": 29,
+      "best_position": "CB",
+      "overall_rating": 83,
+      "overall_gap": -7,
+      "potential": 83,
+      "value_m": 31.5,
+      "saving_pct": 59.4,
+      "similarity": 0.7943,
+      "tier": 1,
+      "club_name": "Manchester City"
+    }
+  ],
+  "full_league_players": 15189,
+  "full_leagues": 34,
+  "partial_leagues": 17,
+  "young_under_23_flagged": 157,
+  "league_rating_value_ratio_correlation": 0.8895859251196682
+}

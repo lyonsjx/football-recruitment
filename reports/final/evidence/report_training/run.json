@@ -1,0 +1,39 @@
+{
+  "mode": "train",
+  "run_id": "report_training",
+  "scope": "all",
+  "image_id": "sha256:b5f1f6733e160144dfa3526309f3c43072b16a07a66e6d531a4b6ea795b20e2d",
+  "runner_sha256": "bfd44844b14ebbfe9c84901f949c51738092d7da04e6853bb242f8a0bbc5a62d",
+  "started_utc": "2026-12-01T01:15:34.994065+00:00",
+  "source_sha256": "576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7",
+  "completed_stages": [
+    "prepare_input",
+    "step2_clean_iceberg",
+    "step3_archetypes",
+    "verify_models",
+    "step4_undervalued",
+    "step5_league_strength",
+    "step6_age_potential",
+    "step7_replacements",
+    "step7b_followup",
+    "final_verify"
+  ],
+  "script_sha256": {
+    "final_verify.py": "a0dc46736db667839f205f61b8176a0d771b05962f217af9d63186199868d8eb",
+    "money.py": "dd69b755fb8f9865a00db6fdef702c8099de075b68e35dd2a7d528e609a79174",
+    "prepare_input.py": "2d58c76ec8275c6a1bbf65ba8ce34f0a9345c65c4127a6d187443ab3f700dc64",
+    "runtime.py": "5d7571cda0e8fdd005514613612ec527a77e18f2a0c2ce1b24cabe0e7c67d413",
+    "step2_clean_iceberg.py": "1d8603549d7351ee7cd58b452a82a73416857382e09e0426b37b914c2599d2bd",
+    "step3_archetypes.py": "40807b7e5c9a215652b1c316017434a2918d5ee1890695aa2e42f8deecec74d2",
+    "step4_undervalued.py": "0ed9412ca243deef043e595b1be12498dd2b956f2ebc9d385b0773e30effee5b",
+    "step5_league_strength.py": "81d1487e3645bd1e4a1fa07b48896ae5ae3548840aacc03d2b7a29c3c444bdb2",
+    "step6_age_potential.py": "ca89773961a2d3146bc4afe0c9b5d7d67cc437c61e3e209fb720296ab0d93784",
+    "step7_replacements.py": "38f63d384552d466f3eade40f2f5f2617449f10836d204ec647bb9e944f3d61f",
+    "step7b_followup.py": "6f8d70461f50aa5f5ce2a43e9a7a370b17bd849d61ebe9fd906dbbdd31877677",
+    "verify_models.py": "b21c76954e605b131e4ec687e2225de33132921bede640259cf9caef26b4e7e5"
+  },
+  "spark_config_sha256": "e3500b497fa90a04ddac92dde2aa3d97a3cf62f10862451293a1145116a826e5",
+  "status": "complete",
+  "active_stage": "final_verify",
+  "finished_utc": "2026-12-01T01:18:51.809813+00:00"
+}

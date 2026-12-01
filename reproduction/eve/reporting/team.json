@@ -1,0 +1,9 @@
+{
+  "members": [
+    {"name":"Eve Widdifield","contribution":"Original methodology, Spark analysis scripts, five findings, initial charts, and coding notes.","status":"Completed original work"},
+    {"name":"James Lyons","contribution":"Course environment and data preparation; independent reproduction and validation; currency correction; model preservation; report figures and written report.","status":"Completed for this report"},
+    {"name":"Tardu Akinci","contribution":"Joint presentation preparation and delivery with Gadmar Belamide.","status":"Planned"},
+    {"name":"Gadmar Belamide","contribution":"Joint presentation preparation and delivery with Tardu Akinci.","status":"Planned"}
+  ],
+  "note":"Presentation responsibilities are planned at the time of writing; they are not represented as already completed."
+}

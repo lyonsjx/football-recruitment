@@ -1,0 +1,48 @@
+{
+  "problem_definition": [
+    1
+  ],
+  "data_description_and_statistics": [
+    2,
+    3
+  ],
+  "four_course_tools_and_code": [
+    4,
+    5,
+    6
+  ],
+  "five_insights": {
+    "1": [
+      7,
+      8
+    ],
+    "2": [
+      9
+    ],
+    "3": [
+      10
+    ],
+    "4": [
+      11,
+      12
+    ],
+    "5": [
+      13,
+      14,
+      15
+    ]
+  },
+  "reproducibility": [
+    16
+  ],
+  "future_work": [
+    17
+  ],
+  "work_distribution": [
+    18
+  ],
+  "references": [
+    19
+  ],
+  "format": "DOCX Calibri 12 pt, 1.5 spacing; rendered PDF 19 pages, Carlito font substitution."
+}

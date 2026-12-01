@@ -8,6 +8,8 @@ The integration check uses a synthetic graph to verify the libraries and storage
 
 The corrected reference analysis retains 726 undervalued players and 8,730 graph players. Exact currency parsing fixes 54 €1 errors without changing the original flags or replacement recommendations. The [reproduction guide](reproduction/eve/README.md) links the code, validation evidence, saved-model packages, and the distinction between reference replay and fresh training.
 
+The completed [DS8003 report and figure gallery](reports/final/README.md) contain a 19-page report and 25 figures. Both full report runs executed all stages, including the graph. A fresh fit flags 728 players but shares only 571 with the reference shortlist; the report explains that sensitivity. [Reporting instructions](reproduction/eve/reporting/README.md) and the private release preserve the builders, full run evidence, and saved models. Presentation duties for Tardu Akinci and Gadmar Belamide are recorded as planned.
+
 ## Technology roles
 
 | Technology | Version | Role in this project |
