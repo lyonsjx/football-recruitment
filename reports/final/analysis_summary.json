@@ -1,9 +1,9 @@
 {
-  "primary_run": "report_training",
+  "primary_run": "james_20261201_184655",
   "primary_mode": "fresh fitted submission",
   "flags": 728,
   "reference_run": "report_reference",
-  "training_run": "report_training",
+  "training_run": "james_20261201_184655",
   "raw": {
     "raw_rows": 18773,
     "raw_columns": 74,
@@ -15,7 +15,7 @@
     "spark_master": "local[2]",
     "full_league_players": 15189,
     "graph_players": 8730,
-    "reference_run": "report_training",
+    "reference_run": "james_20261201_184655",
     "exports": "Raw audit, precise regression, conditional age contrasts, graph degrees"
   },
   "cleaned": 16557,

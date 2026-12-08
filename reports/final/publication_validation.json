@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "raw_analysis_rerun": false,
+  "saved_run": "james_20261201_184655",
+  "result_tables": 36,
+  "flagged_player_ids": 728,
+  "additional_report_tables_matching": 4,
+  "rebuild_report_text_matches": true,
+  "rebuild_structure_matches": true,
+  "rebuild_metric_differences": [],
+  "report_manifest_verified": true
+}

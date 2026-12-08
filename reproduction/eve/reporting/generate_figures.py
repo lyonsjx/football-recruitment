@@ -101,9 +101,9 @@ for x,y,w,h,title,body,color in boxes:
     ax.text(x+w/2,y+.83,title,ha='center',va='center',fontweight='bold',fontsize=11,color=color)
     ax.text(x+w/2,y+.34,body,ha='center',va='center',fontsize=9)
 for x in [2.15,4.7,7.25]: ax.annotate('',xy=(x+.43,2.66),xytext=(x,2.66),arrowprops={'arrowstyle':'->','color':GRAY,'lw':1.8})
-ax.text(5,1.28,'Actual analysis: Spark local[2] connected to the project HDFS containers',ha='center',fontsize=11)
-ax.text(5,.62,'Saved tables and models → independent checks → local report figures',ha='center',fontsize=11)
-save(fig,'01_pipeline','Four course tools in one auditable workflow',
+ax.text(5,1.28,'Spark local[2] connected to the project HDFS containers',ha='center',fontsize=11)
+ax.text(5,.62,'Saved tables and models → validation → report figures',ha='center',fontsize=11)
+save(fig,'01_pipeline','Four course tools in the recruitment workflow',
      'HDFS and Iceberg store the data; Spark runs the analysis; GraphFrames performs graph operations. Matplotlib renders saved results locally. This is not a multi-worker scalability benchmark.', ['evidence/course_execution.json'],True)
 
 # 02: cleaning population and skewed values.
@@ -126,12 +126,12 @@ save(fig,'03_raw_missingness','Missingness is concentrated in optional metadata'
 # 04 and 05: silhouette and meaningful relative features.
 fig, axes = plt.subplots(1,3,figsize=(7.2,3.0),sharey=True)
 for ax,g in zip(axes,['DEF','MID','FWD']):
-    for data,style,name in [(archive_k,'--','Archived fit'),(train_k,'-','Fresh fit')]:
-        d=data[data.position_group.eq(g)]; ax.plot(d.k,d.silhouette,style,marker='o',ms=4,color=BLUE if name=='Archived fit' else ORANGE,label=name)
+    d=train_k[train_k.position_group.eq(g)]
+    ax.plot(d.k,d.silhouette,'-',marker='o',ms=4,color=BLUE,label='Fitted models')
     ax.axvline(3,color=GRAY,lw=1,ls=':'); ax.set(title=g,xlabel='k',xticks=[2,3,4,5,6,7,8]); ax.set_ylim(.08,.43)
 axes[0].set_ylabel('Squared-Euclidean silhouette'); axes[-1].legend(fontsize=8)
 save(fig,'04_silhouette','k = 3 is a constrained choice; k = 2 scores higher',
-     'The reference curves are archived evidence; the fresh curves are newly executed Spark fits. The chosen k maximizes silhouette over 3–8, while 2 is evaluated but excluded for interpretability.', ['reference/step3_k_selection.csv','training/step3_k_selection.csv'],True)
+     'Scores come from the completed Spark fits. The chosen k maximizes silhouette over 3–8; k = 2 is also evaluated and scores higher, but three styles are retained for interpretation.', ['training/step3_k_selection.csv'],True)
 selected=['heading_accuracy','standing_tackle','defensive_awareness','acceleration','agility','dribbling','vision','long_shots','strength','height_cm']
 fig,ax=plt.subplots(figsize=(7.2,4.1)); im=ax.imshow(profiles[selected],aspect='auto',cmap='RdBu_r',vmin=-1.5,vmax=1.5)
 ax.set_yticks(range(9),order); ax.set_xticks(range(len(selected)),[label(c) for c in selected],rotation=40,ha='right',fontsize=9)
@@ -238,7 +238,7 @@ ax.bar(names,counts,color=[BLUE,GRAY,ORANGE]); ax.set(ylabel='Flagged players',y
 for i,count in enumerate(counts): ax.text(i,count+8,str(count),ha='center',fontsize=13)
 ax.text(.98,.96,f'Reference: {len(vf)}  |  Fresh fit: {len(tf)}\nJaccard: {metrics["flag_jaccard"]:.3f}',transform=ax.transAxes,ha='right',va='top',fontsize=11)
 save(fig,'18_shortlist_stability','Similar flag counts conceal different player lists',
-     'Both runs use the corrected raw data and the same peer rules. The reference reuses Eve’s supplied assignments; the fresh fit estimates new clusters with saved settings/models. A stable rerun of one fit is distinct from recovery of the original fit.', ['step4_valuation.csv','training/step4_valuation.csv'],True)
+     'Historical comparison only. The earlier calculation uses archived player-to-cluster labels; the current analysis fits and saves new models. Both use the same corrected values and peer rules. This comparison is separate from the exact reproduction check of the submitted results.', ['reference/step4_valuation.csv','training/step4_valuation.csv'])
 fig,axes=plt.subplots(1,3,figsize=(8.2,3.3))
 for ax,group in zip(axes,['DEF','MID','FWD']):
     matrix=matrices[group]; pct=matrix/matrix.sum(axis=1,keepdims=True)*100; ax.imshow(pct,vmin=0,vmax=100,cmap='Blues')
@@ -278,6 +278,17 @@ save(fig,'25_league_coverage','League rankings need a coverage filter',
 audit.to_csv(OUT/'column_dictionary.csv',index=False)
 with (OUT/'analysis_summary.json').open('w') as f: json.dump(metrics,f,indent=2,ensure_ascii=False,default=lambda x:x.item() if hasattr(x,'item') else str(x))
 with (OUT/'figure_manifest.json').open('w') as f: json.dump({'renderer':'Local Matplotlib from actual Spark exports','primary_run':a.primary_run,'reference_run':a.reference_run,'training_run':a.training_run,'input_sha256':paths,'figures':figures},f,indent=2,ensure_ascii=False)
-cards=''.join(f'<article id="{x["id"]}"><h2>{html.escape(x["title"])}</h2><img loading="lazy" src="{x["png"]}" alt="{html.escape(x["title"])}"><p>{html.escape(x["caption"])}</p><p><a href="{x["png"]}">PNG</a> · <a href="{x["pdf"]}">Vector PDF</a> · <a href="{x["svg"]}">SVG</a></p></article>' for x in figures)
-(OUT/'figure_gallery.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS8003 figure gallery</title><style>body{{font:16px/1.5 system-ui;color:#172635;background:#f3f5f7}}main{{max-width:1100px;margin:auto;padding:24px}}article{{background:white;padding:24px;margin:24px 0;border-radius:10px}}img{{width:100%;height:auto}}h1{{font-size:30px}}h2{{font-size:20px}}a{{color:#2166AC}}</style><main><h1>Football recruitment: full figure gallery</h1><p>{len(figures)} figures for the report and presentation. Main findings use the published fresh-fit submission (728 flagged players). Archived assignments (726 flags) appear only in explicitly labeled historical comparisons. The submission is checked by exact player IDs and full output tables.</p>{cards}</main></html>')
+historical_ids={'18_shortlist_stability','19_cluster_stability'}
+def cards_for(items):
+    return ''.join(f'<article id="{x["id"]}"><h2>{html.escape(x["title"])}</h2><img loading="lazy" src="{x["png"]}" alt="{html.escape(x["title"])}"><p>{html.escape(x["caption"])}</p><p><a href="{x["png"]}">PNG</a> · <a href="{x["pdf"]}">Vector PDF</a> · <a href="{x["svg"]}">SVG</a></p></article>' for x in items)
+style='<style>body{font:16px/1.5 system-ui;color:#172635;background:#f3f5f7}main{max-width:1100px;margin:auto;padding:24px}article{background:white;padding:24px;margin:24px 0;border-radius:10px}img{width:100%;height:auto}h1{font-size:30px}h2{font-size:20px}a{color:#2166AC}td,th{padding:8px 16px;text-align:left}table{border-collapse:collapse;background:white}</style>'
+main_figures=[x for x in figures if x['id'] not in historical_ids]
+(OUT/'figure_gallery.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DS8003 figure gallery</title>{style}<main><h1>Football recruitment: figure gallery</h1><p>{len(main_figures)} figures from the completed analysis. The initial screening rule flags {metrics["flags"]} of {metrics["eligible"]:,} eligible players. Eight figures appear in the main report. Two additional historical comparisons are retained in the <a href="supporting_notes.html">supporting notes</a>.</p>{cards_for(main_figures)}</main></html>')
+stability_rows=''.join(f'<tr><td>{s["position_group"]}</td><td>{s["changed_after_label_alignment"]:,} / {s["players"]:,}</td><td>{s["adjusted_rand_index"]:.3f}</td></tr>' for s in stability)
+history_intro=(f'The archived analysis flags {len(vf)} players and the current fitted analysis flags {len(tf)}. '
+               f'The lists share {len(vf&tf)} players, with {len(vf-tf)} in the archived list only and {len(tf-vf)} in the current list only. '
+               'Different player-to-cluster memberships produce different peer groups and medians. '
+               'The earlier fitted scaler and KMeans files were not available, so this comparison does not isolate the fitting condition responsible for the difference. '
+               'It is not a controlled random-seed experiment. The main report uses the current fitted analysis throughout; these earlier outputs are retained only as supporting methodological evidence.')
+(OUT/'supporting_notes.html').write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Historical analysis comparison</title>{style}<main><h1>Supporting notes: historical analysis comparison</h1><p>{history_intro}</p><table><thead><tr><th>Group</th><th>Players changing cluster after label alignment</th><th>Adjusted Rand index</th></tr></thead><tbody>{stability_rows}</tbody></table>{cards_for([x for x in figures if x["id"] in historical_ids])}<p><a href="figure_gallery.html">Return to the current analysis figures</a></p></main></html>')
 print(json.dumps({'figures':len(figures),'flags_reference':len(vf),'flags_fresh':len(tf),'overlap':len(vf&tf),'jaccard':metrics['flag_jaccard'],'output':str(OUT)},indent=2))

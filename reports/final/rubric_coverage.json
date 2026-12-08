@@ -1,4 +1,5 @@
 {
+  "section_index_basis": "One-based positions in report_structure.json structural_sections, not page numbers",
   "problem_definition": [
     1
   ],
@@ -9,40 +10,43 @@
   "four_course_tools_and_code": [
     4,
     5,
-    6
+    6,
+    7
   ],
   "five_insights": {
     "1": [
-      7,
-      8
-    ],
-    "2": [
+      8,
       9
     ],
-    "3": [
+    "2": [
       10
     ],
+    "3": [
+      11
+    ],
     "4": [
-      11,
-      12
+      12,
+      13
     ],
     "5": [
-      13,
       14,
-      15
+      15,
+      16
     ]
   },
   "reproducibility": [
-    16
-  ],
-  "future_work": [
     17
   ],
-  "work_distribution": [
+  "future_work": [
     18
   ],
-  "references": [
+  "work_distribution": [
     19
   ],
-  "format": "DOCX Calibri 12 pt, 1.5 spacing; rendered PDF 19 pages, Carlito font substitution."
+  "references": [
+    20
+  ],
+  "format": "DOCX Calibri 12 pt, 1.5 spacing; reviewed PDF 20 pages, Carlito substitution.",
+  "code_examples": 6,
+  "embedded_figures": 8
 }

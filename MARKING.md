@@ -2,12 +2,13 @@
 
 This check independently refits the models from the raw CSV, then runs the published fitted models against the raw CSV. Both must reproduce all 36 complete baseline tables and the exact same 728 flagged player IDs. It also recomputes four additional report tables, regenerates all 25 figures, compares every report metric, and rebuilds the editable Word report. A mismatch fails the check and retains the evidence.
 
-## On James’s prepared Mac
+For individual stage commands and rebuilding from saved results, use the [reporting guide](reproduction/eve/reporting/README.md). The automated check below is optional.
 
-Docker must be running. In Terminal:
+## From an already prepared submission folder
+
+Docker must be running. From the extracted submission folder in Terminal:
 
 ```bash
-cd /Users/jameslyons/projects/football-marking-check
 .venv-report/bin/python reproduce.py
 ```
 
@@ -36,7 +37,7 @@ bash infra/stack.sh up -d --wait --wait-timeout 180 namenode datanode
 
 ## From a new download / another computer
 
-1. Download `football-marking-check-v1.zip` from the [marking release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-marking-v1) and extract it into a new folder. Git alone excludes models and bulk comparison data; the bundle is required. Access to the private repository/release must be granted or the bundle supplied directly.
+1. Download `football-submission-v2.zip` from the [marking release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v2) and extract it into a new folder. Git alone excludes models and bulk comparison data; the bundle is required. The repository and release are publicly accessible.
 2. Put the original CSV in `data/raw/new-players-data-full.csv`. Required SHA-256: `576bf5dd7a178ae285f2ee6167a1fe2cebf58a36312e07c08d6cd63a812874b7`.
 3. Install Python 3.12 and Docker with Compose. Create a normal project environment (no Codex installation required):
 
@@ -59,7 +60,7 @@ bash infra/stack.sh up -d --wait --wait-timeout 180 namenode datanode
 .venv-report/bin/python reproduce.py --allow-runtime-change
 ```
 
-The full group-table import is not a prerequisite. Each run writes a new isolated HDFS location. Existing group code, tables and earlier results are preserved. The optional historical comparison reads supplied archived tables and is labeled in the report; those assignments are not used to train or score the submission models.
+The full group-table import is not a prerequisite. Each run writes a new isolated HDFS location. Existing group code, tables and earlier results are preserved. The optional historical comparison reads supplied archived tables and is kept in the separate supporting notes; those assignments are not used to train or score the submission models.
 
 ## What a pass proves
 

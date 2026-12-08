@@ -1,0 +1,30 @@
+{
+  "mode": "Actual Spark MLlib in-sample explanatory regression; not a forecast validation",
+  "n": 15189,
+  "r_squared": 0.9763805367730752,
+  "rmse_log": 0.19350785466465284,
+  "coefficients": {
+    "overall_rating": 0.15355958689127486,
+    "potential": 0.040444294879583134,
+    "age": 0.19812322143456054,
+    "age_sq": -0.004960979801061861,
+    "league_avg_overall": 0.0025130350755258007,
+    "intercept": -0.9057514426808737
+  },
+  "standard_errors": {
+    "overall_rating": 0.0009049170501031578,
+    "potential": 0.0008827297779716705,
+    "age": 0.006010924293331462,
+    "age_sq": 9.95659488214805e-05,
+    "league_avg_overall": 0.0005098007407169702,
+    "intercept": 0.09346623567907966
+  },
+  "p_values": {
+    "overall_rating": 0.0,
+    "potential": 0.0,
+    "age": 0.0,
+    "age_sq": 0.0,
+    "league_avg_overall": 8.333361432022457e-07,
+    "intercept": 0.0
+  }
+}

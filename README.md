@@ -8,7 +8,7 @@ The integration check uses a synthetic graph to verify the libraries and storage
 
 The submitted analysis now uses one reproducible **728-player fresh-fit baseline**. The [professor reproduction guide](reproduction/eve/SUBMISSION.md) gives the commands and exact expected results. Both independent refitting and published-model reproduction must match 36 full result tables and the same flagged player IDs. Eve's original 726-player list is an explicitly labeled historical comparison.
 
-The revised [19-page report and 25-figure gallery](reports/final/README.md) use the submission baseline throughout, including its cluster labels, league comparisons and prospect examples. The [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-marking-v1) includes fitted models, complete runs, the report and instructions for the separately supplied raw input. Exact currency parsing and consistent full-precision threshold checks remain in place. Tardu Akinci and Gadmar Belamide's presentation duties are marked planned.
+The revised [20-page report and supporting figures](reports/final/README.md) use the submission baseline throughout, including its cluster labels, league comparisons and prospect examples. The [submission release](https://github.com/lyonsjx/football-recruitment/releases/tag/ds8003-submission-v2) includes fitted models, complete runs, the report and instructions for downloading the public raw input. Exact currency parsing and consistent full-precision threshold checks remain in place. Tardu Akinci and Gadmar Belamide are responsible for the joint presentation.
 
 For an independent marking rehearsal, follow [MARKING.md](MARKING.md). The standalone checker refits and scores models, checks full result tables and report metrics, and regenerates the figures and Word report.
 
@@ -25,7 +25,7 @@ This is a local development stack with one DataNode and Spark running as `local[
 
 ## Prerequisites
 
-- Access to this private GitHub repository and Git authentication configured.
+- Git for cloning, or the complete submission ZIP linked above.
 - Docker running Linux containers, with Docker Compose available.
 - A Bash-capable terminal: macOS, Linux or Windows through WSL2.
 - Internet access for the dataset download and initial image/dependency builds.
@@ -46,7 +46,7 @@ Run these sections in order. All commands below run from the repository root. St
 ### Clone the repository
 
 ```bash
-git clone https://github.com/lyonsjx/football-recruitment.git
+git clone --branch codex/eve-reproduction-fixes https://github.com/lyonsjx/football-recruitment.git
 cd football-recruitment
 mkdir -p data/raw data/processed data/quarantine
 ```

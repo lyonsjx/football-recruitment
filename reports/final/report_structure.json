@@ -6,6 +6,7 @@
     "4. Solution architecture and tool choices",
     "4.1 HDFS and Iceberg implementation",
     "4.2 Spark SQL and GraphFrames implementation",
+    "4.3 Spark MLlib feature preparation and clustering",
     "5. Finding 1: interpretable, overlapping style archetypes",
     "5.1 Archetype interpretation",
     "6. Finding 2: low relative value is not automatically a bargain",
@@ -15,12 +16,12 @@
     "9. Finding 5: a constrained similarity graph supports replacement search",
     "9.1 Budget, quality and style trade-offs",
     "9.2 Five replacement case studies",
-    "10. Reproducibility and model sensitivity",
+    "10. Reproducibility and validation",
     "11. Limitations and future work",
     "12. Work distribution and conclusion",
     "References and evidence"
   ],
-  "figures_in_report": 9,
+  "figures_in_report": 8,
   "font": "Calibri",
   "body_pt": 12,
   "line_spacing": 1.5,
@@ -37,12 +38,12 @@
     },
     {
       "name": "Tardu Akinci",
-      "contribution": "Joint presentation preparation and delivery with Gadmar Belamide.",
+      "contribution": "Responsible for joint presentation preparation and delivery with Gadmar Belamide.",
       "status": "Planned"
     },
     {
       "name": "Gadmar Belamide",
-      "contribution": "Joint presentation preparation and delivery with Tardu Akinci.",
+      "contribution": "Responsible for joint presentation preparation and delivery with Tardu Akinci.",
       "status": "Planned"
     }
   ],

@@ -1,28 +1,22 @@
 {
   "status": "pass",
-  "pages": 19,
+  "pages": 20,
   "figures": 25,
-  "embedded_figures": 9,
+  "embedded_figures": 8,
   "native_footnotes": 5,
-  "original_comparisons_passed": 15,
-  "primary_baseline": "ds8003-submission-v1 (728 exact flagged IDs)",
-  "complete_course_runs": [
-    "report_training",
-    "submission_train",
-    "submission_replay"
-  ],
-  "exact_result_tables_checked_per_rerun": 36,
+  "primary_run": "james_20261201_184655",
+  "exact_result_tables_matching": 36,
+  "exact_flagged_players_matching": 728,
   "pdf_fonts": [
     "/BAAAAA+Carlito",
     "/CAAAAA+Carlito-Bold",
     "/DAAAAA+Carlito",
     "/EAAAAA+Carlito-BoldItalic"
   ],
-  "docx_font": "Calibri 12 pt, 1.5 spacing",
-  "pdf_font_note": "Carlito substituted by LibreOffice because Calibri is not installed.",
+  "docx_body": "Calibri 12 pt, 1.5 spacing",
   "artifact_sha256": {
-    "DS8003_Football_Recruitment_Report.docx": "3efb362469b01ec82d550c1165a28a36f200194b7549e72d8a7afdc65ab39ed6",
-    "DS8003_Football_Recruitment_Report.pdf": "0059d9e39fd157befe8cfd97bb477e68042b2d7a6aadc0593ac61c678908b77c"
+    "DS8003_Football_Recruitment_Report.docx": "31cea85650b03a3874daacef4a00ea70ed1014876472197e58c86336a9082efd",
+    "DS8003_Football_Recruitment_Report.pdf": "b0bd7eb6c38defe16d136e72c9ca27c54a23efd84d8b3f576170c9144adc9ee1"
   },
-  "visual_review": "All 19 rendered pages and all 25 figures inspected; final changed pages rechecked."
+  "visual_review": "Required separately; automated structural checks do not establish layout quality."
 }

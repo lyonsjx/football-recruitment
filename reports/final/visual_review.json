@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "pages_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "code_examples": 6,
+  "changed_example_pages": {
+    "graph_filters": 6,
+    "feature_preparation_and_kmeans": 7,
+    "unrounded_valuation_flag": 10
+  },
+  "review": "All 20 rendered pages visually inspected. Code blocks, line breaks, figures, tables, footnotes and page boundaries checked. Python excerpts parse successfully; model parameters and SQL/graph filter logic checked against the executed scripts. Portable report builder also renders to 20 pages.",
+  "artifact_sha256": {
+    "DS8003_Football_Recruitment_Report.docx": "31cea85650b03a3874daacef4a00ea70ed1014876472197e58c86336a9082efd",
+    "DS8003_Football_Recruitment_Report.pdf": "b0bd7eb6c38defe16d136e72c9ca27c54a23efd84d8b3f576170c9144adc9ee1"
+  }
+}

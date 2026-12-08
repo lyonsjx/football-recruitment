@@ -103,7 +103,8 @@ def write_summary(folder, result):
     details+=result.get('limitations',[])
     listing=''.join('<li>'+html.escape(line)+'</li>' for line in details)
     links='<p><a href="check_result.json">Full verification evidence</a></p>'
-    if (folder/'report/figure_gallery.html').exists():links+='<p><a href="report/figure_gallery.html">View all 25 figures</a></p>'
+    if (folder/'report/figure_gallery.html').exists():links+='<p><a href="report/figure_gallery.html">View current analysis figures</a></p>'
+    if (folder/'report/supporting_notes.html').exists():links+='<p><a href="report/supporting_notes.html">Historical comparison figures and notes</a></p>'
     if (folder/'report/DS8003_Football_Recruitment_Report.docx').exists():links+='<p><a href="report/DS8003_Football_Recruitment_Report.docx">Open regenerated Word report</a></p>'
     (folder/'CHECK.html').write_text('<!doctype html><meta charset="utf-8"><title>Football marking check</title><style>body{font:18px/1.6 system-ui;max-width:850px;margin:50px auto;padding:0 24px}h1{color:'+('#176b45' if status=='PASS' else '#a52a2a')+'}li{margin:12px 0}</style><h1>'+status+' — Football marking check</h1><p>'+html.escape(result['prefix'])+'</p><ul>'+listing+'</ul>'+links)
 
